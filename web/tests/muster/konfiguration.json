@@ -1,0 +1,29 @@
+{
+ "version": "0.1.0",
+ "basisAdresse": "http://192.168.1.20:8085",
+ "demo": true,
+ "markierungen": false,
+ "zeitlimitSekunden": 90,
+ "ruhezustandMinuten": 3,
+ "ruhezustand": "fernsehen",
+ "startbild": "fernsehen",
+ "betriebszeiten": null,
+ "groesse": "auto",
+ "fernsehen": {
+  "aktiv": true,
+  "streams": {
+   "de": "https://sender.example/live/programm.m3u8",
+   "it": "https://sender.example/live/programm-it.m3u8",
+   "en": "https://sender.example/live/programm-en.m3u8"
+  },
+  "relais": {
+   "de": "/api/fernsehen/de.m3u8",
+   "it": "/api/fernsehen/it.m3u8",
+   "en": "/api/fernsehen/en.m3u8"
+  },
+  "lautstaerkeStart": 0.3,
+  "lautstaerkeHoechstens": 0.6,
+  "zeitlimitMinuten": 10,
+  "tonSekunden": 90
+ }
+}

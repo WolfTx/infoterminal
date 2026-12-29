@@ -1,0 +1,184 @@
+# Zimmer, Appartements und Ferienhaus des Musterhauses, alles frei erfunden
+#
+# Schema: web/scripts/content-schema.mjs
+# „art“ ist zimmer, appartement oder ferienhaus. „ausstattung“ nennt Einträge aus der Liste oben in dieser
+# Datei. Hat ein Zimmer eine eigene Seite im Internet, kommt ihre Adresse unter „web“ dazu.
+
+einleitung:
+  de: Im Haupthaus liegen Zimmer und Appartements, das Almhaus steht zwei Gehminuten entfernt. Wählen Sie Ihre Nummer, um zu sehen, was dazugehört. Ein Kinderbett bekommen Sie auf Anfrage kostenlos.
+  it: Nell’edificio principale si trovano camere e appartamenti; la baita è a due minuti a piedi. Scelga il Suo numero per vedere che cosa comprende. Un lettino per bambini è disponibile gratuitamente su richiesta.
+  en: The rooms and apartments are in the main building, and the mountain cabin is two minutes’ walk away. Choose your number to see what is included. A cot is available free of charge on request.
+
+# Bilder der Übersicht, in dieser Reihenfolge
+bilder: [zimmer-hell, appartement, zimmer-dach, zimmer-detail]
+
+ausstattung:
+  doppelbett:
+    symbol: bed-double
+    titel: { de: Doppelbett, it: Letto matrimoniale, en: Double bed }
+  schlafzimmer:
+    symbol: bed-double
+    titel: { de: Eigenes Schlafzimmer, it: Camera da letto separata, en: Separate bedroom }
+  schlafcouch:
+    symbol: sofa
+    titel: { de: Schlafcouch, it: Divano letto, en: Sofa bed }
+  kochnische:
+    symbol: cooking-pot
+    titel: { de: Voll ausgestattete Kochnische, it: Angolo cottura completamente attrezzato, en: Fully equipped kitchenette }
+  kueche:
+    symbol: cooking-pot
+    titel: { de: Ausgestattete Küche, it: Cucina attrezzata, en: Equipped kitchen }
+  stube:
+    symbol: armchair
+    titel: { de: Stube mit Kachelofen, it: Stube con stufa in maiolica, en: Parlour with a tiled stove }
+  balkon:
+    symbol: door-open
+    titel: { de: Balkon, it: Balcone, en: Balcony }
+  dusche:
+    symbol: shower-head
+    titel: { de: Dusche und WC, it: Doccia e WC, en: Shower and WC }
+  foehn:
+    symbol: wind
+    titel: { de: Föhn, it: Asciugacapelli, en: Hairdryer }
+  fernseher:
+    symbol: tv
+    titel: { de: Fernseher, it: Televisore, en: Television }
+  wlan:
+    symbol: wifi
+    titel: { de: Kostenloses WLAN, it: Wi-Fi gratuito, en: Free Wi-Fi }
+  waschkueche:
+    symbol: droplets
+    titel: { de: Waschmaschine und Trockner, it: Lavatrice e asciugatrice, en: Washing machine and tumble dryer }
+  wiese:
+    symbol: trees
+    titel: { de: Wiese am Haus, it: Prato accanto alla casa, en: Meadow next to the house }
+
+zimmer:
+  - nummer: "101"
+    name: Enzian
+    art: zimmer
+    personen: { von: 1, bis: 2 }
+    quadratmeter: 20
+    kurz:
+      de: Zimmer mit Doppelbett, Dusche und Balkon.
+      it: Camera con letto matrimoniale, doccia e balcone.
+      en: Room with a double bed, shower and balcony.
+    text:
+      de: Der Balkon geht nach Süden, zum Talschluss hin.
+      it: Il balcone è rivolto a sud, verso il fondovalle.
+      en: The balcony faces south, towards the head of the valley.
+    ausstattung: [doppelbett, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [zimmer-hell]
+    stand: belegt
+
+  - nummer: "102"
+    name: Edelweiß
+    art: zimmer
+    personen: { von: 1, bis: 2 }
+    quadratmeter: 20
+    kurz:
+      de: Zimmer mit Doppelbett, Dusche und Balkon.
+      it: Camera con letto matrimoniale, doccia e balcone.
+      en: Room with a double bed, shower and balcony.
+    ausstattung: [doppelbett, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [zimmer-hell]
+    stand: belegt
+
+  - nummer: "103"
+    name: { de: Silberdistel, it: Carlina, en: Silver thistle }
+    art: zimmer
+    personen: { von: 2, bis: 3 }
+    quadratmeter: 24
+    kurz:
+      de: Zimmer mit Doppelbett, Dusche und Balkon.
+      it: Camera con letto matrimoniale, doccia e balcone.
+      en: Room with a double bed, shower and balcony.
+    text:
+      de: Auf der Couch ist Platz für eine dritte Person.
+      it: Sul divano c’è posto per una terza persona.
+      en: The sofa has room for a third person.
+    ausstattung: [doppelbett, schlafcouch, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [zimmer-detail]
+    stand: belegt
+
+  - nummer: "201"
+    name: { de: Zirbe, it: Cirmolo, en: Stone pine }
+    art: appartement
+    personen: { von: 2, bis: 4 }
+    quadratmeter: 45
+    kurz:
+      de: Appartement mit Schlafzimmer, Wohnzimmer und Kochnische.
+      it: Appartamento con camera da letto, soggiorno e angolo cottura.
+      en: Apartment with a bedroom, a living room and a kitchenette.
+    text:
+      de: Die Kochnische hat Herd, Kühlschrank und Geschirrspüler. Im Wohnzimmer steht eine Schlafcouch für zwei.
+      it: L’angolo cottura ha piano cottura, frigorifero e lavastoviglie. In soggiorno c’è un divano letto per due.
+      en: The kitchenette has a hob, fridge and dishwasher. The living room has a sofa bed for two.
+    ausstattung: [schlafzimmer, schlafcouch, kochnische, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [appartement]
+    stand: belegt
+
+  - nummer: "202"
+    name: { de: Lärche, it: Larice, en: Larch }
+    art: appartement
+    personen: { von: 2, bis: 4 }
+    quadratmeter: 45
+    kurz:
+      de: Appartement mit Schlafzimmer, Wohnzimmer und Kochnische.
+      it: Appartamento con camera da letto, soggiorno e angolo cottura.
+      en: Apartment with a bedroom, a living room and a kitchenette.
+    ausstattung: [schlafzimmer, schlafcouch, kochnische, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [appartement]
+    stand: belegt
+
+  - nummer: "203"
+    name: { de: Fichte, it: Abete rosso, en: Spruce }
+    art: zimmer
+    personen: { von: 1, bis: 2 }
+    quadratmeter: 18
+    kurz:
+      de: Zimmer mit Doppelbett, Dusche und Balkon.
+      it: Camera con letto matrimoniale, doccia e balcone.
+      en: Room with a double bed, shower and balcony.
+    text:
+      de: Das ruhigste Zimmer im Haus, mit Blick in den Wald.
+      it: La camera più tranquilla dell’hotel, con vista sul bosco.
+      en: The quietest room in the hotel, looking onto the forest.
+    ausstattung: [doppelbett, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [zimmer-hell]
+    stand: belegt
+
+  - nummer: "301"
+    name: { de: Adlerhorst, it: Nido d’aquila, en: Eagle’s nest }
+    art: zimmer
+    personen: { von: 2, bis: 2 }
+    quadratmeter: 28
+    kurz:
+      de: Großes Zimmer unter dem Dach, mit Balkon.
+      it: Camera spaziosa nel sottotetto, con balcone.
+      en: Spacious room under the roof, with a balcony.
+    text:
+      de: Der Balkon geht nach Süden, zum Talschluss hin.
+      it: Il balcone è rivolto a sud, verso il fondovalle.
+      en: The balcony faces south, towards the head of the valley.
+    ausstattung: [doppelbett, balkon, dusche, foehn, fernseher, wlan]
+    bilder: [zimmer-dach]
+    stand: belegt
+
+  - nummer: "500"
+    name: { de: Almhaus, it: Baita, en: Mountain cabin }
+    art: ferienhaus
+    personen: { von: 4, bis: 6 }
+    quadratmeter: 90
+    kurz:
+      de: Ein eigenes Haus mit zwei Schlafzimmern, Stube und Küche.
+      it: Una casa indipendente con due camere da letto, stube e cucina.
+      en: A separate house with two bedrooms, a parlour and a kitchen.
+    text:
+      de: Das Haus steht allein am Waldrand, zwei Gehminuten vom Hotel. Bettwäsche, Handtücher und Endreinigung sind im Preis enthalten; frühstücken können Sie im Hotel.
+      it: La casa si trova al margine del bosco, a due minuti a piedi dall’hotel. Biancheria, asciugamani e pulizia finale sono compresi nel prezzo; la colazione si può fare in hotel.
+      en: The house stands on its own at the edge of the forest, two minutes’ walk from the hotel. Bed linen, towels and final cleaning are included in the price; you can have breakfast at the hotel.
+    ausstattung: [schlafzimmer, schlafcouch, stube, kueche, dusche, waschkueche, wiese, wlan]
+    bilder: []
+    cin: IT000000X0XXXXXXXX
+    stand: belegt

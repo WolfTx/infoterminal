@@ -1,0 +1,184 @@
+# Radtour: Etschradweg talab von Goldrain nach Naturns, zurück mit der Bahn
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Radroute 2 „Vinschgau–Bozen“ des Landes, dazu die Wege zu den beiden Bahnhöfen (OpenStreetMap)
+
+id: etschradweg-naturns
+art: rad
+typ: genuss
+reihe: 110
+
+titel:
+  de: Etschradweg nach Naturns
+  it: Ciclabile dell’Adige fino a Naturno
+  en: Adige cycle path to Naturns
+kurz:
+  de: Leicht bergab durch den Vinschgau, unter Schloss Kastelbell vorbei; zurück geht es mit der Bahn.
+  it: In leggera discesa lungo la Val Venosta, sotto il castello di Castelbello; ritorno in treno.
+  en: Gently downhill through the Vinschgau, below Kastelbell Castle, then back by train.
+text:
+  de: |-
+    Vom Bahnhof Goldrain führt der Radweg an Latsch vorbei und durch die enge Latschanderschlucht nach Kastelbell, dann über Staben bis Naturns. Er verläuft eben oder leicht bergab, fast durchgehend auf Asphalt.
+
+    In Naturns steigen Sie in die Vinschger Bahn und sind nach etwa 25 Minuten wieder in Goldrain. Wer eine kürzere Strecke möchte, steigt schon in Latsch, Kastelbell oder Staben ein.
+
+    Auf manchen Abschnitten ist der Radweg zugleich Nebenstraße. Dort sind auch Autos und Traktoren unterwegs.
+  it: |-
+    Dalla stazione di Coldrano la ciclabile passa accanto a Laces, attraversa la stretta gola di Latschander fino a Castelbello e prosegue per Stava fino a Naturno. Il percorso è pianeggiante o in leggera discesa e quasi interamente asfaltato.
+
+    A Naturno si sale sul treno della Val Venosta, che in circa 25 minuti riporta a Coldrano. Se preferisce un giro più breve, può prendere il treno già a Laces, Castelbello o Stava.
+
+    In alcuni tratti la ciclabile coincide con strade secondarie, percorse anche da auto e trattori.
+  en: |-
+    From Goldrain station the cycle path passes Latsch and runs through the narrow Latschander gorge to Kastelbell, then on via Staben to Naturns. It is level or slightly downhill and on asphalt almost all the way.
+
+    At Naturns, take the Vinschgau railway back to Goldrain, a journey of about 25 minutes. If you would like a shorter ride, you can catch the train at Latsch, Kastelbell or Staben instead.
+
+    Some sections double as minor roads, so you will share them with cars and tractors.
+
+schwierigkeit: leicht
+dauerMinuten: 75
+laengeKm: 15.8
+aufstieg: 10
+abstieg: 140
+hoechsterPunkt: 660
+tiefsterPunkt: 530
+rundweg: false
+saison:
+  von: 3
+  bis: 11
+  text:
+    de: Etwa März bis November
+    it: Da marzo a novembre circa
+    en: Roughly March to November
+
+start:
+  name:
+    de: Bahnhof Goldrain
+    it: Stazione di Coldrano
+    en: Goldrain station
+  lat: 46.61879
+  lon: 10.82131
+  hoehe: 660
+  haltestelle:
+    name: { de: "Goldrain, Bahnhof", it: "Coldrano, Stazione", en: "Goldrain, Bahnhof" }
+    linien: ["250", "262"]
+    gehminuten: 0
+    halt: goldrain
+  vomHotel:
+    de: Rund 10 km talauswärts. Der Bus 262 braucht ab der Haltestelle Gand etwa 18 Minuten; Fahrräder nimmt er meist nicht mit, E-Bikes gar nicht.
+    it: Circa 10 km verso l’imbocco della valle. L’autobus 262 impiega circa 18 minuti dalla fermata Gand; di solito non trasporta biciclette, e in nessun caso e-bike.
+    en: About 10 km down the valley. Bus 262 takes about 18 minutes from the Gand stop; it does not usually carry bicycles, and never carries e-bikes.
+
+wegpunkte:
+  - name: { de: Latsch, it: Laces, en: Latsch }
+    lat: 46.62147
+    lon: 10.86314
+    hoehe: 630
+  - name: { de: Schloss Kastelbell, it: Castello di Castelbello, en: Kastelbell Castle }
+    lat: 46.62741
+    lon: 10.89829
+    hoehe: 580
+  - name: { de: Staben, it: Stava, en: Staben }
+    lat: 46.64675
+    lon: 10.97177
+    hoehe: 550
+  - name: { de: Bahnhof Naturns, it: Stazione di Naturno, en: Naturns station }
+    lat: 46.6452
+    lon: 11.0039
+    hoehe: 535
+
+wegnummern: ["2"]
+
+einkehr:
+  - name: { de: "Hofschank Angerguterkeller, Kastelbell", it: "Hofschank Angerguterkeller, Castelbello", en: "Hofschank Angerguterkeller, Kastelbell" }
+    text:
+      de: Etwa 300 Meter vom Radweg. Geöffnet von März bis Ende November, Mittwoch bis Sonntag.
+      it: A circa 300 metri dalla ciclabile. Aperto da marzo a fine novembre, dal mercoledì alla domenica.
+      en: About 300 metres from the cycle path. Open March to the end of November, Wednesday to Sunday.
+    kontakt:
+      telefon: "+39 349 4249708"
+      web: https://www.angergut.com
+      adresse: { de: "Alte Straße 1, Kastelbell", it: "Vecchia Strada 1, Castelbello", en: "Alte Straße 1, Kastelbell" }
+    lat: 46.62597
+    lon: 10.9037
+  - name: { de: "radbar, Staben", it: "radbar, Stava", en: "radbar, Staben" }
+    text:
+      de: Imbiss im Garten, direkt am Radweg. In der Radsaison von 10:00 bis 18:00 Uhr geöffnet; bei Regen kann geschlossen sein.
+      it: Punto di ristoro in giardino, direttamente sulla ciclabile. Nella stagione ciclistica è aperto dalle 10:00 alle 18:00; in caso di pioggia può essere chiuso.
+      en: Snack bar in a garden right beside the cycle path. Open 10:00 to 18:00 in the cycling season, though it may close when it rains.
+    kontakt:
+      telefon: "+39 333 7492239"
+      web: https://www.radbar.it
+      adresse: { de: "Staben 101, Naturns", it: "Stava 101, Naturno", en: "Staben 101, Naturns" }
+    lat: 46.64695
+    lon: 10.97439
+
+hinweise:
+  - de: "Rad in der Bahn: Auch mit Guest Pass brauchen Sie eine Tageskarte für das Rad; sie kostet 7,50 € (Stand Dezember 2026). Plätze lassen sich nicht reservieren. Ist der Zug voll, kann das Personal Fahrräder ablehnen."
+    it: "Bici in treno: anche con il Guest Pass serve un biglietto giornaliero per la bicicletta, che costa 7,50 € (prezzo aggiornato a dicembre 2026). Non è possibile prenotare il posto. Se il treno è pieno, il personale può rifiutare le biciclette."
+    en: "Bikes on the train: even with the Guest Pass you need a day ticket for the bike, which costs €7.50 (as of December 2026). Spaces cannot be reserved, and staff may refuse bicycles when the train is full."
+  - gueltig: { bis: "2027-03-20" }
+    de: Der Ersatzbus B250 nimmt keine Räder mit.
+    it: L’autobus sostitutivo B250 non trasporta biciclette.
+    en: The B250 rail replacement bus does not carry bicycles.
+  - de: "Ohne eigenes Rad: Am Bahnhof Latsch, eine Station nach Goldrain, verleiht Papin Rent a Bike Räder und E-Bikes, in der Radsaison 2026 täglich. Gegen 7 € Aufpreis können Sie das Rad in Naturns abgeben, außer am Sonntag. Telefon +39 0474 913450."
+    it: "Per chi non ha la bici: alla stazione di Laces, una fermata dopo Coldrano, Papin Rent a Bike noleggia biciclette ed e-bike, nella stagione 2026 tutti i giorni. Con un supplemento di 7 € la bici si può riconsegnare a Naturno, tranne la domenica. Telefono +39 0474 913450."
+    en: "No bike of your own? At Latsch station, one stop beyond Goldrain, Papin Rent a Bike hires out bikes and e-bikes, daily in the 2026 season. For an extra €7 you can leave the bike in Naturns, except on Sundays. Phone +39 0474 913450."
+  - de: "Für einen ganzen Tag: Von Mals nach Meran sind es rund 60 km, großteils flach oder bergab. Leihräder gibt es auch am Bahnhof Mals; abgeben können Sie sie in Meran."
+    it: "Per una giornata intera: da Malles a Merano sono circa 60 km, per lo più in piano o in discesa. Le bici si noleggiano anche alla stazione di Malles e si possono riconsegnare a Merano."
+    en: "For a full day out: it is about 60 km from Mals to Merano, mostly level or downhill. You can also hire bikes at Mals station and leave them in Merano."
+  - gueltig: { bis: "2027-04-17" }
+    de: "Radbus BikeLiner Meran–Mals: 2026 fuhr er vom 18. April bis 4. Oktober, auch mit E-Bikes. Einsteigen konnte man nur in Meran und Mals, unterwegs nur aussteigen. Termine für 2027 waren im Dezember 2026 noch nicht veröffentlicht."
+    it: "Bus per ciclisti BikeLiner Merano–Malles: nel 2026 ha circolato dal 18 aprile al 4 ottobre, anche con e-bike a bordo. Si saliva solo a Merano e a Malles; alle fermate intermedie si poteva solo scendere. A dicembre 2026 le date per il 2027 non erano ancora state pubblicate."
+    en: "BikeLiner bus Merano–Mals: in 2026 it ran from 18 April to 4 October and also carried e-bikes. You could board only in Merano and Mals; stops along the way were for getting off only. As of December 2026, dates for 2027 had not yet been published."
+
+bild: radweg-vinschgau
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Radroute 2 „Vinschgau–Bozen“ (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:intermunicipalcyclingroutes:routes-cyclewaysintermunicipalpaths.189456
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Anschlüsse zu den Bahnhöfen, Belag)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhen)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Vinschgau Marketing, Via Claudia Augusta
+    url: https://www.vinschgau.net/de/aktivurlaub/rad-bike/via-claudia-augusta.html
+    abgerufen: "2026-12-23"
+  - name: suedtirolerland.it, Radweg Vinschgau (Latschanderschlucht, Nebenstraßen)
+    url: https://www.suedtirolerland.it/de/freizeit-aktiv/rad-mountainbike/fahrradwege/vinschgau/
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Radsaison und E-Bikes
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/e-bike-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Papin Sport, Faltblatt Radweg Vinschgau 2026 (Verleih, Rückgabe, Streckenlänge)
+    url: https://www.papinsport.com/wp-content/uploads/2026/05/Faltblatt_Radweg_Vinschgau_26-DRUCK.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan B250 Ersatzbus (gültig bis 20.3.2027)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/B250_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Südtirol Guest Pass, Fragen zur Fahrradmitnahme
+    url: https://guestpass.suedtirol.info/de
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrradmitnahme
+    url: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung/fahrradmitnahme
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, BikeLiner 2026
+    url: https://www.suedtirolmobil.info/en/news/details/discover-the-vinschgau-venosta-valley-by-bike
+    abgerufen: "2026-12-23"
+  - name: Hofschank Angerguterkeller
+    url: https://www.angergut.com/de/unser-hofschank/
+    abgerufen: "2026-12-23"
+  - name: radbar
+    url: https://www.radbar.it
+    abgerufen: "2026-12-23"

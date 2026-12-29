@@ -1,0 +1,159 @@
+# Wandertour: Von der Enzianhütte über die Lyfialm nach Zufritt
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 8 und 10 aus dem Wanderwegenetz des Landes
+
+id: lyfialm
+art: wandern
+typ: wanderung
+reihe: 70
+
+titel:
+  de: Zur Lyfialm
+  it: Alla Malga Lyfi
+  en: Hike to the Lyfialm
+kurz:
+  de: Forststraße zur Alm auf 2.165 m, dann auf Weg Nr. 10 hinunter zum Bus in Zufritt.
+  it: Strada forestale fino alla malga a 2.165 m, poi discesa sul sentiero n. 10 fino alla fermata di Gioveretto.
+  en: Forest road to the hut at 2,165 m, then down path 10 to the bus at Zufritt.
+text:
+  de: |-
+    Von der Endstation Enzianhütte kommen Sie in wenigen Minuten zur Enzianalm. Ab dort folgen Sie der Forststraße Nr. 8, die mit etwas Auf und Ab am Hang entlangführt und zuletzt in Kehren zur Lyfialm ansteigt. Für die gut drei Kilometer brauchen Sie etwa eine Stunde. Ein Abstecher von rund 15 Minuten führt weiter zu Lärchen, die mehrere hundert Jahre alt sind.
+
+    Nach der Einkehr geht es auf Weg Nr. 10 durch den Wald steil hinunter nach Zufritt, wo der Bus hält. Leichter ist der Rückweg auf der Forststraße zur Enzianhütte. Dann sind es insgesamt rund 6,4 Kilometer.
+  it: |-
+    Dal capolinea Rifugio Genziana si arriva in pochi minuti alla Malga Genziana. Da qui si segue la strada forestale n. 8, che corre a mezza costa con qualche saliscendi e infine sale a tornanti alla Malga Lyfi. Per questi tre chilometri abbondanti serve circa un’ora. Con una deviazione di circa 15 minuti si raggiungono larici plurisecolari.
+
+    Dopo la sosta il sentiero n. 10 scende ripido nel bosco fino a Gioveretto, dove ferma l’autobus. Più facile è tornare al Rifugio Genziana per la strada forestale; in tutto sono circa 6,4 chilometri.
+  en: |-
+    From the Enzianhütte terminus it is only a few minutes to the Enzianalm. From there, follow forest road 8, which runs along the slope with some ups and downs and finally climbs in hairpins to the Lyfialm. Allow about an hour for this stretch of just over three kilometres. A detour of about 15 minutes leads on to larches that are several hundred years old.
+
+    After your break, path 10 drops steeply through the forest to Zufritt, where the bus stops. The easier option is to return to the Enzianhütte on the forest road, which makes about 6.4 kilometres in all.
+
+schwierigkeit: mittel
+dauerMinuten: 110
+laengeKm: 4.3
+aufstieg: 180
+abstieg: 340
+hoechsterPunkt: 2167
+tiefsterPunkt: 1889
+rundweg: false
+saison:
+  von: 6
+  bis: 10
+  text:
+    de: Juni bis Oktober
+    it: Da giugno a ottobre
+    en: June to October
+
+start:
+  name:
+    de: Haltestelle Enzianhütte
+    it: Fermata Rifugio Genziana
+    en: Enzianhütte bus stop
+  lat: 46.48822
+  lon: 10.68743
+  hoehe: 2048
+  haltestelle:
+    name: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    linien: ["262"]
+    gehminuten: 0
+  parkplatz:
+    de: Parkplatz Hintermartell am Ende der Straße, gebührenpflichtig.
+    it: Parcheggio in fondo alla valle, alla fine della strada, a pagamento.
+    en: Hintermartell car park at the end of the road; a charge applies.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 30 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 30 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno; l’ultima corsa di ritorno è nel pomeriggio. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 30 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day, with the last bus back in the afternoon. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Enzianalm, it: Malga Genziana, en: Enzianalm }
+    lat: 46.4908
+    lon: 10.6876
+    hoehe: 2061
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    lat: 46.5038
+    lon: 10.70299
+    hoehe: 2165
+  - name: { de: Zufritt, it: Gioveretto, en: Zufritt }
+    lat: 46.4995
+    lon: 10.71221
+    hoehe: 1885
+
+wegnummern: ["8", "10"]
+
+einkehr:
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    text:
+      de: Geöffnet etwa von Ende Mai bis Mitte Oktober. Montags Ruhetag, außer im August.
+      it: Aperta all’incirca da fine maggio a metà ottobre. Chiusa il lunedì, tranne in agosto.
+      en: Open roughly from late May to mid-October. Closed on Mondays except in August.
+    kontakt:
+      telefon: "+39 333 2770100"
+      email: info@lyfialm.it
+      # Mit https antwortet die Seite mit einem falschen Zertifikat (23.12.2026).
+      web: http://www.lyfialm.it
+      adresse: { de: "Hintermartell 204, Martell", it: "Alta Valle 204, Martello", en: "Hintermartell 204, Martell" }
+    lat: 46.50404
+    lon: 10.70341
+  - name: Gasthof Zufritt
+    text:
+      de: Am Ziel, bei der Bushaltestelle. Montags und dienstags Ruhetag.
+      it: All’arrivo, vicino alla fermata. Chiuso il lunedì e il martedì.
+      en: At the end of the walk, by the bus stop. Closed on Mondays and Tuesdays.
+    kontakt:
+      telefon: "+39 334 3553688"
+      adresse: { de: "Hintermartell 209, Martell", it: "Alta Valle 209, Martello", en: "Hintermartell 209, Martell" }
+    lat: 46.4994
+    lon: 10.7131
+
+hinweise:
+  - de: Weg Nr. 10 ist ein steiler Bergweg. Dafür brauchen Sie feste Schuhe und einen sicheren Tritt.
+    it: "Il n. 10 è un ripido sentiero di montagna: servono scarponi e passo sicuro."
+    en: Path 10 is a steep mountain path. You need sturdy boots and a sure foot.
+  - de: Die Forststraße eignet sich auch für geländegängige Kinderwagen. Gehen Sie in diesem Fall auf demselben Weg zurück.
+    it: La strada forestale è adatta anche ai passeggini da trekking. In questo caso la percorra anche al ritorno.
+    en: The forest road is also suitable for all-terrain pushchairs. In that case, use it for the way back too.
+  - de: Halten Sie Abstand zu Weidetieren, schließen Sie die Gatter und führen Sie Hunde an der Leine.
+    it: Mantenga la distanza dagli animali al pascolo, richiuda i cancelli e tenga i cani al guinzaglio.
+    en: Keep your distance from grazing animals, close gates behind you and keep dogs on a lead.
+
+bild: lyfialm
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 8 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12174637
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 10 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164939
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestellen, Parkplatz)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Lyfialm, Sommer (Gehzeiten, Kinderwagen, alte Lärchen)
+    url: http://www.lyfialm.it/de/sommer.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Lyfialm
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/almen-schutzhuetten/121160199-lyfi-alm.html
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Lyfialm vom Parkplatz Zufritt (Weg 10, Schwierigkeit)
+    url: https://www.almenrausch.at/touren/detail/lyfialm-2165-m-vom-parkplatz-zufritt/
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Öffnung und Ruhetage)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

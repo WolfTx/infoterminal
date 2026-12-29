@@ -1,0 +1,40 @@
+# Inhalte, die nur am Bildschirm in der Empfangshalle erscheinen, nie auf den Handy-Seiten
+#
+# Schema: web/scripts/content-schema.mjs
+# Beim WLAN steht hier nur der Text. Netzname und Passwort gehören nicht in diese Datei und in kein
+# Repo: Das Personal trägt sie unter /verwaltung/wlan ein, bei der Vorführung kommen sie vom eigenen
+# Netz des Geräts. Gibt es beides nicht, zeigt das Terminal den Abschnitt „WLAN“ aus haus.yaml.
+
+eintraege:
+  - id: wlan
+    symbol: wifi
+    titel:
+      de: WLAN
+      it: Wi-Fi
+      en: Wi-Fi
+    text:
+      de: |-
+        Das WLAN ist für Sie kostenlos.
+
+        **Mit dem Handy:** Öffnen Sie die Kamera, richten Sie sie auf den QR-Code und tippen Sie auf den Hinweis, der erscheint.
+
+        **Mit dem Laptop:** Wählen Sie in den WLAN-Einstellungen das Netz aus und geben Sie das Passwort ein. Achten Sie dabei auf Groß- und Kleinschreibung.
+
+        Klappt es nicht, hilft Ihnen die Rezeption gerne.
+      it: |-
+        Il Wi-Fi è gratuito.
+
+        **Con il telefono:** apra la fotocamera, inquadri il codice QR e tocchi l’avviso che compare.
+
+        **Con il computer portatile:** scelga la rete nelle impostazioni Wi-Fi e inserisca la password, rispettando maiuscole e minuscole.
+
+        Se non funziona, la reception La aiuta volentieri.
+      en: |-
+        Wi-Fi is free of charge.
+
+        **On your phone:** open the camera, point it at the QR code and tap the message that appears.
+
+        **On a laptop:** choose the network in your Wi-Fi settings and enter the password. It is case-sensitive.
+
+        If it does not work, reception will be happy to help.
+    stand: belegt

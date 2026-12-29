@@ -1,0 +1,14 @@
+[
+ {
+  "id": "wlan",
+  "symbol": "wifi",
+  "titel": "WLAN",
+  "textHtml": "<p>Das WLAN ist für Sie kostenlos.</p>\n<p><strong>Mit dem Handy:</strong> Öffnen Sie die Kamera, richten Sie sie auf den QR‑Code und tippen Sie auf den Hinweis, der erscheint.</p>\n<p><strong>Mit dem Laptop:</strong> Wählen Sie in den WLAN-Einstellungen das Netz aus und geben Sie das Passwort ein. Achten Sie dabei auf Groß- und Kleinschreibung.</p>\n<p>Klappt es nicht, hilft Ihnen die Rezeption gerne.</p>",
+  "stand": "belegt",
+  "wlan": {
+   "name": "Berghotel Muster-Gast",
+   "passwort": "muster-passwort",
+   "art": "WPA"
+  }
+ }
+]

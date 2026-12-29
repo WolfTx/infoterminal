@@ -1,0 +1,10 @@
+// Sicherheitsupdates von selbst einspielen; wann, sagen die Zeitgeber apt-daily und
+// apt-daily-upgrade.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+// Ohne Netz ist die Suche gescheitert. Sonst gälte sie als erledigt, und die Diagnose könnte nicht warnen,
+// wenn die Updates ausbleiben.
+APT::Update::Error-Mode "any";
+// Neu gestartet wird nur um 03:30 Uhr (infoterminal-neustart.timer).
+Unattended-Upgrade::Automatic-Reboot "false";

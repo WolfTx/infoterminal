@@ -1,0 +1,9 @@
+[Unit]
+Description=Info-Terminal: nächtlicher Neustart
+
+[Timer]
+OnCalendar=*-*-* 03:30
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

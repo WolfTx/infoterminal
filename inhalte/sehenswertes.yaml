@@ -1,0 +1,1105 @@
+# Sehenswertes in Martell und im Vinschgau, nach Entfernung vom Hotel geordnet
+#
+# Schema: web/scripts/content-schema.mjs
+# „anreise“ steht auf der Seite unter „Vom Hotel aus“, „oeffnung“ unter „Öffnungszeiten“, „eintritt“
+# unter „Eintritt“, „hinweise“ unter „Gut zu wissen“. „entfernungKm“ sind die Straßenkilometer ab Hotel bis
+# zum Ort oder zu seinem Parkplatz; die Zahl steht in den Listen und muss zu „anreise“ passen.
+#
+# „offen“ sind die Zeiträume des Jahres, in denen man den Ort besuchen kann, als Monat-Tag und auch über
+# Neujahr hinweg. Danach richten sich Reihenfolge und „Wieder ab …“ in der Auswahl. Ohne die Angabe gilt der
+# Ort als offen. Beginnt ein Zeitraum am Monatsersten, steht dort nur der Monat; das passt auch, wenn der
+# genaue Tag noch nicht feststeht.
+#
+# „tour“ nennt die Tour, auf der man den Ort erkundet: den Dateinamen aus „touren/“ ohne Endung. Von der Seite
+# des Orts führt dann eine Schaltfläche dorthin. Passt die Tour nicht zur Jahreszeit, rückt auch der Ort nach
+# hinten, trägt „Geeignet ab …“ und denselben Hinweis wie sie. Nur eintragen, wo man ohne die Tour nicht viel
+# sieht. Einen Hof, zu dem auch eine Straße führt, besucht man zu jeder Zeit.
+#
+# Lage und Straßenkilometer kommen aus OpenStreetMap, Fahrzeiten aus den Fahrplänen 262 und 250.
+#
+# Wann nachsehen?
+# - 13.03.2027: Danach verschwinden die beiden Wettkämpfe beim Biathlonzentrum von selbst („gueltig“); im
+#   Dezember die Termine des neuen Winters eintragen.
+# - 20.03.2027: Bis dahin gilt der Fahrplan der Bahn. Fahrzeiten bei Latsch, Kastelbell, Laas und Juval prüfen.
+# - März und April 2027: Termine und Preise für St. Stephan, Kastelbell, Laas, Juval und Latsch, dazu „offen“.
+#   Bei Juval wechseln die Tage jedes Jahr.
+# - Mai 2027: Öffnungstage von Stallwies und der Erdbeerwelt, Bus 258 nach Stallwies, Termine für das Schießen im
+#   Biathlonzentrum.
+# - Zwischendurch: Ist die Spitalkirche in Latsch wieder offen?
+
+orte:
+  - id: pfarrkirche-st-walburga
+    art: kirche
+    reihe: 10
+    titel:
+      de: Pfarrkirche St. Walburga
+      it: Chiesa parrocchiale di Santa Walburga
+      en: St. Walburga parish church
+    kurz:
+      de: Dorfkirche von Martell, 1440 geweiht, mit barockem Deckengemälde von 1759.
+      it: La chiesa di Martello, consacrata nel 1440, con un dipinto barocco del 1759 sul soffitto.
+      en: Martell’s village church, consecrated in 1440, with a baroque ceiling painting from 1759.
+    text:
+      de: |-
+        Die Kirche steht mitten in Martell Dorf. Sie wurde 1440 geweiht, 1650 erweitert und 1759 noch einmal verlängert. Aus demselben Jahr stammt das barocke Deckengemälde im Langhaus, signiert vom kaiserlich-königlichen Kammermaler Adam Mölck. Der neuromanische Altar kam 1887 dazu.
+
+        Eine erste Kirche soll es im Tal schon um 1203 gegeben haben: romanisch, mit einem Turm über dem Chor und einer runden Apsis. Eine Urkunde von 1303 nennt eine Kapelle der heiligen Walburga.
+      it: |-
+        La chiesa si trova nel centro di Martello Paese. Fu consacrata nel 1440, ampliata nel 1650 e ulteriormente allungata nel 1759. Allo stesso anno risale il dipinto barocco sul soffitto della navata, firmato da Adam Mölck, pittore della corte imperiale. L’altare neoromanico è del 1887.
+
+        Una prima chiesa sarebbe esistita nella valle già intorno al 1203: romanica, con il campanile sopra il coro e un’abside semicircolare. Un documento del 1303 cita una cappella di Santa Walburga.
+      en: |-
+        The church stands in the centre of Martell village. It was consecrated in 1440, enlarged in 1650 and extended again in 1759. The baroque ceiling painting in the nave dates from the same year and is signed by the imperial court painter Adam Mölck. The neo-Romanesque altar was added in 1887.
+
+        An earlier church is said to have stood in the valley as far back as around 1203: Romanesque, with a tower above the choir and a rounded apse. A document from 1303 mentions a chapel of St. Walburga.
+    ort: { de: Martell Dorf, it: Martello Paese, en: Martell village }
+    lat: 46.56531
+    lon: 10.78246
+    hoehe: 1310
+    entfernungKm: 1.3
+    anreise:
+      de: "1,3 km bergauf, zu Fuß etwa 25 Minuten. Bus 262 ab Gand: 3 Minuten bis Martell Dorf."
+      it: "1,3 km in salita, circa 25 minuti a piedi. Autobus 262 dalla fermata Gand: 3 minuti fino a Martello Paese."
+      en: "1.3 km uphill, about 25 minutes on foot. Bus 262 from Gand: 3 minutes to Martell village."
+    oeffnung:
+      de: Im Sommer täglich zugänglich. Für den Winter fragen Sie bitte an der Rezeption nach.
+      it: In estate visitabile tutti i giorni. Per l’inverno chieda alla reception.
+      en: Open to visitors daily in summer. For winter, please ask at reception.
+    kontakt:
+      adresse: { de: "Meiern 94, Martell", it: "Meiern 94, Martello", en: "Meiern 94, Martell" }
+    bild: st-walburga
+    stand: belegt
+    quellen:
+      - name: Wikipedia, Martelltal (Urkunde von 1303, Deckengemälde)
+        url: https://de.wikipedia.org/wiki/Martelltal
+        abgerufen: "2026-12-23"
+        lizenz: CC BY-SA 4.0
+      - name: IDM Südtirol, Pfarrkirche zur Hl. Walburga
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi93636e0fb9494504983c68cf78e518aa.pfarrkirche-zur-hl--walburga.martell
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: culturamartell
+    art: museum
+    reihe: 20
+    titel:
+      de: Besucherzentrum culturamartell
+      it: Centro visite culturamartell
+      en: culturamartell visitor centre
+    kurz:
+      de: Ausstellung des Nationalparks über das Leben der Bergbauern im Martelltal, einst und heute.
+      it: La mostra del Parco Nazionale sulla vita dei contadini di montagna in Val Martello, ieri e oggi.
+      en: A National Park exhibition on the life of the Martell Valley’s mountain farmers, past and present.
+    text:
+      de: |-
+        Das Besucherzentrum des Nationalparks Stilfserjoch zeigt den Bergbauernhof als Betrieb, der sich selbst versorgte. In Ton- und Filmaufnahmen erzählen Talbewohner von der Arbeit am Berg, von Bräuchen und lustigen Begebenheiten. Herzstück der Ausstellung ist die Stube.
+
+        Zu sehen ist auch ein Dolch aus der frühen Bronzezeit, gefunden im hinteren Martelltal. Eine Sonderausstellung befasst sich mit der Lärche. Führungen gibt es nach Vereinbarung. Das Haus hat einen Aufzug.
+      it: |-
+        Il centro visite del Parco Nazionale dello Stelvio presenta il maso di montagna come un’azienda autosufficiente. In registrazioni audio e video gli abitanti della valle raccontano il lavoro in montagna, le usanze e qualche episodio divertente. Il cuore della mostra è la «Stube», il soggiorno contadino.
+
+        È esposto anche un pugnale dell’antica età del bronzo, trovato nell’alta Val Martello. Una mostra temporanea è dedicata al larice. Le visite guidate si svolgono su appuntamento. L’edificio ha un ascensore.
+      en: |-
+        This Stelvio National Park visitor centre presents the mountain farm as a self-sufficient household. In audio and film recordings, people from the valley talk about working on the mountain, about local customs and a few funny incidents. The heart of the exhibition is the “Stube”, the traditional farmhouse parlour.
+
+        Also on show is an early Bronze Age dagger found in the upper Martell Valley. A special exhibition looks at the larch. Guided tours are available by arrangement, and the building has a lift.
+    ort: Trattla
+    lat: 46.57109
+    lon: 10.79575
+    hoehe: 1140
+    entfernungKm: 2.2
+    anreise:
+      de: "2,2 km talauswärts. Bus 262 ab Gand: 4 Minuten bis Trattla; die Haltestelle liegt direkt vor dem Besucherzentrum."
+      it: "2,2 km verso l’imbocco della valle. Autobus 262 dalla fermata Gand: 4 minuti fino a Trattla; la fermata è proprio davanti al centro visite."
+      en: "2.2 km down the valley. Bus 262 from Gand: 4 minutes to Trattla; the stop is right outside the visitor centre."
+    oeffnung:
+      de: 2. Jänner bis 31. März und 2. Mai bis 31. Oktober, Dienstag bis Samstag 9:30 bis 12:30 und 14:30 bis 17:30 Uhr. An Feiertagen geschlossen.
+      it: Dal 2 gennaio al 31 marzo e dal 2 maggio al 31 ottobre, da martedì a sabato, dalle 9:30 alle 12:30 e dalle 14:30 alle 17:30. Chiuso nei giorni festivi.
+      en: 2 January to 31 March and 2 May to 31 October, Tuesday to Saturday, 9:30 to 12:30 and 14:30 to 17:30. Closed on public holidays.
+    offen: [{ von: "01-02", bis: "03-31" }, { von: "05-02", bis: "10-31" }]
+    eintritt:
+      de: 3 €; von 6 bis 14 und ab 65 Jahren 2 €; Familien 7 €, mit einem Elternteil 4 €
+      it: 3 €; 2 € dai 6 ai 14 anni e dai 65 anni in su; famiglie 7 €, con un solo genitore 4 €
+      en: €3; €2 for ages 6 to 14 and 65 and over; families €7, with one parent €4
+    kontakt:
+      telefon: "+39 0473 745027"
+      email: info@culturamartell.com
+      web: https://www.nationalpark-stelvio.it
+      adresse: { de: "Trattla 246, Martell", it: "Trattla 246, Martello", en: "Trattla 246, Martell" }
+    stand: belegt
+    quellen:
+      - name: Nationalpark Stilfserjoch, Besucherzentrum culturamartell
+        url: https://www.nationalpark-stelvio.it/de/erleben/besucherzentren-des-nationalparks/culturamartell.html
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Besucherzentrum culturamartell (Aufzug, Haltestelle)
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoie3ebb0f46e22d5c7ce2cf735cf0ee157.besucherzentrum-culturamartell.ennewasser
+        abgerufen: "2026-12-23"
+      - name: Open Data Hub Südtirol, Museen in Südtirol, culturamartell (Vergleich der Zeiten)
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi1309siag
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: erdbeeren
+    art: hof
+    reihe: 30
+    titel:
+      de: Erdbeeren aus dem Martelltal
+      it: Le fragole della Val Martello
+      en: Strawberries from the Martell Valley
+    kurz:
+      de: Erdbeeren wachsen hier auf 900 bis 1.800 m. Im Laden in Trattla gibt es sie von Juni bis September.
+      it: Crescono tra i 900 e i 1.800 m. Nel negozio di Trattla si trovano da giugno a settembre.
+      en: They grow at 900 to 1,800 m. The shop in Trattla sells them from June to September.
+    text:
+      de: |-
+        Im Martelltal wachsen Erdbeeren und andere Beeren auf 900 bis 1.800 Metern. Der Nationalpark nennt es das höchstgelegene zusammenhängende Erdbeeranbaugebiet Europas. In dieser Höhe reifen die Früchte langsamer. Gepflückt wird von Hand.
+
+        Frische Erdbeeren verkauft von Juni bis September die Südtiroler Erdbeerwelt in Trattla, der Laden der Marteller Erzeugergenossenschaft. Je nach Monat bekommen Sie dort auch Gemüse, Säfte, Marmeladen und Kräuter aus der Gegend.
+
+        An den Feldern entlang führt der Südtiroler Erdbeer-Weg. Sie finden ihn unter „Wandern“.
+      it: |-
+        In Val Martello le fragole e altri piccoli frutti crescono tra i 900 e i 1.800 metri. Secondo il Parco Nazionale è la più alta zona contigua di coltivazione delle fragole in Europa. A questa quota i frutti maturano più lentamente. La raccolta si fa a mano.
+
+        Da giugno a settembre le fragole fresche si comprano a Trattla, al Mondo della Fragola Altoatesina, il negozio della cooperativa dei produttori di Martello. A seconda del mese vi trova anche verdure, succhi, marmellate ed erbe aromatiche della zona.
+
+        Lungo i campi passa il Sentiero altoatesino delle fragole. Lo trova alla voce «Escursioni».
+      en: |-
+        In the Martell Valley, strawberries and other berries grow at 900 to 1,800 metres. The National Park calls the valley the highest contiguous strawberry-growing area in Europe. At this altitude the fruit ripens more slowly. It is picked by hand.
+
+        From June to September you can buy fresh strawberries in Trattla at the Südtiroler Erdbeerwelt, the shop run by the Martell growers’ cooperative. Depending on the month, it also sells vegetables, juices, jams and herbs from the area.
+
+        The South Tyrol Strawberry Trail runs past the fields. You will find it under “Hiking”.
+    ort: Trattla
+    lat: 46.57117
+    lon: 10.79546
+    hoehe: 1140
+    entfernungKm: 2.2
+    anreise:
+      de: "2,2 km talauswärts, beim Besucherzentrum culturamartell. Bus 262 ab Gand: 4 Minuten bis Trattla."
+      it: "2,2 km verso l’imbocco della valle, accanto al centro visite culturamartell. Autobus 262 dalla fermata Gand: 4 minuti fino a Trattla."
+      en: "2.2 km down the valley, next to the culturamartell visitor centre. Bus 262 from Gand: 4 minutes to Trattla."
+    oeffnung:
+      de: Der Laden macht im Winter Pause. Die genauen Zeiten erfahren Sie am Telefon.
+      it: Il negozio fa una pausa invernale. Per gli orari precisi si informi per telefono.
+      en: The shop closes for a winter break. Please phone for exact opening times.
+    # So lange gibt es Erdbeeren; der Laden hat davor und danach anderes im Angebot.
+    offen: [{ von: "06-01", bis: "09-30" }]
+    kontakt:
+      name: { de: Südtiroler Erdbeerwelt, it: Mondo della Fragola Altoatesina, en: Südtiroler Erdbeerwelt }
+      telefon: "+39 0473 745005"
+      email: meg@vip.coop
+      adresse: { de: "Trattla 246, Martell", it: "Trattla 246, Martello", en: "Trattla 246, Martell" }
+    bild: erdbeeren
+    stand: belegt
+    quellen:
+      - name: Nationalpark Stilfserjoch, Martelltal
+        url: https://www.nationalpark-stelvio.it/de/der-nationalpark/erlebnisorte-in-der-nationalpark-region/martelltal.html
+        abgerufen: "2026-12-23"
+      - name: Nationalpark Stilfserjoch, MEG Erzeugergenossenschaft Martell
+        url: https://www.nationalpark-stelvio.it/de/geniessen/nachhaltige-produzenten-im-nationalpark/meg-erzeugergenossenschaft-martell.html
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Erdbeerweg (Meldung zur Sperre)
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi8ea5718fc97690c890e16c3e5b2b26df.suedtiroler-erdbeer-weg.ennewasser
+        abgerufen: "2026-12-23"
+      - name: VI.P, Südtiroler Erdbeerwelt
+        url: https://www.vip.coop/de/rezepte-gefl%C3%BCster/s%C3%BCdtiroler-erdbeerwelt/142-0.html
+        abgerufen: "2026-12-23"
+      - name: VI.P, Verkaufspunkte Vinschgau (Winterpause, Telefon)
+        url: https://www.vip.coop/de/menschen-marken/verkaufspunkte-vinschgau/42-0.html
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: maria-in-der-schmelz
+    art: kirche
+    reihe: 40
+    titel:
+      de: Kapelle St. Maria in der Schmelz
+      it: Cappella di Santa Maria alla Fonderia
+      en: Chapel of St. Maria in der Schmelz
+    kurz:
+      de: Knappenkapelle von 1711 im Wald, wo früher Erz aus dem Martelltal geschmolzen wurde.
+      it: Cappella costruita nel 1711 per i minatori, nel bosco dove un tempo si fondeva il minerale della valle.
+      en: A miners’ chapel from 1711 in the woods, where ore from the valley was once smelted.
+    text:
+      de: |-
+        Im Martelltal wurde schon 1448 nach Erz gegraben, hier auf der Schmelz standen die Schmelzöfen. Für ihre Knappen stifteten die Grafen Hendl aus Kastelbell 1711 diese Kapelle. Im Hungerjahr 1816 wurde sie verkauft, 1856 bekam sie einen Turm, 1894 wurde sie neugotisch umgestaltet.
+
+        Bis nach dem Zweiten Weltkrieg zogen die Marteller zum Fest der Kapelle in einer Prozession vom Dorf hierher. Gefeiert wird es noch immer am ersten Sonntag im Juli, mit einer Feldmesse und einer Predigt vom Findling neben der Kapelle.
+
+        Im Winter führt ein leichter Spaziergang hierher. Sie finden ihn unter „Wandern“.
+      it: |-
+        In Val Martello l’attività mineraria è documentata già nel 1448; qui, alla Fonderia, si trovavano i forni per fondere il minerale. Nel 1711 i conti Hendl di Castelbello fecero costruire questa cappella per i loro minatori. Nel 1816, anno di carestia, fu venduta; nel 1856 ebbe il campanile e nel 1894 fu trasformata in stile neogotico.
+
+        Fin dopo la Seconda guerra mondiale gli abitanti di Martello venivano qui in processione dal paese per la festa della cappella. La si celebra ancora la prima domenica di luglio, con una messa all’aperto e la predica dal masso accanto alla cappella.
+
+        D’inverno ci si arriva con una facile passeggiata. La trova alla voce «Escursioni».
+      en: |-
+        Mining in the valley is recorded as early as 1448, and the smelting works (“Schmelz”) stood here. In 1711 the Counts of Hendl from Kastelbell had this chapel built for their miners. It was sold in the famine year of 1816, given a tower in 1856 and remodelled in neo-Gothic style in 1894.
+
+        Until after the Second World War, the people of Martell came here in procession from the village for the chapel’s feast day. It is still celebrated on the first Sunday in July, with an open-air mass and a sermon preached from the boulder beside the chapel.
+
+        For an easy winter walk to the chapel, see “Hiking”.
+    ort: { de: Martell, it: Martello, en: Martell }
+    lat: 46.53207
+    lon: 10.74783
+    hoehe: 1555
+    entfernungKm: 4
+    anreise:
+      de: "4 km taleinwärts. Bus 262 ab Gand: 7 Minuten bis St. Maria in der Schmelz (Anfang November bis Mitte Mai nicht täglich), dann 300 Meter zu Fuß."
+      it: "4 km verso l’alta valle. Autobus 262 dalla fermata Gand: 7 minuti fino a Santa Maria alla Fonderia (da inizio novembre a metà maggio non tutti i giorni), poi 300 metri a piedi."
+      en: "4 km up the valley. Bus 262 from Gand: 7 minutes to St. Maria in der Schmelz (not daily from early November to mid-May), then a 300-metre walk."
+    oeffnung:
+      de: Im Sommer täglich zugänglich. Für den Winter fragen Sie bitte an der Rezeption nach.
+      it: In estate visitabile tutti i giorni. Per l’inverno chieda alla reception.
+      en: Open to visitors daily in summer. For winter, please ask at reception.
+    stand: belegt
+    quellen:
+      - name: Wikipedia, Martelltal (Bergbau, Schmelzöfen)
+        url: https://de.wikipedia.org/wiki/Martelltal
+        abgerufen: "2026-12-23"
+        lizenz: CC BY-SA 4.0
+      - name: IDM Südtirol, Kapelle St. Maria in der Schmelz
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi8bda7272e3fd4165b1102cd3fde1f38c.kapelle-st-maria-in-der-schmelz.martell
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: biathlonzentrum
+    art: sport
+    reihe: 50
+    titel:
+      de: Biathlonzentrum Martell
+      it: Centro biathlon Martello
+      en: Martell biathlon centre
+    kurz:
+      de: Loipen im Winter, Skirollerstrecke im Sommer, dazu ein Schießstand mit 30 Bahnen auf 1.700 m.
+      it: Piste da fondo d’inverno, pista da skiroll d’estate e un poligono con 30 linee di tiro a 1.700 m.
+      en: Cross-country trails in winter, a roller-ski track in summer and a 30-lane shooting range at 1,700 m.
+    text:
+      de: |-
+        1992 fanden im Martelltal die ersten Biathlonrennen statt. Heute wird in Grogg das ganze Jahr trainiert, im Winter auf den Loipen, im Sommer auf der Skirollerstrecke. 2025 wurde hier die Europameisterschaft ausgetragen.
+
+        Auch Gäste können das Schießen ausprobieren. 2026 gab es von Mai bis Oktober jeden zweiten Mittwoch ein Training, ab 12 Jahren und mit dem Guest Pass kostenlos. Die Termine für 2027 erfahren Sie beim Tourismusverein Latsch-Martell: +39 0473 623109.
+      it: |-
+        Nel 1992 si disputarono in Val Martello le prime gare di biathlon. Oggi a Grogg ci si allena tutto l’anno, d’inverno sulle piste da fondo e d’estate sulla pista da skiroll. Nel 2025 il centro ha ospitato i Campionati europei.
+
+        Anche gli ospiti possono provare il tiro a segno. Nel 2026, da maggio a ottobre, c’era un allenamento a mercoledì alterni, dai 12 anni in su e gratuito con il Guest Pass. Per le date del 2027 si rivolga all’associazione turistica Laces-Val Martello: +39 0473 623109.
+      en: |-
+        The Martell Valley held its first biathlon races in 1992. Today athletes train at Grogg all year round, on the cross-country trails in winter and on the roller-ski track in summer. The centre hosted the European Championships in 2025.
+
+        Visitors can try the shooting range too. In 2026 there was a session every other Wednesday from May to October, for ages 12 and up and free with the Guest Pass. For dates in 2027, please ask the Latsch-Martell tourist office: +39 0473 623109.
+    ort: { de: "Grogg, Martell", it: "Grogg, Martello", en: "Grogg, Martell" }
+    lat: 46.51619
+    lon: 10.72704
+    hoehe: 1700
+    entfernungKm: 7
+    anreise:
+      de: "7 km taleinwärts. Bus 262 ab Gand: 14 Minuten bis Biathlonzentrum (Anfang November bis Mitte Mai nicht täglich)."
+      it: "7 km verso l’alta valle. Autobus 262 dalla fermata Gand: 14 minuti fino al centro biathlon (da inizio novembre a metà maggio non tutti i giorni)."
+      en: "7 km up the valley. Bus 262 from Gand: 14 minutes to the biathlon centre (not daily from early November to mid-May)."
+    oeffnung:
+      de: Loipen je nach Schnee von 8:00 bis 17:00 Uhr, bei Wettkämpfen gesperrt. Den aktuellen Stand finden Sie auf biathlon-martell.com.
+      it: Piste da fondo dalle 8:00 alle 17:00 a seconda dell’innevamento, chiuse durante le gare. La situazione aggiornata è su biathlon-martell.com.
+      en: "Cross-country trails: open 8:00 to 17:00 depending on snow, closed during competitions. For the current status, see biathlon-martell.com."
+    eintritt:
+      de: "Langlauf: Tageskarte 10 €, 7 Tage 35 €, unter 16 Jahren frei. Karten und Leihausrüstung gibt es im Hotel Waldheim."
+      it: "Sci di fondo: giornaliero 10 €, 7 giorni 35 €, gratis sotto i 16 anni. Biglietti e noleggio all’Hotel Waldheim."
+      en: "Cross-country skiing: day ticket €10, 7 days €35, free under 16. Tickets and equipment hire at Hotel Waldheim."
+    hinweise:
+      - gueltig: { bis: "2027-01-24" }
+        de: Vom 21. bis 24. Jänner 2027 finden hier die Rennen des Para-Biathlon-Weltcups statt.
+        it: Dal 21 al 24 gennaio 2027 si disputano qui le gare della Coppa del mondo di para biathlon.
+        en: The races of the Para Biathlon World Cup take place here from 21 to 24 January 2027.
+      - gueltig: { bis: "2027-03-13" }
+        de: Vom 10. bis 13. März 2027 findet hier das Finale des IBU-Cups statt.
+        it: Dal 10 al 13 marzo 2027 si svolge qui la finale della IBU Cup.
+        en: The IBU Cup Final takes place here from 10 to 13 March 2027.
+    kontakt:
+      telefon: "+39 380 7486879"
+      email: info@biathlon-martell.com
+      web: { de: "https://www.biathlon-martell.com", it: "https://www.biathlon-martell.com/it", en: "https://www.biathlon-martell.com/en" }
+      adresse: { de: "Hintermartell 292, Martell", it: "Alta Valle 292, Martello", en: "Hintermartell 292, Martell" }
+    stand: belegt
+    quellen:
+      - name: Biathlonzentrum Martell (Geschichte, Termine)
+        url: https://www.biathlon-martell.com/
+        abgerufen: "2026-12-23"
+      - name: Biathlonzentrum Martell, Para-Biathlon-Weltcup (21. bis 24. Jänner)
+        url: https://www.biathlon-martell.com/de/events/para-biathlon-weltcup
+        abgerufen: "2026-12-23"
+      - name: Internationaler Biathlon-Verband, Kalender Para-Biathlon 2026/27 (Woche vom 18. bis 24. Jänner)
+        url: https://www.biathlonworld.com/news/ibu-unveils-2026-2027-para-biathlon-calendar-with-world-championships-in-pokljuka/1iMRcvJSwwgvUSkNDz0q4x
+        abgerufen: "2026-12-23"
+      - name: Biathlonzentrum Martell, Über uns (30 Schießstände, Höhe)
+        url: https://www.biathlon-martell.com/de/kontakt/ueber-uns
+        abgerufen: "2026-12-23"
+      - name: Biathlonzentrum Martell, Loipen (Öffnungszeit)
+        url: https://www.biathlon-martell.com/de/winter/loipen
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (30 Schießstände, Sperre bei Wettkämpfen)
+        url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: Biathlonzentrum Martell, Winter (Preise, Karten, Verleih)
+        url: https://www.biathlon-martell.com/de/winter
+        abgerufen: "2026-12-23"
+      - name: Biathlonzentrum Martell, Gästebiathlon 2026
+        url: https://www.biathlon-martell.com/de/sommer/gaestebiathlon
+        abgerufen: "2026-12-23"
+      - name: Nationalpark Stilfserjoch, Langlauf und Biathlon (zum Vergleich)
+        url: https://www.nationalpark-stelvio.it/de/erleben/wintersport/langlauf-biathlon.html
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+
+  - id: burgen-montani
+    art: burg
+    reihe: 60
+    titel:
+      de: St. Stephan und die Burgen Montani
+      it: Santo Stefano e i castelli di Montani
+      en: St. Stephan’s chapel and the Montani castles
+    kurz:
+      de: Kleine Kapelle, innen ganz mit Fresken aus dem 15. Jahrhundert ausgemalt, neben zwei Burgruinen.
+      it: Una piccola cappella tutta affrescata nel Quattrocento, accanto alle rovine di due castelli.
+      en: A small chapel painted throughout with 15th-century frescoes, beside two ruined castles.
+    text:
+      de: |-
+        Von außen wirkt die Kapelle schlicht. Innen ist sie ganz mit Fresken aus dem 15. Jahrhundert ausgemalt, einem der umfangreichsten gotischen Zyklen Tirols. Den einen Teil malte um 1430/40 eine lombardisch geprägte Werkstatt, die Passion und das Jüngste Gericht später eine schwäbische.
+
+        Gleich daneben steht die Burg Obermontani, 1228 als Trutzburg gegen die Bischöfe von Chur gebaut. Hier wurde eine Handschrift des Nibelungenliedes von 1323 gefunden, die heute in der Staatsbibliothek zu Berlin liegt. Weiter nördlich steht die Ruine Untermontani. Beide Burgen sind nur von außen zu sehen.
+      it: |-
+        Da fuori la cappella sembra modesta. All’interno è interamente affrescata: le pitture del XV secolo formano uno dei più ampi cicli gotici del Tirolo. Una parte fu dipinta intorno al 1430–40 da una bottega di influsso lombardo, la Passione e il Giudizio universale più tardi da una bottega sveva.
+
+        Accanto si trova il castello di Montani di Sopra, costruito nel 1228 come roccaforte contro i vescovi di Coira. Qui fu ritrovato un manoscritto del Canto dei Nibelunghi del 1323, oggi alla Biblioteca di Stato di Berlino. Più a nord si trovano le rovine di Montani di Sotto. I due castelli si vedono solo dall’esterno.
+      en: |-
+        From the outside the chapel looks plain. Inside, it is covered in 15th-century frescoes, one of the most extensive Gothic cycles in Tyrol. One part was painted around 1430–40 by a workshop with Lombard influences; the Passion and the Last Judgement were painted later by a Swabian workshop.
+
+        Right beside it stands Obermontani, a castle built in 1228 as a stronghold against the bishops of Chur. A manuscript of the Nibelungenlied from 1323 was found here; it is now in the Berlin State Library. Further north lies the ruin of Untermontani. Both castles can only be seen from the outside.
+    ort: Morter
+    lat: 46.6003
+    lon: 10.82489
+    hoehe: 770
+    entfernungKm: 8
+    anreise:
+      de: "8 km talauswärts bis zum Parkplatz in Morter, dann etwa 15 Minuten zu Fuß bergauf. Bus 262 ab Gand: 15 Minuten bis Morter, von der Haltestelle gehen Sie rund 1,5 km, etwa 25 Minuten."
+      it: "8 km verso l’imbocco della valle fino al parcheggio di Morter, poi circa 15 minuti a piedi in salita. Autobus 262 dalla fermata Gand: 15 minuti fino a Morter; dalla fermata sono circa 1,5 km, 25 minuti a piedi."
+      en: "8 km down the valley to the car park in Morter, then about 15 minutes’ walk uphill. Bus 262 from Gand: 15 minutes to Morter; from the stop it is about 1.5 km, or 25 minutes on foot."
+    oeffnung:
+      de: "Kapelle: Anfang April bis 31. Oktober, Freitag und Samstag 14:30 bis 17:30 Uhr. Im Winter geschlossen."
+      it: "Cappella: da inizio aprile al 31 ottobre, venerdì e sabato dalle 14:30 alle 17:30. Chiusa in inverno."
+      en: "Chapel: early April to 31 October, Friday and Saturday 14:30 to 17:30. Closed in winter."
+    offen: [{ von: "04-01", bis: "10-31" }]
+    eintritt:
+      de: "Kapelle: 5 €, ermäßigt 4 €, Familien 10 €, unter 6 Jahren frei"
+      it: "Cappella: 5 €, ridotto 4 €, famiglie 10 €, gratis sotto i 6 anni"
+      en: "Chapel: €5, reduced €4, families €10, free under 6"
+    kontakt:
+      name: { de: St. Stephan (Schloss Tirol), it: Santo Stefano (Castel Tirolo), en: St. Stephan’s chapel (Schloss Tirol) }
+      telefon: "+39 0473 220221"
+      email: info@schlosstirol.it
+      web: { de: "https://www.schlosstirol.it", it: "https://www.schlosstirol.it/it/", en: "https://www.schlosstirol.it/en/" }
+      adresse: { de: "Obermontaniweg, Morter", it: "Via Montani di Sopra, Morter", en: "Obermontaniweg, Morter" }
+    bild: st-stephan
+    stand: belegt
+    quellen:
+      - name: Open Data Hub Südtirol, Museen in Südtirol, Kapelle St. Stephan (Öffnung, Verwaltung)
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi1623siag
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+      - name: suedtirolerland.it, Stephanus-Kapelle Obermontani (Fresken, Preise, Saisonstart 2027)
+        url: https://www.suedtirolerland.it/de/highlights/sehenswuerdigkeiten/stephanus-kapelle-obermontani/
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Burgkapelle St. Stephan
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi082a8d87c4ba4cf1a4189faec75c42c7.burgkapelle-st--stephan.morter
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Burg Obermontani
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi86f6168f4b874488a3a8ffb5a6f899ce.burg-obermontani.morter
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Burg Untermontani
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi46aa9126e71748daa63e407c686dfb7a.burg-untermontani-ruine.morter
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: zufrittsee
+    art: natur
+    reihe: 70
+    titel:
+      de: Zufrittsee
+      it: Lago di Gioveretto
+      en: Zufrittsee reservoir
+    kurz:
+      de: Stausee auf 1.850 m im hinteren Martelltal, mit einem Weg am Ufer bis zur Staumauer.
+      it: Lago artificiale a 1.850 m nell’alta Val Martello, con un sentiero lungo la riva fino alla diga.
+      en: A reservoir at 1,850 m in the upper Martell Valley, with a path along the shore to the dam.
+    text:
+      de: |-
+        Der See ist 70 Hektar groß und fasst 19,6 Millionen Kubikmeter Wasser aus der Plima. Damit erzeugt ein Kraftwerk bei Laas Strom. Die Staumauer ist 83 Meter hoch und wurde von 1954 bis 1956 gebaut.
+
+        Am Ufer führt ein Weg bis zur Staumauer. Länge und Gehzeit stehen unter „Wandern“.
+
+        Angeln ist von Juni bis September erlaubt. Sie brauchen dafür die staatliche italienische Angellizenz und eine Angelkarte aus der App Südtirol Fishing.
+      it: |-
+        Il lago si estende su 70 ettari e raccoglie 19,6 milioni di metri cubi d’acqua del Plima, con cui una centrale presso Lasa produce elettricità. La diga è alta 83 metri e fu costruita tra il 1954 e il 1956.
+
+        Lungo la riva un sentiero porta fino alla diga. Lunghezza e tempo di percorrenza sono alla voce «Escursioni».
+
+        La pesca è permessa da giugno a settembre. Servono la licenza statale italiana e un permesso, che si acquista nell’app Südtirol Fishing.
+      en: |-
+        The lake covers 70 hectares and holds 19.6 million cubic metres of water from the River Plima, which a power station near Laas turns into electricity. The dam is 83 metres high and was built between 1954 and 1956.
+
+        A path follows the shore to the dam. You will find the distance and walking time under “Hiking”.
+
+        Fishing is allowed from June to September. You need an Italian state fishing licence and a permit from the Südtirol Fishing app.
+    ort: { de: Hintermartell, it: Alta Valle, en: Hintermartell }
+    lat: 46.50351
+    lon: 10.72206
+    hoehe: 1850
+    entfernungKm: 8.2
+    anreise:
+      de: "Gut 8 km taleinwärts bis zur Staumauer. Bus 262 ab Gand: 18 Minuten bis Staumauer Zufrittsee (Anfang November bis Mitte Mai nicht täglich)."
+      it: "Poco più di 8 km verso l’alta valle fino alla diga. Autobus 262 dalla fermata Gand: 18 minuti fino alla fermata Diga Lago di Gioveretto (da inizio novembre a metà maggio non tutti i giorni)."
+      en: "Just over 8 km up the valley to the dam. Bus 262 from Gand: 18 minutes to the Staumauer Zufrittsee stop (not daily from early November to mid-May)."
+    tour: zufrittsee
+    bild: zufrittsee
+    stand: belegt
+    quellen:
+      - name: IDM Südtirol, Zufrittstausee
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi3c8b0e68f38f3f342bce4bb07ff43f6c.zufrittstausee.hintermartell
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Lyfi-Alm-Tour (Höhe der Staumauer)
+        url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/e-bike-martelltal/121147366-lyfi-alm-tour.html
+        abgerufen: "2026-12-23"
+      - name: Alperia, Wasserkraftwerk Laas (Höhe und Bauzeit der Staumauer, Stauraum)
+        url: https://www.alperiagroup.eu/sites/default/files/documents/centrale_idroelettrica_lasa.pdf
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+
+  - id: stallwies
+    art: hof
+    reihe: 80
+    titel:
+      de: Stallwies
+      it: Maso Stallwies
+      en: Stallwies farm
+    kurz:
+      de: Einer der höchstgelegenen Höfe Südtirols, mit Roggenfeldern, alter Mühle und Gasthof auf 1.930 m.
+      it: Uno dei masi più alti dell’Alto Adige, con campi di segale, un vecchio mulino e una locanda a 1.930 m.
+      en: One of South Tyrol’s highest farms, with rye fields, an old mill and an inn at 1,930 m.
+    text:
+      de: |-
+        Stallwies gehört zu den höchstgelegenen Höfen Südtirols. Noch heute wird hier Roggen angebaut. Früher mahlte der Hof sein Korn in der eigenen Mühle; sie steht nicht weit vom Haus und lässt sich auf Anfrage besichtigen.
+
+        Zum Hof gehören ein Berggasthof und ein Streichelzoo. Im Winter gibt es eine Rodelwiese, und Sie können Schneeschuhe leihen.
+
+        Eine Winterwanderung und eine E-Bike-Runde hierher finden Sie unter „Wandern“ und „Radfahren“.
+      it: |-
+        Stallwies è uno dei masi più alti dell’Alto Adige. Ancora oggi vi si coltiva la segale. Un tempo il maso macinava il grano nel proprio mulino, che si trova poco lontano dalla casa e si può visitare su richiesta.
+
+        Al maso ci sono anche una locanda di montagna e un piccolo zoo con animali da accarezzare. D’inverno c’è un prato per lo slittino e si possono noleggiare le ciaspole.
+
+        Un’escursione invernale e un giro in e-bike fin qui si trovano alle voci «Escursioni» e «In bicicletta».
+      en: |-
+        Stallwies is one of the highest farms in South Tyrol. Rye is still grown here today. The farm used to grind its grain in its own mill, which stands not far from the house and can be visited on request.
+
+        The farm also has a mountain inn and a petting zoo. In winter there is a meadow for tobogganing, and you can hire snowshoes.
+
+        You will find a winter hike and an e-bike loop to Stallwies under “Hiking” and “Cycling”.
+    ort: { de: Waldberg, it: Selva, en: Waldberg }
+    lat: 46.54029
+    lon: 10.74658
+    hoehe: 1930
+    entfernungKm: 9
+    anreise:
+      de: 9 km mit dem Auto über Martell Dorf. Von Mai bis Oktober 2026 fuhr ab Martell Dorf täglich der Bus 258; ob es ihn 2027 wieder gibt, weiß der Tourismusverein.
+      it: 9 km in auto passando per Martello Paese. Nel 2026, da maggio a ottobre, l’autobus 258 saliva ogni giorno da Martello Paese; per il 2027 si informi presso l’ufficio turistico.
+      en: 9 km by car via Martell village. From May to October 2026, bus 258 ran up from Martell village every day; please ask the tourist office about 2027.
+    oeffnung:
+      de: "Gasthof: Mai bis Oktober, 2026 mit Ruhetagen am Mittwoch und Donnerstag. Von Dezember bis März nicht jeden Tag. Bitte rufen Sie vorher an."
+      it: "Locanda: da maggio a ottobre, nel 2026 chiusa il mercoledì e il giovedì. Da dicembre a marzo non tutti i giorni. È consigliabile telefonare prima."
+      en: "Inn: May to October; in 2026 it was closed on Wednesdays and Thursdays. From December to March it is not open every day. Please call ahead."
+    offen: [{ von: "05-01", bis: "10-31" }, { von: "12-01", bis: "03-31" }]
+    kontakt:
+      telefon: "+39 0473 744552"
+      email: info@stallwies.com
+      web: https://www.stallwies.com
+      adresse: { de: "Waldberg 1, Martell", it: "Selva 1, Martello", en: "Waldberg 1, Martell" }
+    bild: stallwies
+    stand: belegt
+    quellen:
+      - name: IDM Südtirol, Mühle Stallwies
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi7c774880d61892f33d3c98bc8b39ae8d.muehle-stallwies.martell
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (Streichelzoo, Rodelwiese, Schneeschuhe, Winterzeiten)
+        url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Fahrplan 258 Martell Dorf–Stallwies 2026
+        url: https://www.vinschgau.net/media/c619b6b5-3a0c-44e4-8d95-e04335878c71/258-martell-dorf-stallwies-2.pdf
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: latsch
+    art: ort
+    reihe: 90
+    titel:
+      de: "Latsch: Menhir und Kirchen"
+      it: "Laces: il menhir e le chiese"
+      en: "Latsch: the menhir and churches"
+    kurz:
+      de: Über 4.000 Jahre alter Bildstein in der Nikolauskirche, dazu weitere Kirchen im Dorfkern.
+      it: Una stele di oltre 4.000 anni nella chiesa di San Nicolò e altre chiese nel centro del paese.
+      en: A carved stone over 4,000 years old in the Nikolauskirche, and more churches in the village centre.
+    text:
+      de: |-
+        Der Menhir von Latsch ist gut einen Meter hoch, besteht aus Vinschger Marmor und entstand zwischen 3300 und 2200 vor Christus. Zu erkennen sind Äxte, Dolche, Sonnen und Hirsche. Gefunden wurde er 1992 in der Bichlkirche, wo er als Altarplatte diente. Heute steht er in der Nikolauskirche.
+
+        Die gotische Spitalkirche mit dem Flügelaltar von Jörg Lederer (1524) ist seit September 2026 wegen Arbeiten bis auf Weiteres geschlossen.
+
+        **Dorfrundgang mit Führung:** von April bis Oktober mittwochs um 10:00 Uhr ab Tourismusverein, 5 €. Anmeldung am selben Tag bis 9:00 Uhr.
+      it: |-
+        Il menhir di Laces è alto poco più di un metro, è in marmo della Val Venosta e risale al periodo tra il 3300 e il 2200 a.C. Vi si riconoscono asce, pugnali, soli e cervi. Fu scoperto nel 1992 nella chiesa di Santa Maria in Colle, dove serviva da mensa d’altare. Oggi si trova nella chiesa di San Nicolò.
+
+        La chiesa gotica dell’ospedale, con l’altare a portelle di Jörg Lederer (1524), è chiusa per lavori da settembre 2026, fino a nuovo avviso.
+
+        **Visita guidata del paese:** da aprile a ottobre, il mercoledì alle 10:00 dall’ufficio turistico, 5 €. Iscrizione il giorno stesso entro le 9:00.
+      en: |-
+        The Latsch menhir is just over a metre tall. It was carved from Vinschgau marble between 3300 and 2200 BC. You can make out axes, daggers, suns and deer. It was found in 1992 in the Bichlkirche, where it had served as an altar slab. Today it stands in the Nikolauskirche (St. Nicholas’ Church).
+
+        The Gothic Spitalkirche, a hospital church with a winged altarpiece by Jörg Lederer (1524), has been closed for works since September 2026, until further notice.
+
+        **Guided village walk:** April to October, Wednesdays at 10:00 from the tourist office, €5. Please register by 9:00 the same day.
+    ort: { de: Latsch, it: Laces, en: Latsch }
+    lat: 46.61794
+    lon: 10.85823
+    hoehe: 640
+    entfernungKm: 12
+    anreise:
+      de: "12 km. Mit dem Bus 262 bis Goldrain, dann eine Station mit der Bahn (5 Minuten). Vom Bahnhof Latsch gehen Sie etwa 5 Minuten zur Nikolauskirche."
+      it: "12 km. Con l’autobus 262 fino a Coldrano, poi una fermata in treno (5 minuti). Dalla stazione di Laces alla chiesa di San Nicolò sono circa 5 minuti a piedi."
+      en: "12 km. Take bus 262 to Goldrain, then the train for one stop (5 minutes). From Latsch station it is about a 5-minute walk to the Nikolauskirche."
+    oeffnung:
+      de: "Nikolauskirche: täglich 10:00 bis 18:00 Uhr (Stand 2026)"
+      it: "Chiesa di San Nicolò: tutti i giorni dalle 10:00 alle 18:00 (orario 2026)"
+      en: "Nikolauskirche: daily 10:00 to 18:00 (as of 2026)"
+    kontakt:
+      name: { de: Tourismusverein Latsch-Martell, it: Associazione turistica Laces-Val Martello, en: Latsch-Martell tourist office }
+      telefon: "+39 0473 623109"
+      email: info@latsch.it
+      web: { de: "https://www.vinschgau.net/de/latsch-martelltal.html", it: "https://www.venosta.net/it/laces-val-martello.html", en: "https://www.vinschgau.net/en/laces-val-martello.html" }
+      adresse: { de: "Hauptplatz 14, Latsch", it: "Piazza Principale 14, Laces", en: "Hauptplatz 14, Latsch" }
+    bild: latsch
+    stand: belegt
+    quellen:
+      - name: IDM Südtirol, Der Latscher Figurenmenhir
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoia2a146c325370709dda67a8b9a47bd79.der-latscher-figurenmenhir.latsch
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Spitalkirche (Schließung)
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi7ca2fd76ab0744d782a02426256419a2.spitalkirche.latsch
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (Maße, Bilder auf dem Stein, Öffnung)
+        url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: suedtirol.live, Nikolauskirche Latsch
+        url: https://suedtirol.live/de/sehenswuerdigkeit/nikolauskirche-latsch-latsch-p25256
+        abgerufen: "2026-12-23"
+      - name: Wikipedia, Liste der Baudenkmäler in Latsch (Lage der Nikolauskirche)
+        url: https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Latsch
+        abgerufen: "2026-12-23"
+        lizenz: CC BY-SA 4.0
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: hotel-paradiso
+    art: ort
+    reihe: 100
+    titel:
+      de: Hotel Paradiso del Cevedale
+      it: Hotel Paradiso del Cevedale
+      en: Hotel Paradiso del Cevedale
+    kurz:
+      de: Rotes Sporthotel des Architekten Gio Ponti aus den 1930er-Jahren, seit Langem verlassen.
+      it: L’albergo sportivo rosso dell’architetto Gio Ponti, degli anni Trenta, abbandonato da tempo.
+      en: Architect Gio Ponti’s red sports hotel from the 1930s, abandoned long ago.
+    text:
+      de: |-
+        Der Mailänder Architekt Gio Ponti entwarf das Hotel mit Antonio Fornaroli und Eugenio Soncini, 1936 wurde es eröffnet. Es hatte 100 Betten, einen Friseur und ein Postamt, und jedes Zimmer war in eigenen Farben gestaltet. Ursprünglich war die Fassade grün.
+
+        Der Krieg beendete den Hotelbetrieb schon 1940. 1946 folgte der Konkurs, seit 1955 steht das Haus leer. Heute ist es eine Ruine in Privatbesitz, auf rund 2.100 Metern. Bitte halten Sie Abstand, es können Teile herabfallen.
+      it: |-
+        L’architetto milanese Gio Ponti progettò l’albergo con Antonio Fornaroli ed Eugenio Soncini; aprì nel 1936. Aveva 100 letti, un parrucchiere e un ufficio postale, e ogni camera era decorata con colori diversi. In origine la facciata era verde.
+
+        La guerra mise fine all’attività già nel 1940. Nel 1946 seguì il fallimento e dal 1955 l’edificio è abbandonato. Oggi è un rudere di proprietà privata, a circa 2.100 metri di quota. Si tenga a distanza, perché possono staccarsi delle parti.
+      en: |-
+        The Milanese architect Gio Ponti designed the hotel with Antonio Fornaroli and Eugenio Soncini, and it opened in 1936. It had 100 beds, a hairdresser and a post office, and every room was decorated in its own colours. The façade was originally green.
+
+        The war put an end to the hotel business as early as 1940. Bankruptcy followed in 1946, and the building has stood empty since 1955. Today it is a privately owned ruin at around 2,100 metres. Please keep your distance, as pieces may fall.
+    ort: { de: Hintermartell, it: Alta Valle, en: Hintermartell }
+    lat: 46.48644
+    lon: 10.6884
+    hoehe: 2090
+    entfernungKm: 13
+    anreise:
+      de: "13 km bis zum Parkplatz am Talende, dann 400 Meter zu Fuß. Bus 262 ab Gand: 29 Minuten bis Enzianhütte (Anfang November bis Mitte Mai nicht täglich), dann 700 Meter."
+      it: "13 km fino al parcheggio in fondo alla valle, poi 400 metri a piedi. Autobus 262 dalla fermata Gand: 29 minuti fino al Rifugio Genziana (da inizio novembre a metà maggio non tutti i giorni), poi 700 metri."
+      en: "13 km to the car park at the head of the valley, then 400 metres on foot. Bus 262 from Gand: 29 minutes to Enzianhütte (not daily from early November to mid-May), then 700 metres."
+    oeffnung:
+      de: Nicht zugänglich, nur von außen zu sehen
+      it: Non accessibile, visibile solo dall’esterno
+      en: Not open to the public, can only be viewed from outside
+    bild: hotel-paradiso
+    stand: belegt
+    quellen:
+      - name: IDM Südtirol, Hotel Paradiso Ruine
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoibbd369ed5fe8504549f5e3467cdf6c8a.hotel-paradiso-ruine.martell
+        abgerufen: "2026-12-23"
+      - name: Domus, Gio Pontis Hotel Paradiso (Architekten, Betten, Zimmer, Farbe)
+        url: https://www.domusweb.it/it/architettura/2025/05/21/gio-ponti-hotel-paradiso-abbandonato-alpi.html
+        abgerufen: "2026-12-23"
+      - name: Alpengasthof Schönblick, Hotel Paradiso del Cevedale (Jahreszahlen, Friseur, Postamt, Farben)
+        url: https://www.gasthof-schoenblick.it/de/paradiso
+        abgerufen: "2026-12-23"
+      - name: Tobias Schwembacher, Il Paradiso può attendere?, 2022 (Privatbesitz, Zäune)
+        url: https://www.gasthof-schoenblick.it/paradiso.pdf
+        abgerufen: "2026-12-23"
+      - name: montagna.tv, Hotel Paradiso in Val Martello (Zustand)
+        url: https://www.montagna.tv/238954/hotel-paradiso-val-martello/amp/
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: plimaschlucht
+    art: natur
+    reihe: 110
+    titel:
+      de: Plimaschlucht
+      it: Gola del Plima
+      en: Plima Gorge
+    kurz:
+      de: Enge Schlucht am Talende. Vier Bauwerke aus Stahl bringen Sie nah heran, eines ist eine Hängebrücke.
+      it: Una gola stretta in fondo alla valle. Quattro strutture in acciaio, tra cui un ponte sospeso, la mostrano da vicino.
+      en: A narrow gorge at the head of the valley. Four steel structures, one a suspension bridge, bring you up close.
+    text:
+      de: |-
+        Das Schmelzwasser vom Cevedale hat hier eine enge Schlucht mit fast senkrechten Wänden in den Fels gegraben. Vier Bauwerke aus Stahl zeigen sie aus verschiedenen Blickwinkeln: Die Kelle ragt weit über die Kante, die Sichel führt am Rand entlang, von der Kanzel sehen Sie hinunter, und eine Hängebrücke bringt Sie auf die andere Seite.
+
+        Der Rundweg beginnt am Parkplatz in Hintermartell und führt zur Zufallhütte. Er verlangt feste Schuhe und einen sicheren Tritt. Länge und Gehzeit stehen unter „Wandern“. Der Parkplatz ist klein und oft voll, mit dem Bus kommen Sie bequemer hin.
+      it: |-
+        L’acqua di fusione del Cevedale ha scavato qui nella roccia una gola stretta, dalle pareti quasi verticali. Quattro strutture in acciaio la mostrano da punti di vista diversi: la Cazzuola sporge ben oltre il ciglio, la Falce lo costeggia, dal Pulpito si guarda giù e un ponte sospeso porta sull’altro lato.
+
+        Il giro parte dal parcheggio in fondo alla valle e porta al Rifugio Nino Corsi. Servono scarpe robuste e passo sicuro. Lunghezza e tempo di percorrenza sono alla voce «Escursioni». Il parcheggio è piccolo e spesso pieno: con l’autobus si arriva più comodamente.
+      en: |-
+        Meltwater from Monte Cevedale has carved a narrow gorge with almost vertical walls into the rock here. Four steel structures show it from different angles: the Trowel (Kelle) juts out far over the edge, the Crescent (Sichel) runs along the rim, the Pulpit (Kanzel) looks down from above, and a suspension bridge takes you across.
+
+        The circular route starts at the car park at the head of the valley and leads to the Zufallhütte. It calls for sturdy shoes and a sure foot. You will find the distance and walking time under “Hiking”. The car park is small and often full, so the bus is the easier option.
+    ort: { de: Hintermartell, it: Alta Valle, en: Hintermartell }
+    lat: 46.48388
+    lon: 10.68577
+    hoehe: 2090
+    entfernungKm: 13
+    anreise:
+      de: "13 km bis zum gebührenpflichtigen Parkplatz am Talende. Bus 262 ab Gand: 29 Minuten bis Enzianhütte (Anfang November bis Mitte Mai nicht täglich)."
+      it: "13 km fino al parcheggio a pagamento in fondo alla valle. Autobus 262 dalla fermata Gand: 29 minuti fino al Rifugio Genziana (da inizio novembre a metà maggio non tutti i giorni)."
+      en: "13 km to the car park at the head of the valley (charge applies). Bus 262 from Gand: 29 minutes to Enzianhütte (not daily from early November to mid-May)."
+    oeffnung:
+      de: Frei zugänglich. Bei Schnee und Eis können Wege gesperrt oder schwer begehbar sein; fragen Sie dann vorher beim Tourismusverein nach.
+      it: Accesso libero. Con neve e ghiaccio i sentieri possono essere chiusi o difficili da percorrere; in quel caso chieda prima all’ufficio turistico.
+      en: Open access. In snow and ice, paths may be closed or hard going, so please check with the tourist office first.
+    tour: plimaschlucht
+    kontakt:
+      name: { de: Tourismusverein Latsch-Martell, it: Associazione turistica Laces-Val Martello, en: Latsch-Martell tourist office }
+      telefon: "+39 0473 623109"
+      email: info@latsch.it
+      web: { de: "https://www.vinschgau.net/de/latsch-martelltal.html", it: "https://www.venosta.net/it/laces-val-martello.html", en: "https://www.vinschgau.net/en/laces-val-martello.html" }
+    bild: plimaschlucht
+    stand: belegt
+    quellen:
+      - name: IDM Südtirol, Erlebnis Plimaschlucht
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoie67ef0ca5fbb47c59eaf56fc9dd3c5d8.erlebnis-plimaschlucht.martell
+        abgerufen: "2026-12-23"
+      - name: suedtirolerland.it, Plima-Schluchtenweg (Parkplatz, Stationen)
+        url: https://www.suedtirolerland.it/de/freizeit-aktiv/berge-wandern/im-vinschgau/plima-schluchtenweg-im-martelltal/
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: schloss-kastelbell
+    art: burg
+    reihe: 120
+    titel:
+      de: Schloss Kastelbell
+      it: Castello di Castelbello
+      en: Kastelbell Castle
+    kurz:
+      de: Burg aus dem 13. Jahrhundert mit bemalter Kapelle. Führungen und Ausstellungen von Frühjahr bis Herbst.
+      it: Castello del Duecento con una cappella affrescata. Visite guidate e mostre dalla primavera all’autunno.
+      en: A 13th-century castle with a painted chapel. Guided tours and exhibitions from spring to autumn.
+    text:
+      de: |-
+        Gebaut haben das Schloss die Herren von Montalban, zum ersten Mal erwähnt wird es 1238. Seine heutige Form geht auf die Grafen Hendl zurück, die es ab 1531 umbauten. Zwei Brände zerstörten es 1813 und 1824 weitgehend. Der Staat kaufte es 1956, die Restaurierung war 1995 abgeschlossen.
+
+        In der Kapelle sind Reste romanischer Fresken erhalten. An den Wänden sind die zwölf Apostel dargestellt. Ihre Sätze aus dem Glaubensbekenntnis sind abwechselnd in normaler Schrift und in Spiegelschrift geschrieben.
+      it: |-
+        Il castello fu costruito dai signori di Montalban ed è citato per la prima volta nel 1238. La forma attuale si deve ai conti Hendl, che lo trasformarono a partire dal 1531. Due incendi, nel 1813 e nel 1824, lo distrussero in gran parte. Lo Stato lo acquistò nel 1956; i restauri si conclusero nel 1995.
+
+        Nella cappella si conservano resti di affreschi romanici. Alle pareti sono raffigurati i dodici apostoli: le loro frasi del Credo sono scritte alternativamente in modo normale e speculare.
+      en: |-
+        The castle was built by the Lords of Montalban and first mentioned in 1238. Its present form goes back to the Counts of Hendl, who altered it from 1531 onwards. Two fires, in 1813 and 1824, destroyed most of it. The Italian state bought it in 1956, and restoration was completed in 1995.
+
+        The chapel preserves remains of Romanesque frescoes. The twelve apostles are depicted on the walls, their sentences from the Creed written alternately in normal and in mirror writing.
+    ort: { de: Kastelbell, it: Castelbello, en: Kastelbell }
+    lat: 46.62802
+    lon: 10.89827
+    hoehe: 610
+    entfernungKm: 16
+    anreise:
+      de: "16 km. Mit dem Bus 262 bis Goldrain, dann 9 Minuten mit der Bahn bis Kastelbell. Vom Bahnhof sind es rund 500 Meter zu Fuß."
+      it: "16 km. Con l’autobus 262 fino a Coldrano, poi 9 minuti in treno fino a Castelbello. Dalla stazione sono circa 500 metri a piedi."
+      en: "16 km. Take bus 262 to Goldrain, then the train for 9 minutes to Kastelbell. From the station it is about 500 metres on foot."
+    oeffnung:
+      de: "Führungen im Juli und August, Dienstag bis Sonntag um 10:00, 11:00, 14:00 und 15:00 Uhr. Davor und danach Ausstellungen, im Winter geschlossen. Genaue Termine auf schloss-kastelbell.com."
+      it: "Visite guidate a luglio e agosto, da martedì a domenica alle 10:00, 11:00, 14:00 e 15:00. Prima e dopo ci sono mostre; in inverno il castello è chiuso. Date precise su schloss-kastelbell.com."
+      en: "Guided tours in July and August, Tuesday to Sunday at 10:00, 11:00, 14:00 and 15:00. Exhibitions before and after that, closed in winter. For exact dates, see schloss-kastelbell.com."
+    # 2026 ab 10. Mai; für 2027 steht der Tag noch nicht fest.
+    offen: [{ von: "05-01", bis: "10-31" }]
+    eintritt:
+      de: 8 €, ermäßigt 6 €, unter 14 Jahren frei
+      it: 8 €, ridotto 6 €, gratis sotto i 14 anni
+      en: €8, reduced €6, free under 14
+    kontakt:
+      telefon: "+39 0473 624777"
+      email: info@schloss-kastelbell.com
+      web: { de: "https://www.schloss-kastelbell.com", it: "https://www.schloss-kastelbell.com/it/il-castello.html", en: "https://www.schloss-kastelbell.com" }
+      adresse: { de: "Schlossweg 1, Kastelbell", it: "Via Castello 1, Castelbello", en: "Schlossweg 1, Kastelbell" }
+    bild: kastelbell
+    stand: belegt
+    quellen:
+      - name: Kuratorium Schloss Kastelbell, Geschichte
+        url: https://www.schloss-kastelbell.com/de/das-schloss/geschichte.html
+        abgerufen: "2026-12-23"
+      - name: Kuratorium Schloss Kastelbell, Kapelle
+        url: https://www.schloss-kastelbell.com/de/das-schloss/kapelle.html
+        abgerufen: "2026-12-23"
+      - name: Kuratorium Schloss Kastelbell, Öffnungszeiten und Preise
+        url: https://www.schloss-kastelbell.com/de/informationen/oeffnungszeiten.html
+        abgerufen: "2026-12-23"
+      - name: IDM Südtirol, Schloss Kastelbell (Apostel, Spiegelschrift)
+        url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoia087e44d3dc74533a525a4ab5c6504c2.schloss-kastelbell.kastelbell
+        abgerufen: "2026-12-23"
+      - name: Open Data Hub Südtirol, Museen in Südtirol, Schloss Kastelbell (Zeiten, Telefon)
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi1406siag
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: laaser-marmor
+    art: ort
+    reihe: 130
+    titel:
+      de: Marmordorf Laas
+      it: Lasa, il paese del marmo
+      en: Laas, the marble village
+    kurz:
+      de: Weißer Marmor überall im Dorf, dazu ein Freilichtmuseum und Führungen ab dem Bahnhof.
+      it: Marmo bianco in tutto il paese, un museo all’aperto e visite guidate dalla stazione.
+      en: White marble all over the village, an open-air museum and guided tours from the station.
+    text:
+      de: |-
+        Über Laas wird seit Jahrhunderten weißer Marmor abgebaut. Im Dorf begegnet er Ihnen überall: in Gehsteigen, in Skulpturen und an der Pfarrkirche, deren Apsis aus dem 12. Jahrhundert stammt.
+
+        Das Freilichtmuseum Laaser Marmorwelt zeigt den alten Portalkran, viele Skulpturen und Schautafeln über den Abbau und den Transport ins Tal.
+
+        **Führungen** ab Bahnhof Laas, rund 2,5 Stunden: Dienstag und Donnerstag um 10:30 Uhr, Freitag um 14:00 Uhr, von Palmsonntag bis zum ersten Sonntag im November, ohne Anmeldung. Fragen Sie vorher, in welcher Sprache geführt wird. Auf Italienisch gibt es von Mitte Juli bis Ende August eine Führung am Freitagvormittag, ab sechs Personen, Anmeldung bis 18:00 Uhr am Vortag. Für die Touren zum Marmorbruch (Mai bis Oktober) melden Sie sich bitte an.
+      it: |-
+        Sopra Lasa si estrae da secoli il marmo bianco. In paese lo si incontra ovunque: nei marciapiedi, nelle sculture e nella chiesa parrocchiale, la cui abside risale al XII secolo.
+
+        Il museo all’aperto Mondo del Marmo di Lasa mostra la vecchia gru a portale, molte sculture e pannelli su estrazione e trasporto a valle.
+
+        **Visite guidate** dalla stazione di Lasa, circa 2,5 ore: martedì e giovedì alle 10:30, venerdì alle 14:00, dalla Domenica delle Palme alla prima domenica di novembre, senza prenotazione. Chieda prima in quale lingua si svolge la visita. In italiano c’è una visita il venerdì mattina, da metà luglio a fine agosto, minimo sei persone, prenotazione entro le 18:00 del giorno prima. Le visite alla cava (maggio–ottobre) sono su prenotazione.
+      en: |-
+        White marble has been quarried above Laas for centuries. You see it everywhere in the village: in pavements, sculptures and the parish church, whose apse dates from the 12th century.
+
+        The Laaser Marmorwelt open-air museum shows the old gantry crane, many sculptures and display boards on quarrying and transport to the valley.
+
+        **Guided tours** start at Laas station and take about 2.5 hours: Tuesday and Thursday at 10:30, Friday at 14:00, from Palm Sunday to the first Sunday in November, no booking needed. Please ask beforehand which language the tour is in. There is a tour in Italian on Friday mornings from mid-July to the end of August, minimum six people, book by 18:00 the day before. Quarry tours (May–October) must be booked.
+    ort: { de: Laas, it: Lasa, en: Laas }
+    lat: 46.61719
+    lon: 10.69675
+    hoehe: 870
+    entfernungKm: 21
+    anreise:
+      de: "21 km. Mit dem Bus 262 bis Goldrain, dann 18 Minuten mit der Bahn bis Laas. Die Marmorwelt liegt rund 300 Meter vom Bahnhof."
+      it: "21 km. Con l’autobus 262 fino a Coldrano, poi 18 minuti in treno fino a Lasa. Il Mondo del Marmo è a circa 300 metri dalla stazione."
+      en: "21 km. Take bus 262 to Goldrain, then the train for 18 minutes to Laas. The Marmorwelt is about 300 metres from the station."
+    oeffnung:
+      de: "Marmorwelt: Anfang März bis Ende November, 8:00 bis 20:00 Uhr"
+      it: "Mondo del Marmo: da inizio marzo a fine novembre, dalle 8:00 alle 20:00"
+      en: "Marmorwelt: early March to the end of November, 8:00 to 20:00"
+    offen: [{ von: "03-01", bis: "11-30" }]
+    eintritt:
+      de: "Marmorwelt 4 €, Kinder ab 6 Jahren 2 €, nur bar. Führung 11 €, Kinder bis 12 Jahre 5 €, Eintritt in die Marmorwelt inbegriffen."
+      it: "Mondo del Marmo 4 €, bambini dai 6 anni 2 €, solo contanti. Visita guidata 11 €, bambini fino a 12 anni 5 €, ingresso al museo compreso."
+      en: "Marmorwelt: €4, children aged 6 and over €2, cash only. Guided tour: €11, children up to age 12 pay €5, including entry to the Marmorwelt."
+    kontakt:
+      name: Marmorplus
+      telefon: "+39 347 4095404"
+      email: info@marmorplus.it
+      web: { de: "https://www.marmorplus.it", it: "https://www.marmorplus.it/it/", en: "https://www.marmorplus.it" }
+      adresse: { de: "Marmorstraße, Laas", it: "Via del Marmo, Lasa", en: "Marmorstraße, Laas" }
+    bild: marmor-laas
+    stand: belegt
+    quellen:
+      - name: Laaser Marmorwelt (Öffnung, Eintritt)
+        url: https://www.laaser-marmorwelt.it/
+        abgerufen: "2026-12-23"
+      - name: Marmorplus, Führungen und Preise
+        url: https://www.marmorplus.it/
+        abgerufen: "2026-12-23"
+      - name: Marmorplus, Führungen auf Italienisch
+        url: https://www.marmorplus.it/it/
+        abgerufen: "2026-12-23"
+      - name: Nationalpark Stilfserjoch, Laas (Pfarrkirche)
+        url: https://www.nationalpark-stelvio.it/de/der-nationalpark/erlebnisorte-in-der-nationalpark-region/laas.html
+        abgerufen: "2026-12-23"
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+  - id: schloss-juval
+    art: burg
+    reihe: 140
+    titel:
+      de: Schloss Juval
+      it: Castel Juval
+      en: Juval Castle
+    kurz:
+      de: Das Schloss der Familie Messner über dem Vinschgau, mit einem Museum über heilige Berge.
+      it: Il castello della famiglia Messner sopra la Val Venosta, con un museo sulle montagne sacre.
+      en: The Messner family’s castle above the Vinschgau, with a museum about sacred mountains.
+    text:
+      de: |-
+        Im Wohnschloss seiner Familie hat Reinhold Messner eines seiner Bergmuseen eingerichtet. Das MMM Juval handelt von heiligen Bergen wie Kailash, Fuji und Ararat. Zu sehen sind Stücke aus Tibet, Masken aus fünf Kontinenten und Skulpturen. Rechnen Sie mit ein bis zwei Stunden, feste Schuhe sind Pflicht.
+
+        Mit dem Auto kommen Sie nur bis zum Parkplatz Juval P1 an der Staatsstraße (4 € am Tag, nur mit Karte). Von dort fährt außer mittwochs ein Shuttle, danach gehen Sie noch 15 Minuten. Für Menschen mit Gehbehinderung ist der Besuch nicht geeignet. Hunde dürfen nicht hinein, ausgenommen Begleithunde blinder und gehörloser Gäste.
+      it: |-
+        Nel castello in cui abita la sua famiglia, Reinhold Messner ha allestito uno dei suoi musei della montagna. L’MMM Juval è dedicato alle montagne sacre, come il Kailash, il Fuji e l’Ararat. Sono esposti oggetti tibetani, maschere dei cinque continenti e sculture. Calcoli una o due ore; sono obbligatorie scarpe robuste.
+
+        In auto si arriva solo al parcheggio Juval P1 sulla statale (4 € al giorno, solo con carta). Da lì, tranne il mercoledì, c’è una navetta, poi restano 15 minuti a piedi. La visita non è adatta a chi ha difficoltà motorie. I cani non sono ammessi, tranne quelli che accompagnano persone cieche o sorde.
+      en: |-
+        Reinhold Messner has set up one of his mountain museums in his family’s castle home. MMM Juval is about sacred mountains such as Kailash, Fuji and Ararat. On display are objects from Tibet, masks from five continents and sculptures. Allow one to two hours; sturdy shoes are required.
+
+        By car you can only get as far as car park Juval P1 on the main road (€4 a day, card only). A shuttle runs from there except on Wednesdays, followed by a 15-minute walk. The castle is not suitable for visitors with limited mobility. Dogs are not admitted, except those accompanying blind or deaf visitors.
+    ort: { de: Kastelbell-Tschars, it: Castelbello-Ciardes, en: Kastelbell-Tschars }
+    lat: 46.65163
+    lon: 10.96801
+    hoehe: 920
+    entfernungKm: 22.5
+    anreise:
+      de: "22,5 km bis zum Parkplatz Juval P1. Oder mit dem Bus 262 bis Goldrain und 18 Minuten mit der Bahn bis Staben; von dort gehen Sie 10 Minuten zum Shuttle."
+      it: "22,5 km fino al parcheggio Juval P1. Oppure con l’autobus 262 fino a Coldrano e 18 minuti in treno fino a Stava; da lì sono 10 minuti a piedi fino alla navetta."
+      en: "22.5 km to car park Juval P1. Or take bus 262 to Goldrain and the train for 18 minutes to Staben; from there it is a 10-minute walk to the shuttle."
+    oeffnung:
+      de: Vierter Sonntag im März bis erster Sonntag im November, 10:00 bis 17:00 Uhr, letzter Einlass 16:00 Uhr. Mittwoch Ruhetag.
+      it: Dalla quarta domenica di marzo alla prima domenica di novembre, dalle 10:00 alle 17:00, ultimo ingresso alle 16:00. Chiuso il mercoledì.
+      en: Fourth Sunday in March to first Sunday in November, 10:00 to 17:00, last entry 16:00. Closed on Wednesdays.
+    # die beiden Sonntage im Jahr 2027
+    offen: [{ von: "03-28", bis: "11-07" }]
+    eintritt:
+      de: 14 €, ab 65 Jahren 12 €, von 6 bis 18 Jahren 6 €, Familien 32 €. Der Guest Pass gilt hier nicht.
+      it: 14 €, dai 65 anni 12 €, dai 6 ai 18 anni 6 €, famiglie 32 €. Il Guest Pass qui non è valido.
+      en: €14; 65 and over €12; ages 6 to 18 €6; families €32. The Guest Pass is not valid here.
+    kontakt:
+      name: MMM Juval
+      telefon: "+39 348 4433871"
+      email: juval@messner-mountain-museum.it
+      web: https://www.messner-mountain-museum.it
+      adresse: { de: "Juval 3, Kastelbell-Tschars", it: "Juval 3, Castelbello-Ciardes", en: "Juval 3, Kastelbell-Tschars" }
+    bild: juval
+    stand: belegt
+    quellen:
+      - name: Messner Mountain Museum, MMM Juval
+        url: https://www.messner-mountain-museum.it/juval/museum/
+        abgerufen: "2026-12-23"
+      - name: Open Data Hub Südtirol, Museen in Südtirol, MMM Juval (Zeiten)
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi641siag
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+      - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026
+        url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 262 (ab 13.12.2026)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+        url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+        abgerufen: "2026-12-23"
+      - name: OpenStreetMap-Mitwirkende (Lage, Entfernung)
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+      - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhe)
+        url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+        abgerufen: "2026-12-23"
+        lizenz: CC0

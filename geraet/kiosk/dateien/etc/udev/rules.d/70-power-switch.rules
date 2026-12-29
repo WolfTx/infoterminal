@@ -1,0 +1,4 @@
+# Ausschalten darf nur der Knopf am Gehäuse, nicht die Einschalttaste einer angesteckten Tastatur. Die Datei
+# ersetzt die gleichnamige von systemd: Nimmt man die Marke erst danach wieder weg, erfährt logind beim
+# Anstecken trotzdem von ihr.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Power Button", TAG+="power-switch"

@@ -1,0 +1,30 @@
+[Unit]
+Description=Info-Terminal: Webcam, Fernseher und Meldung
+After=infoterminal-server.service network.target
+StartLimitIntervalSec=0
+
+[Service]
+User=infoterminal
+ExecStart=/usr/bin/infoterminal dienste
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+StateDirectory=infoterminal
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=Info-Terminal: Ausfälle bemerken und aufräumen
+After=infoterminal-server.service
+
+[Service]
+Type=oneshot
+User=infoterminal
+Environment=INFOTERMINAL_KONFIG=/etc/infoterminal
+Environment=INFOTERMINAL_DATEN=/var/lib/infoterminal
+ExecStart=/usr/bin/php /usr/share/infoterminal/dist/privat/bin/waechter.php
+TimeoutStartSec=4min
+# Ins Protokoll kommt, was er meldet, aber nicht alle fünf Minuten sein Start und sein Ende.
+SyslogLevel=notice
+LogLevelMax=notice
+SyslogIdentifier=infoterminal
+
+# Dieselben Schranken wie beim Server
+StateDirectory=infoterminal
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallFilter=@system-service

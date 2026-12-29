@@ -1,0 +1,21 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "Open Data Hub Südtirol",
+   "url": "https://opendatahub.com",
+   "lizenz": "CC0"
+  }
+ ],
+ "daten": [
+  {
+   "id": "st-martin",
+   "offen": true
+  },
+  {
+   "id": "tarscher-alm",
+   "offen": false
+  }
+ ]
+}

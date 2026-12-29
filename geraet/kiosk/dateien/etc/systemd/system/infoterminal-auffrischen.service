@@ -1,0 +1,33 @@
+[Unit]
+Description=Info-Terminal: Wetter, Busse und Veranstaltungen nach dem Einschalten holen
+Wants=network-online.target
+After=infoterminal-server.service network-online.target
+
+[Service]
+Type=oneshot
+User=infoterminal
+Environment=INFOTERMINAL_KONFIG=/etc/infoterminal
+Environment=INFOTERMINAL_DATEN=/var/lib/infoterminal
+# network-online.target heißt bei Debian nicht, dass es schon eine Adresse gibt. Ein Versuch ohne Netz
+# hieße aber: erste Minute ohne Wetter und Busse, denn so lange ruht der Server nach einem Fehlschlag.
+ExecStartPre=-/usr/bin/timeout 30 /bin/sh -c 'until ip route get 192.0.2.1 > /dev/null 2>&1; do sleep 0.5; done'
+ExecStart=/usr/bin/php /usr/share/infoterminal/dist/privat/bin/auffrischen.php
+# 1 heißt, dass eine Quelle nicht geantwortet hat. Der Server versucht es selbst wieder.
+SuccessExitStatus=1
+TimeoutStartSec=5min
+SyslogIdentifier=infoterminal
+
+# Dieselben Schranken wie beim Server: Hier wird gelesen, was fremde Dienste schicken.
+StateDirectory=infoterminal
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

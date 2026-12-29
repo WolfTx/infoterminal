@@ -1,0 +1,152 @@
+# Radtour: Mountainbike von Latsch auf die Latscher Alm (Nördersberg), hin und zurück
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: MTB-Route 183 „Latscher Alm-Tour“ des Landes
+
+id: mtb-latscher-alm
+art: rad
+typ: mtb
+reihe: 140
+
+titel:
+  de: Mountainbiketour zur Latscher Alm
+  it: In mountain bike alla Malga di Laces
+  en: Mountain bike route to the Latscher Alm
+kurz:
+  de: Langer Forstweg durch den schattigen Nördersberger Wald zur Alm auf 1.715 m, hin und zurück.
+  it: Lunga strada forestale nei boschi ombrosi del Monte Tramontana fino alla malga a 1.715 m, andata e ritorno.
+  en: A long forest road through the shady Nördersberg woods to an alpine hut at 1,715 m, there and back.
+text:
+  de: |-
+    Die Route 183 beginnt am Sportstadion in Latsch. Sie führt am AquaForum und am Eisstadion vorbei zum Forstweg Richtung Magrinböden und steigt dann mäßig, aber stetig durch den Wald. Das letzte Stück ab Töbrunn geht leicht auf und ab.
+
+    Nach 14 Kilometern und rund 1.100 Höhenmetern sind Sie bei der Latscher Alm. Unterwegs sehen Sie immer wieder auf den Vinschgau und die Ötztaler Alpen.
+
+    Zurück geht es auf demselben Forstweg. Wer sicher auf dem Mountainbike ist, kann stattdessen einen der Trails nehmen: 4-gewinnt-13 (Schwierigkeit S2) oder Roatbrunn (S3).
+  it: |-
+    Il percorso 183 parte dal campo sportivo di Laces. Passa accanto all’AquaForum e allo stadio del ghiaccio, imbocca la strada forestale verso Magrinböden e sale nel bosco con pendenza moderata ma costante. L’ultimo tratto, oltre Töbrunn, è un leggero saliscendi.
+
+    Dopo 14 chilometri e circa 1.100 metri di dislivello si arriva alla Malga di Laces. Lungo la salita la vista si apre più volte sulla Val Venosta e sulle Alpi Venoste.
+
+    Si ritorna per la stessa strada forestale. Chi è esperto di mountain bike può invece scegliere uno dei trail: 4-gewinnt-13 (difficoltà S2) o Roatbrunn (S3).
+  en: |-
+    Route 183 starts at the sports ground in Latsch. It passes the AquaForum and the ice rink, joins the forest road towards Magrinböden and climbs through the woods at a moderate but steady gradient. The last section, beyond Töbrunn, is gently undulating.
+
+    After 14 kilometres and about 1,100 metres of climbing you reach the Latscher Alm. Along the way, views open up again and again over the Vinschgau and the Ötztal Alps.
+
+    You return on the same forest road. Confident mountain bikers can take one of the trails instead: 4-gewinnt-13 (difficulty S2) or Roatbrunn (S3).
+
+schwierigkeit: schwer
+dauerMinuten: 210
+laengeKm: 27.8
+aufstieg: 1120
+abstieg: 1120
+hoechsterPunkt: 1720
+tiefsterPunkt: 665
+rundweg: false
+saison:
+  von: 5
+  bis: 10
+  text:
+    de: Mitte Mai bis Mitte Oktober, dann ist die Alm bewirtschaftet
+    it: Da metà maggio a metà ottobre, quando la malga è aperta
+    en: Mid-May to mid-October, when the hut is open
+
+start:
+  name:
+    de: Sportstadion Latsch
+    it: Campo sportivo di Laces
+    en: Sports ground, Latsch
+  lat: 46.61075
+  lon: 10.85874
+  hoehe: 665
+  haltestelle:
+    name: { de: "Latsch, Bahnhof", it: "Laces, Stazione", en: "Latsch, Bahnhof" }
+    linien: ["250"]
+    gehminuten: 15
+    halt: latsch
+  parkplatz:
+    de: Parkplatz am Sportstadion (SportForum)
+    it: Parcheggio presso il campo sportivo (SportForum)
+    en: Car park at the sports ground (SportForum)
+  vomHotel:
+    de: Rund 13 km über Goldrain nach Latsch.
+    it: Circa 13 km fino a Laces, passando per Coldrano.
+    en: About 13 km to Latsch via Goldrain.
+
+wegpunkte:
+  - name: { de: Eisstadion (IceForum), it: Stadio del ghiaccio (IceForum), en: Ice rink (IceForum) }
+    lat: 46.60583
+    lon: 10.85481
+    hoehe: 700
+  - name: { de: Latscher Alm, it: Malga di Laces, en: Latscher Alm }
+    lat: 46.57826
+    lon: 10.87578
+    hoehe: 1715
+
+wegnummern: ["183"]
+
+einkehr:
+  - name: { de: Latscher Alm, it: Malga di Laces, en: Latscher Alm }
+    text:
+      de: Bewirtschaftet von Mitte Mai bis Mitte Oktober.
+      it: Aperta da metà maggio a metà ottobre.
+      en: Open from mid-May to mid-October.
+    kontakt:
+      telefon: "+39 340 5478949"
+      email: info@latscheralm.com
+      web: https://www.latscheralm.com
+      adresse: { de: "Valtneidweg 140, Latsch", it: "Via Valtneid 140, Laces", en: "Valtneidweg 140, Latsch" }
+    lat: 46.57817
+    lon: 10.87657
+
+hinweise:
+  - de: Die Trails sind deutlich schwieriger als der Forstweg und stellenweise ausgesetzt. Ob sie offen sind, steht auf vinschgau.net unter „Mountainbike Trails“.
+    it: I trail sono molto più difficili della strada forestale e in alcuni punti sono esposti. Su venosta.net, alla voce «Mountain bike trails», è indicato se sono aperti.
+    en: The trails are considerably harder than the forest road and exposed in places. To see whether they are open, look under “Mountain Bike Trails” on vinschgau.net.
+  - de: Auf den Wegen sind auch Wanderer unterwegs. Bitte nehmen Sie Rücksicht und schließen Sie die Gatter wieder.
+    it: Sui percorsi si incontrano anche escursionisti. La preghiamo di pedalare con rispetto e di richiudere i cancelli.
+    en: You will share the way with walkers. Please ride considerately and close gates behind you.
+  - de: "Räder zum Leihen in Latsch: Maxx Bike Eldorado, Hauptstraße 65/A, Telefon +39 0473 720077, und Papin Rent a Bike am Bahnhof, Telefon +39 0474 913450."
+    it: "Noleggio biciclette a Laces: Maxx Bike Eldorado, Via Principale 65/A, telefono +39 0473 720077, e Papin Rent a Bike alla stazione, telefono +39 0474 913450."
+    en: "Bike hire in Latsch: Maxx Bike Eldorado, Hauptstraße 65/A, phone +39 0473 720077, and Papin Rent a Bike at the station, phone +39 0474 913450."
+
+komoot: https://www.komoot.com/tour/1612219349
+
+bild: mtb-latsch
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, MTB-Route 183 „Latscher Alm-Tour“ (Linie, Schwierigkeit)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:mountainbikeroutes:routes-mtb.1816034
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhen)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Latscher Alm Tour
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/mountainbike-trails/121147350-latscher-alm-tour.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, 4-gewinnt-13 Trail (Schwierigkeit, ausgesetzte Stellen)
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/mountainbike-trails/121147319-4-gewinnt-13-trail.html
+    abgerufen: "2026-12-23"
+  - name: Latscher Alm, Kontakt und Öffnungszeit
+    url: https://www.latscheralm.com/kontakt
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026 (Latscher Alm)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Radverleih
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/radverleih.html
+    abgerufen: "2026-12-23"
+  - name: Papin Sport, Faltblatt Radweg Vinschgau 2026 (Verleih, Rückgabe, Streckenlänge)
+    url: https://www.papinsport.com/wp-content/uploads/2026/05/Faltblatt_Radweg_Vinschgau_26-DRUCK.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Regeln im Nationalpark
+    url: https://merano-suedtirol.it/media/05ed1ea3-92bc-4b53-8ab5-78eacf9cc74f/regeln-im-nationalpark-stilfserjoch.pdf
+    abgerufen: "2026-12-23"
+  - name: OpenStreetMap-Mitwirkende (Lage und Höhe der Alm)
+    url: https://www.openstreetmap.org/way/169002177
+    abgerufen: "2026-12-23"
+    lizenz: ODbL

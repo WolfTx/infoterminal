@@ -1,0 +1,1065 @@
+/*
+ * Verwaltung und Statusseite. Farben und Schriften wie in web/src/lib/styles/tokens.css, hier
+ * eigens aufgeschrieben: Die Verwaltung soll auch dann noch stimmen, wenn sich die Oberfläche
+ * für die Gäste ändert. Gebaut wird diese Datei nicht.
+ */
+@font-face {
+  font-family: 'Inter';
+  src: url('/schriften/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/schriften/playfair-display.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --akzent: #2b4fa3;
+  --akzent-tief: #1e3a7d;
+  --akzent-hauch: #e4e9f6;
+  --anthrazit: #171717;
+  --boden: #182c44;
+  --grund: #f6f5f1;
+  --grund-tief: #e8e6df;
+  --text-leise: #4a4f57;
+  --linie: #d5d4cd;
+  --rand-feld: #7f848c; /* 3,4 : 1 auf Weiß, damit man ein leeres Feld sieht */
+  --gut: #2f6b3c;
+  --achtung: #8a4b00;
+  --fehler: #a3201d;
+
+  font-size: 106.25%;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--anthrazit);
+  background: var(--grund);
+  font: 1rem/1.5 'Inter', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+}
+
+h1,
+h2,
+.zettel h3,
+.zettel h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.875rem;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--akzent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--boden);
+  outline-offset: 2px;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Rahmen der Seite */
+
+.kopf {
+  background: #fff;
+  border-bottom: 1px solid var(--linie);
+}
+
+.kopf-innen,
+main {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.kopf-innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2rem;
+}
+
+.logo {
+  height: 3.25rem;
+  width: auto;
+  margin: 0.5rem 0;
+}
+
+nav {
+  display: flex;
+  order: 1;
+  flex: 1 0 100%;
+  gap: 0.25rem;
+  margin: 0 -0.5rem;
+}
+
+nav a {
+  flex: 1;
+  padding: 0.7rem 0.25rem 0.55rem;
+  border-bottom: 0.2rem solid transparent;
+  color: var(--text-leise);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--akzent);
+}
+
+nav a[aria-current] {
+  border-color: var(--akzent);
+  color: var(--anthrazit);
+}
+
+.abmelden {
+  margin-left: auto;
+}
+
+main {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+main > * + * {
+  margin-top: 1.25rem;
+}
+
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 2rem;
+  padding: 0 1rem;
+  background: var(--boden);
+  color: var(--grund);
+  font-size: 0.875rem;
+}
+
+.macher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Vorgabe aus dem Logohandbuch: ringsum 84,7 % der Höhe frei */
+.macher img {
+  margin: 37px;
+}
+
+/* Untereinander beginnt der Fuß mit Text statt mit dem Freiraum des Logos. */
+@media (max-width: 45rem) {
+  .fuss {
+    padding-top: 0.9rem;
+  }
+}
+
+.schmal {
+  max-width: 26rem;
+  margin: 1.5rem auto 0;
+}
+
+.schmal > * + *,
+.schmal form > * + * {
+  margin-top: 1rem;
+}
+
+/* Bricht nur um, wenn es in keine Zeile passt: „T-Wolf.it“ und „QR-Codes“ nicht nach dem Bindestrich, die Telefonnummer nicht mittendrin. */
+.am-stueck {
+  display: inline-block;
+}
+
+code {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--grund-tief);
+  font-size: 0.9375rem;
+}
+
+.einleitung {
+  max-width: 40rem;
+  color: var(--text-leise);
+  text-wrap: pretty;
+}
+
+.karte {
+  padding: 1.15rem 1rem 1.25rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.875rem;
+  background: #fff;
+}
+
+.karte > * + *,
+.eingaben > * + *,
+.jetzt form > * + * {
+  margin-top: 0.9rem;
+}
+
+/* Meldungen: Zeichen und Wort tragen die Aussage, die Farbe begleitet. */
+
+.meldung {
+  --ton: var(--gut);
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 3.25rem;
+  border: 1px solid var(--ton);
+  border-radius: 0.5rem;
+  background: #e9f1e6;
+}
+
+.meldung::before {
+  content: '✓';
+  position: absolute;
+  top: 0.85rem;
+  left: 1rem;
+  width: 1.5rem;
+  border-radius: 50%;
+  background: var(--ton);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.meldung-achtung,
+.meldung-fehler {
+  --ton: var(--achtung);
+  background: #fbeed9;
+}
+
+.meldung-fehler {
+  --ton: var(--fehler);
+  background: #fbe9e6;
+}
+
+.meldung-achtung::before,
+.meldung-fehler::before {
+  content: '!';
+}
+
+/* Schaltflächen: mindestens 48 Pixel hoch, auch für dicke Finger */
+
+button,
+.knopf,
+summary {
+  font: inherit;
+  cursor: pointer;
+}
+
+button,
+.knopf,
+.entfernen summary {
+  display: inline-block;
+  min-height: 3rem;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid var(--akzent);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--akzent);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+button:hover,
+.knopf:hover,
+.entfernen summary:hover {
+  background: var(--akzent-hauch);
+}
+
+.haupt {
+  background: var(--akzent);
+  color: #fff;
+}
+
+.haupt:hover {
+  border-color: var(--akzent-tief);
+  background: var(--akzent-tief);
+}
+
+.leise {
+  padding: 0.5rem 0.75rem;
+  border-color: transparent;
+  background: none;
+  color: var(--text-leise);
+}
+
+.loeschen,
+.entfernen summary {
+  border-color: var(--fehler);
+  color: var(--fehler);
+}
+
+.loeschen:hover,
+.entfernen summary:hover {
+  background: #fbe9e6;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Formulare */
+
+.feld {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+form .feld + *,
+form * + .feld,
+.paar + * {
+  margin-top: 1.4rem;
+}
+
+.paar > .feld.feld {
+  margin-top: 0;
+}
+
+label,
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.feld > label,
+legend {
+  display: block;
+}
+
+.erklaerung,
+small {
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.fehlertext {
+  color: var(--fehler);
+  font-weight: 600;
+}
+
+.mit-fehler {
+  padding-left: 0.85rem;
+  border-left: 0.25rem solid var(--fehler);
+}
+
+input:not([type='radio'], [type='checkbox']),
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rand-feld);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea {
+  resize: vertical;
+  field-sizing: content; /* wächst mit dem Text, wo der Browser es kann */
+  min-height: 7.5rem;
+}
+
+.mit-fehler input:not([type='radio'], [type='checkbox']),
+.mit-fehler textarea {
+  border: 2px solid var(--fehler);
+}
+
+.zaehler {
+  margin-top: 0.25rem;
+  color: var(--text-leise);
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+.zaehler.zu-viel {
+  color: var(--fehler);
+  font-weight: 600;
+}
+
+.mit-knopf {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.mit-knopf input {
+  flex: 1;
+  min-width: 0;
+}
+
+.auswahl {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.auswahl label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rand-feld);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auswahl label:hover {
+  background: var(--grund);
+}
+
+.auswahl label:has(:checked) {
+  border-color: var(--akzent);
+  box-shadow: inset 0 0 0 1px var(--akzent);
+  background: var(--akzent-hauch);
+}
+
+.auswahl small {
+  display: block;
+  line-height: 1.3;
+}
+
+.auswahl input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
+.wochentage .auswahl {
+  grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
+}
+
+.wochentage label {
+  gap: 0.5rem;
+  padding-inline: 0.6rem;
+}
+
+.paar {
+  display: grid;
+  gap: 1.4rem 1rem;
+  align-items: end;
+}
+
+.uhrzeit {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mehr summary {
+  padding: 0.6rem 0;
+  color: var(--akzent);
+  font-weight: 600;
+}
+
+.mehr > .erklaerung {
+  margin-top: 0;
+}
+
+/*
+ * Felder, die nur bei einer bestimmten Auswahl gebraucht werden. Ein Browser ohne :has() zeigt
+ * alle; ausgewertet wird auf dem Server ohnehin nur, was zur Auswahl gehört.
+ */
+@supports selector(:has(*)) {
+  form:not(:has([name='dauer'][value='datum']:checked)) .nur-datum,
+  form:not(:has([name='art'][value='woche']:checked)) .nur-woche,
+  form:has([name='art'][value='einmal']:checked) .bei-reihe,
+  form:not(:has([name='art'][value='einmal']:checked)) .bei-einmal,
+  form:has([name='art'][value='offen']:checked) .nur-wpa {
+    display: none;
+  }
+}
+
+/*
+ * Vorschau: ein Stück Bildschirm. Verhältnisse und Zeilenzahl wie in
+ * web/src/terminal/start/TodayGlance.svelte (31,25rem breit, Schrift 1,375rem, vier Zeilen; passt der
+ * Text dort nicht hinein, 1,125rem und fünf), damit er hier an denselben Stellen umbricht und endet
+ * wie dort. Ob er kleiner wird, entscheidet verwaltung.js.
+ *
+ * Inter zeichnet kleine Schrift breiter ("opsz"). In der Vorschau gilt deshalb derselbe Schnitt wie am
+ * ganzen Terminal (web/src/terminal/styles.css), sonst bräche der Text früher um als dort.
+ */
+
+.bildschirm {
+  max-width: 34rem;
+  padding: 0.6rem;
+  border-radius: 0.75rem;
+  background: var(--anthrazit);
+  container-type: inline-size;
+}
+
+.zettel {
+  padding: 2.24cqi 3.52cqi 2.56cqi 4.48cqi;
+  border-radius: 0.35rem;
+  background: #fff;
+  box-shadow: inset 1.1cqi 0 0 var(--akzent);
+  font-size: 4.4cqi;
+  line-height: 1.32;
+}
+
+.zettel + .zettel {
+  margin-top: 0.5rem;
+}
+
+.zettel h3,
+.zettel h4 {
+  font-size: 4.8cqi;
+}
+
+.zettel p {
+  margin-top: 0.48cqi;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  font-variation-settings: 'opsz' 24;
+}
+
+.zettel.klein p {
+  font-size: 3.6cqi;
+  line-height: 1.28;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+.zu-lang {
+  margin-top: 0.5rem;
+  color: var(--fehler);
+  font-weight: 600;
+}
+
+.vorschau h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* WLAN: Null und O, kleines L und großes I sehen verschieden aus, wie am Terminal. */
+
+dd.genau,
+input.genau {
+  font-feature-settings: 'ss02';
+}
+
+.zugang {
+  padding: 0.9rem 1.1rem 1rem;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+.zugang div + div {
+  margin-top: 0.6rem;
+}
+
+.zugang dd {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: pre-wrap; /* zwei Leerzeichen sind hier nicht dasselbe wie eines */
+  overflow-wrap: anywhere;
+}
+
+/* Termine */
+
+.termine {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sonst schiebt ein langes Wort im Namen die Karte über den Rand, statt umzubrechen. */
+.termin {
+  min-width: 0;
+}
+
+.termin h3 {
+  font-size: 1.1875rem;
+}
+
+.termin > * + * {
+  margin-top: 0.4rem;
+}
+
+.termin .knoepfe {
+  margin-top: 0.9rem;
+}
+
+/* Einzelne Tage einer Reihe, je mit einem Knopf daneben; am Handy steht der lange darunter */
+.termin .tage {
+  margin-top: 0.75rem;
+  padding: 0.1rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--grund);
+}
+
+.tage > * {
+  padding: 0.6rem 0;
+}
+
+.tage > * + * {
+  border-top: 1px solid var(--linie);
+}
+
+.tage form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.tage form p {
+  flex: 1 1 7rem;
+  line-height: 1.35;
+}
+
+.tage .naechster p {
+  flex-basis: 12rem;
+}
+
+.tage strong {
+  display: block;
+  font-weight: 600;
+}
+
+.naechster strong {
+  color: var(--gut);
+}
+
+.ausfall strong {
+  color: var(--achtung);
+}
+
+.tage button {
+  padding-inline: 0.9rem;
+  border: 1px solid var(--rand-feld);
+  color: var(--anthrazit);
+  animation: noch-taub 0.6s;
+}
+
+/*
+ * Wer doppelt tippt, trifft mit dem zweiten Mal vielleicht schon die neue Seite. An derselben Stelle steht
+ * dort der Knopf für den nächsten Tag; er reagiert deshalb erst nach einem Augenblick.
+ */
+@keyframes noch-taub {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+
+.entfernen {
+  flex: 1 1 9rem; /* bleibt beim Aufklappen neben „Ändern“ stehen */
+}
+
+.entfernen summary {
+  list-style: none;
+}
+
+.entfernen summary::-webkit-details-marker {
+  display: none;
+}
+
+.entfernen form {
+  margin-top: 0.75rem;
+}
+
+.entfernen form > * + * {
+  margin-top: 0.5rem;
+}
+
+.vergangen .termine {
+  margin-top: 0.75rem;
+}
+
+.vergangen .karte {
+  background: none;
+}
+
+/* Statusseite */
+
+.ampel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.ampel span {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--text-leise);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ampel-gut {
+  color: var(--gut);
+}
+
+.ampel-gut span {
+  background: var(--gut);
+}
+
+.ampel-achtung {
+  color: var(--achtung);
+}
+
+.ampel-achtung span {
+  background: #f0b429;
+  color: var(--anthrazit);
+}
+
+.ampel-stoerung {
+  color: var(--fehler);
+}
+
+.ampel-stoerung span {
+  background: var(--fehler);
+}
+
+.gesamt {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--linie);
+  border-left: 0.4rem solid var(--text-leise);
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 1.125rem;
+}
+
+.gesamt-gut {
+  border-left-color: var(--gut);
+}
+
+.gesamt-achtung {
+  border-left-color: #f0b429;
+}
+
+.gesamt-stoerung {
+  border-left-color: var(--fehler);
+}
+
+.gesamt .ampel {
+  margin-right: 0.5rem;
+}
+
+.karten {
+  column-gap: 1rem;
+}
+
+.zustand {
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+
+.zustand dl {
+  font-size: 0.9375rem;
+}
+
+.zustand dl > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--grund-tief);
+}
+
+dt {
+  color: var(--text-leise);
+}
+
+.punkte {
+  padding-left: 1.2rem;
+  color: var(--achtung);
+  font-weight: 600;
+}
+
+.webcam {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.nachricht {
+  white-space: pre-line;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th {
+  font-weight: 600;
+  text-align: left;
+}
+
+td,
+th {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-top: 1px solid var(--grund-tief);
+  vertical-align: top;
+}
+
+thead th {
+  border-top: 0;
+  color: var(--text-leise);
+  font-weight: 500;
+}
+
+.quellen {
+  font-size: 0.875rem;
+}
+
+.zaehlung td {
+  width: 21%;
+}
+
+.zahl {
+  font-variant-numeric: tabular-nums;
+}
+
+.balken {
+  display: block;
+  width: 100%;
+  height: 0.6rem;
+  margin-top: 0.15rem;
+  overflow: visible;
+  fill: var(--akzent);
+}
+
+@media (max-width: 47.99rem) {
+  /* Am Handy wird aus jeder Zeile der Quellen ein Block. */
+  .quellen thead {
+    display: none;
+  }
+
+  .quellen tr {
+    display: block;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--linie);
+  }
+
+  .quellen th,
+  .quellen td {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .quellen td[data-spalte]::before {
+    content: attr(data-spalte) ': ';
+    color: var(--text-leise);
+  }
+
+  .quellen .leer {
+    display: none;
+  }
+}
+
+/* Die schmalsten Handys, 320 Pixel breit */
+@media (max-width: 24rem) {
+  nav {
+    gap: 0;
+  }
+
+  nav a,
+  .zaehlung {
+    font-size: 0.875rem;
+  }
+
+  .zustand dl > div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zaehlung td {
+    width: 17%;
+  }
+
+  .zaehlung td,
+  .zaehlung th {
+    padding-right: 0.3rem;
+  }
+
+  .zaehlung tr > :last-child {
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 40rem) {
+  .paar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zweier .auswahl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dreier .auswahl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .karte {
+    padding: 1.4rem 1.6rem 1.6rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  nav {
+    order: 0;
+    flex: none;
+    margin: 0;
+    align-self: end;
+  }
+
+  nav a {
+    padding-inline: 0.6rem; /* so passen am hochkanten Tablet fünf Reiter neben „Abmelden“ */
+  }
+
+  .abmelden {
+    align-self: end;
+    padding-bottom: 0.05rem;
+  }
+
+  .karten {
+    columns: 2;
+  }
+
+  main {
+    padding-top: 2.25rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .termine {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .schreiben {
+    max-width: 44rem;
+  }
+}
+
+/* Am PC steht die Vorschau neben dem Text und bleibt beim Blättern im Bild. */
+@media (min-width: 60rem) {
+  nav a {
+    padding-inline: 1.1rem;
+  }
+
+  .jetzt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+
+  .jetzt h2 {
+    grid-column: 1 / -1;
+  }
+
+  .jetzt > * + * {
+    margin-top: 1rem;
+  }
+
+  .mit-vorschau {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-rows: auto 1fr;
+    column-gap: 2.5rem;
+    max-width: none;
+  }
+
+  .mit-vorschau > .vorschau {
+    position: sticky;
+    top: 1.5rem;
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    margin-top: 0;
+  }
+}

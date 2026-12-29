@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Nachgestelltes nmcli mit den Ausgaben von NetworkManager 1.54 (nach dessen Quelltext).
+
+Der Ordner in NACHBAU enthält nmcli.json mit dem Zustand des erfundenen Rechners. Jeder Aufruf
+landet in nmcli.log. Versteht nur, was das Info-Terminal braucht, und lehnt alles andere ab.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+folder = Path(os.environ["NACHBAU"])
+file = folder / "nmcli.json"
+state = json.loads(file.read_text())
+arguments = sys.argv[1:]
+with (folder / "nmcli.log").open("a") as log:
+    log.write(" ".join(arguments) + "\n")
+
+
+def fail(message: str, code: int = 1) -> None:
+    print(f"Error: {message}", file=sys.stderr)
+    sys.exit(code)
+
+
+def finish(*lines: str) -> None:
+    file.write_text(json.dumps(state))
+    for line in lines:
+        print(line)
+    sys.exit(0)
+
+
+def escaped(text: str) -> str:
+    return text.replace("\\", "\\\\").replace(":", "\\:")
+
+
+if os.environ.get("LC_ALL") != "C":
+    fail("Ausgabe wäre übersetzt")
+if not state["laeuft"]:
+    fail("NetworkManager is not running.", 8)
+cards = state["karten"]  # Name -> {"art", "zustand", "ap", "uuid"}
+profiles = state["profile"]  # Name -> UUID
+wifi = [card for card in cards.values() if card["art"] == "wifi"]
+fields = arguments[2].split(",") if arguments[:2] == ["-t", "-f"] else []
+command = " ".join(arguments[3:] if fields else arguments)
+words = command.split()
+
+if command == "radio" and fields == ["WIFI"]:
+    finish(state["funk"])
+if command in ("radio wifi on", "radio wifi off"):
+    state["funk"] = "enabled" if command.endswith("on") else "disabled"
+    for card in wifi:
+        card["zustand"] = "disconnected" if state["funk"] == "enabled" and not state["schalter"] else "unavailable"
+        card["uuid"] = ""
+    finish()
+if command == "device status":
+    columns = {"DEVICE": lambda name, card: name, "TYPE": lambda name, card: card["art"],
+               "STATE": lambda name, card: card["zustand"]}
+    finish(*(":".join(columns[field](name, card) for field in fields) for name, card in cards.items()))
+if command.startswith("device show "):
+    card = cards.get(words[2]) or fail(f"Device '{words[2]}' not found.", 10)
+    values = {"WIFI-PROPERTIES.AP": f"WIFI-PROPERTIES.AP:{card['ap']}",
+              "GENERAL.CON-UUID": f"GENERAL.CON-UUID:{card['uuid']}",
+              "IP4.ADDRESS": "IP4.ADDRESS[1]:10.42.0.1/24" if card["uuid"] == "hotspot" and state["adresse"] else ""}
+    finish(*(values[field] for field in fields if values[field]))
+if command in ("connection show", "connection show --active") and fields == ["NAME"]:
+    active = {card["uuid"] for card in cards.values()}
+    finish(*(escaped(name) for name, uuid in profiles.items() if "--active" not in command or uuid in active))
+if command.startswith("device wifi hotspot "):
+    options = dict(zip(words[3::2], words[4::2]))
+    card = cards[options["ifname"]]
+    if state["fehler"]:
+        fail(state["fehler"])
+    if card["zustand"] == "unavailable":
+        fail(f"Device '{options['ifname']}' is not available.")
+    if len(options["password"]) < 8:
+        fail("Invalid 'password'", 2)
+    profiles[options["con-name"]] = card["uuid"] = "hotspot"
+    card["zustand"] = "connected"
+    finish(f"Device '{options['ifname']}' successfully activated with 'hotspot'.",
+           'Hint: "nmcli dev wifi show-password" shows the Wi-Fi name and password.')
+if command.startswith("connection delete id "):
+    uuid = profiles.pop(words[3], None) or fail(f"unknown connection '{words[3]}'.", 10)
+    for card in cards.values():
+        if card["uuid"] == uuid:
+            card.update(uuid="", zustand="disconnected")
+    finish(f"Connection '{words[3]}' ({uuid}) successfully deleted.")
+if command.startswith("connection up uuid "):
+    if words[3] not in profiles.values():
+        fail(f"unknown connection '{words[3]}'.", 10)
+    cards[words[5]].update(uuid=words[3], zustand="connected")
+    finish("Connection successfully activated")
+fail(f"unerwarteter Aufruf: {arguments}", 2)

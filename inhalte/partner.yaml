@@ -1,0 +1,191 @@
+# Partner des Hauses: ein Kosmetikstudio und ein Reiterhof, beide frei erfunden
+#
+# Schema: web/scripts/content-schema.mjs
+# Die Dauer steht sprachneutral da („25 min“), der Preis je Sprache („30 €“, im Englischen „€30“). Ändern
+# sich Preise, auch den Tag unter „preisstand“ anpassen.
+
+kosmetik:
+  titel:
+    de: Alpenstudio
+    it: Alpenstudio
+    en: Alpenstudio
+  kurz:
+    de: Massagen und Gesichtsbehandlungen im Haus.
+    it: Massaggi e trattamenti viso in hotel.
+    en: Massages and facials in the hotel.
+  text:
+    de: |-
+      Nach einem Tag am Berg lockert eine Massage müde Beine. Das Studio liegt im Untergeschoss und ist auch für Gäste von außerhalb offen.
+
+      Termine vereinbaren Sie im Studio oder an der Rezeption, oft klappt es noch am selben Tag. Bezahlt wird nach der Behandlung.
+    it: |-
+      Dopo una giornata in montagna, un massaggio rilassa le gambe stanche. Il centro si trova nel seminterrato ed è aperto anche a chi non alloggia da noi.
+
+      Gli appuntamenti si prendono in studio o alla reception, spesso anche per il giorno stesso. Si paga dopo il trattamento.
+    en: |-
+      After a day in the mountains, a massage loosens tired legs. The studio is on the lower ground floor and is open to non-residents too.
+
+      You can book at the studio or at reception, often for the same day. You pay after the treatment.
+  zeiten:
+    - was:
+        de: Montag bis Freitag
+        it: Da lunedì a venerdì
+        en: Monday to Friday
+      wann:
+        de: 10:00 bis 18:00 Uhr
+        it: dalle 10:00 alle 18:00
+        en: 10:00 to 18:00
+    - was:
+        de: Samstag
+        it: Sabato
+        en: Saturday
+      wann:
+        de: 10:00 bis 14:00 Uhr
+        it: dalle 10:00 alle 14:00
+        en: 10:00 to 14:00
+  angebote:
+    - titel:
+        de: Massage
+        it: Massaggi
+        en: Massage
+      punkte:
+        - name:
+            de: Rückenmassage
+            it: Massaggio alla schiena
+            en: Back massage
+          dauer: 25 min
+          preis: { de: 35 €, it: 35 €, en: €35 }
+        - name:
+            de: Ganzkörpermassage
+            it: Massaggio total body
+            en: Full-body massage
+          dauer: 50 min
+          preis: { de: 65 €, it: 65 €, en: €65 }
+        - name:
+            de: Sportmassage für die Beine
+            it: Massaggio sportivo alle gambe
+            en: Sports massage for the legs
+          dauer: 40 min
+          preis: { de: 50 €, it: 50 €, en: €50 }
+        - name:
+            de: Fußreflexzonenmassage
+            it: Riflessologia plantare
+            en: Foot reflexology
+          dauer: 40 min
+          preis: { de: 50 €, it: 50 €, en: €50 }
+    - titel:
+        de: Gesicht
+        it: Viso
+        en: Face
+      punkte:
+        - name:
+            de: Gesichtsbehandlung
+            it: Trattamento viso
+            en: Facial
+          dauer: 50 min
+          preis: { de: 60 €, it: 60 €, en: €60 }
+        - name:
+            de: Pflege nach Sonne und Wind
+            it: Trattamento dopo sole e vento
+            en: After-sun and wind care
+          dauer: 30 min
+          preis: { de: 40 €, it: 40 €, en: €40 }
+    - titel:
+        de: Hände & Füße
+        it: Mani e piedi
+        en: Hands & feet
+      punkte:
+        - name:
+            de: Maniküre
+            it: Manicure
+            en: Manicure
+          dauer: 40 min
+          preis: { de: 38 €, it: 38 €, en: €38 }
+        - name:
+            de: Pediküre
+            it: Pedicure
+            en: Pedicure
+          dauer: 50 min
+          preis: { de: 45 €, it: 45 €, en: €45 }
+  preisstand:
+    de: Preise vom 1. Dezember 2026.
+    it: Prezzi aggiornati al 1° dicembre 2026.
+    en: Prices as of 1 December 2026.
+  kontakt:
+    name: Alpenstudio
+    telefon: "+39 0000 000001"
+    email: studio@berghotel-muster.example
+  bilder: [kosmetik-oel]
+  stand: belegt
+
+reiterhof:
+  titel:
+    de: Reiterhof
+    it: Maneggio
+    en: Riding stables
+  kurz:
+    de: Reitstunden, Ausritte und Ponyrunden, zehn Minuten vom Hotel.
+    it: Lezioni di equitazione, passeggiate a cavallo e giri in pony, a dieci minuti dall’hotel.
+    en: Riding lessons, trail rides and pony rides, ten minutes from the hotel.
+  text:
+    de: |-
+      Am Reiterhof stehen Haflinger, die ruhigen blonden Pferde aus Südtirol. Zusehen und streicheln darf man immer, wenn das Tor offen ist.
+
+      Für Reitstunden und Ausritte melden Sie sich bitte einen Tag vorher an der Rezeption an. Helme bekommen Sie am Hof; lange Hosen und feste Schuhe bringen Sie bitte mit.
+    it: |-
+      Al maneggio vivono gli Haflinger, i tranquilli cavalli biondi dell’Alto Adige. Quando il cancello è aperto si può sempre entrare a guardarli e accarezzarli.
+
+      Per lezioni e passeggiate si iscriva alla reception il giorno prima. I caschi si trovano al maneggio; porti pantaloni lunghi e scarpe robuste.
+    en: |-
+      The stables are home to Haflingers, the calm blond horses of South Tyrol. Whenever the gate is open, you are welcome to come in and stroke them.
+
+      Please book riding lessons and trail rides at reception the day before. Helmets are provided; please bring long trousers and sturdy shoes.
+  zeiten:
+    - was:
+        de: Dienstag bis Sonntag
+        it: Da martedì a domenica
+        en: Tuesday to Sunday
+      wann:
+        de: 14:00 bis 17:00 Uhr
+        it: dalle 14:00 alle 17:00
+        en: 14:00 to 17:00
+  angebote:
+    - titel:
+        de: Reiten
+        it: A cavallo
+        en: Riding
+      punkte:
+        - name:
+            de: Reitstunde für Anfänger und Fortgeschrittene
+            it: Lezione per principianti ed esperti
+            en: Lesson for beginners and advanced riders
+          dauer: 50 min
+          preis: { de: 30 €, it: 30 €, en: €30 }
+        - name:
+            de: Ausritt durch den Lärchenwald
+            it: Passeggiata nel bosco di larici
+            en: Trail ride through the larch forest
+          dauer: 2 h
+          preis: { de: 55 €, it: 55 €, en: €55 }
+    - titel:
+        de: Für Kinder
+        it: Per bambini
+        en: For children
+      punkte:
+        - name:
+            de: Geführte Ponyrunde
+            it: Giro in pony accompagnato
+            en: Guided pony ride
+          dauer: 15 min
+          preis: { de: 8 €, it: 8 €, en: €8 }
+        - name:
+            de: Pferde putzen und füttern
+            it: Strigliare e nutrire i cavalli
+            en: Grooming and feeding the horses
+          dauer: 1 h
+          preis: { de: 12 €, it: 12 €, en: €12 }
+  kontakt:
+    name: { de: Reiterhof, it: Maneggio, en: Riding stables }
+    telefon: "+39 0000 000002"
+  bilder: [haflinger, haflinger-weide]
+  stand: belegt

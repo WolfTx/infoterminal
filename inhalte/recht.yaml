@@ -1,0 +1,419 @@
+# Impressum, Datenschutz und Quellen
+#
+# Schema: web/scripts/content-schema.mjs
+# Gilt für die Vorführung von T-Wolf.it mit einem erfundenen Hotel. Wer das Terminal für ein echtes Haus
+# einrichtet, trägt hier dessen Angaben ein und lässt Impressum und Datenschutz prüfen.
+# Die Datenschutzhinweise beschreiben die Handy-Seiten, wie sie gebaut sind. Ändert sich die Technik
+# (Cookies, Speicher, fremde Dienste, Webcam), muss der Text mit.
+# Nicht im Text, weil es vor den ersten Gästen wegfällt: Solange die Seite nur mit Zugangscode zu sehen ist,
+# merkt sich das Handy ihn in einem Cookie (server/LIESMICH.md, Zugangsschutz).
+
+impressum:
+  titel:
+    de: Impressum
+    it: Note legali
+    en: Legal notice
+  text:
+    de: |-
+      ## Vorführung
+
+      Diese Seiten sind eine Vorführung von T-Wolf.it. Das „Berghotel Muster“ mit seinen Zimmern, Preisen, Zeiten und Partnern ist frei erfunden. Wetter, Fahrpläne, Verkehrsmeldungen, Veranstaltungen, Webcams und Touren sind echt.
+
+      ## Herausgeber
+
+      T-Wolf.it · Digitalwerkstatt\
+      Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturns (BZ), Italien
+
+      - Telefon: +39 351 3642110
+      - E-Mail: digitalwerkstatt@t-wolf.it
+      - Internet: www.t-wolf.it
+      - MwSt.-Nr.: IT03289650214
+
+      ## Inhalte
+
+      Wetter, Veranstaltungen, Abfahrten und Verkehrsmeldungen kommen automatisch von den Anbietern, die unter „Quellen“ stehen; maßgeblich sind deren Angaben. Ist eine Quelle nicht erreichbar, sehen Sie den letzten Stand mit Uhrzeit.
+
+      Die Tourenvorschläge ersetzen nicht Ihre eigene Planung. Prüfen Sie vor dem Aufbruch Wetter und Wegzustand, im Winter auch den Lawinenbericht.
+
+      ## Links
+
+      Für die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.
+
+      ## Fotos
+
+      Die Fotos stammen von den Urhebern, die am Bild oder unter „Quellen“ genannt sind. Die Bilder aus dem Hotel sind Beispiele und zeigen andere Häuser.
+    it: |-
+      ## Dimostrazione
+
+      Queste pagine sono una dimostrazione di T-Wolf.it. Il «Berghotel Muster», con le sue camere, i prezzi, gli orari e i partner, è di pura fantasia. Meteo, orari dei trasporti, avvisi sul traffico, eventi, webcam e itinerari sono reali.
+
+      ## Editore
+
+      T-Wolf.it · Digitalwerkstatt\
+      Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturno (BZ), Italia
+
+      - Telefono: +39 351 3642110
+      - E-mail: digitalwerkstatt@t-wolf.it
+      - Sito web: www.t-wolf.it
+      - P. IVA: IT03289650214
+
+      ## Contenuti
+
+      Meteo, eventi, partenze e avvisi sul traffico arrivano in automatico dai fornitori indicati alla voce «Fonti»; fanno fede i loro dati. Se una fonte non è raggiungibile, vede l’ultimo aggiornamento disponibile con l’ora.
+
+      Gli itinerari proposti non sostituiscono la Sua pianificazione. Prima di partire controlli il meteo e le condizioni dei sentieri, in inverno anche il bollettino valanghe.
+
+      ## Link
+
+      Dei contenuti dei siti collegati rispondono i rispettivi gestori.
+
+      ## Fotografie
+
+      Le foto provengono dagli autori indicati accanto all’immagine o alla voce «Fonti». Le immagini dell’hotel sono esempi e mostrano altre strutture.
+    en: |-
+      ## Demonstration
+
+      These pages are a demonstration by T-Wolf.it. “Berghotel Muster”, with its rooms, prices, times and partners, is entirely fictional. The weather, timetables, traffic reports, events, webcams and routes are real.
+
+      ## Published by
+
+      T-Wolf.it · Digitalwerkstatt\
+      Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturns (BZ), Italy
+
+      - Telephone: +39 351 3642110
+      - Email: digitalwerkstatt@t-wolf.it
+      - Website: www.t-wolf.it
+      - VAT no.: IT03289650214
+
+      ## Content
+
+      Weather, events, departures and traffic reports come automatically from the providers listed under “Sources”, whose own information takes precedence. If a source cannot be reached, you will see the latest available data with the time.
+
+      The suggested routes are no substitute for your own planning. Before you set out, check the weather and trail conditions, and in winter the avalanche report too.
+
+      ## Links
+
+      The operators of linked websites are responsible for their content.
+
+      ## Photographs
+
+      The photographs come from the copyright holders named next to the picture or under “Sources”. The pictures of the hotel are examples and show other places.
+  stand: belegt
+
+datenschutz:
+  titel:
+    de: Datenschutz
+    it: Privacy
+    en: Privacy
+  text:
+    de: |-
+      Stand: Dezember 2026
+
+      ## Auf einen Blick
+
+      Dieses Infoterminal zeigt Informationen rund um den Aufenthalt in einem Hotel, am Bildschirm in der Empfangshalle und auf dem Handy. Das Hotel ist erfunden, die Vorführung betreibt T-Wolf.it. Tracking gibt es nicht, auf Ihrem Handy setzt es keine Cookies, und Sie müssen nirgends etwas über sich eingeben. Schriften, Karten und Bilder kommen vom eigenen Server. Der Bildschirm in der Empfangshalle speichert nicht, wer ihn benutzt.
+
+      ## Verantwortlicher
+
+      T-Wolf.it · Digitalwerkstatt, Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturns (BZ), Italien\
+      MwSt.-Nr. IT03289650214\
+      Telefon: +39 351 3642110\
+      E-Mail: digitalwerkstatt@t-wolf.it
+
+      Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu nicht verpflichtet sind.
+
+      ## Server-Protokolle
+
+      Öffnen Sie die Seiten auf dem Handy, protokolliert der Server technisch notwendige Daten:
+
+      - vollständige IP-Adresse
+      - Datum und Uhrzeit
+      - aufgerufene Seite und übertragene Datenmenge
+      - Browser und Betriebssystem
+
+      Wir brauchen sie, um die Seiten auszuliefern. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und störungsfreien Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Protokolle werden derzeit rund 18 Monate aufbewahrt und nur bei einer Störung oder einem Verdacht auf einen Angriff angesehen.
+
+      ## Zählung der QR-Codes
+
+      Öffnen Sie eine Seite über einen QR-Code am Bildschirm, zählt der Server diesen Aufruf nach Thema und Tag. Gespeichert wird nur eine Zahl, ohne IP-Adresse und ohne Cookie. Wir sehen, welche Themen gefragt sind, aber nicht, wer sie geöffnet hat.
+
+      ## Speicher auf Ihrem Handy
+
+      Ihr Browser legt geöffnete Seiten samt Bildern und Kartenausschnitten sowie den letzten Stand von Wetter, Abfahrten und Meldungen auf dem Handy ab, damit sie auch bei schlechtem Empfang lesbar bleiben. Angaben über Sie sind nicht dabei, und nichts davon geht an uns. Sie können diesen Speicher jederzeit in den Einstellungen des Browsers löschen.
+
+      ## Webcams
+
+      Die Bilder der Webcams in Südtirol holt unser Server bei foto-webcam.eu; Angaben über Sie gehen dabei nicht dorthin.
+
+      ## Links zu anderen Anbietern
+
+      Manche Links führen zu anderen Anbietern, zum Beispiel zu Google Maps, Komoot oder den Seiten der Anbieter von Wetter und Fahrplänen. Erst wenn Sie einen solchen Link antippen, erhält der Anbieter Daten wie Ihre IP-Adresse. Dort gilt dessen Datenschutzerklärung.
+
+      ## Wer Daten erhält
+
+      Den Server in Deutschland betreibt in unserem Auftrag die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland. In Länder außerhalb der EU übermitteln wir keine Daten.
+
+      ## Ihre Rechte
+
+      Sie haben das Recht auf Auskunft über Ihre Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17) und Einschränkung der Verarbeitung (Art. 18).
+
+      **Widerspruch (Art. 21 DSGVO):** Verarbeiten wir Daten auf Grundlage unseres berechtigten Interesses, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.
+
+      Schreiben Sie uns dazu an digitalwerkstatt@t-wolf.it. Sie können sich auch bei einer Datenschutzbehörde beschweren (Art. 77 DSGVO), in Italien beim Garante per la protezione dei dati personali, Piazza Venezia 11, 00187 Rom, www.garanteprivacy.it.
+
+      ## Anfragen
+
+      Wenn Sie uns schreiben, gilt die Datenschutzerklärung auf www.t-wolf.it.
+    it: |-
+      Aggiornamento: dicembre 2026
+
+      ## In breve
+
+      Questo terminale informativo mostra informazioni utili per il soggiorno in un hotel, sullo schermo nella hall e sul telefono. L’hotel è di fantasia, la dimostrazione è gestita da T-Wolf.it. Non utilizza strumenti di tracciamento, non salva cookie sul Suo telefono e non Le chiede mai di inserire dati personali. Caratteri, mappe e immagini si trovano sul nostro server. Lo schermo nella hall non registra chi lo utilizza.
+
+      ## Titolare del trattamento
+
+      T-Wolf.it · Digitalwerkstatt, Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturno (BZ), Italia\
+      P. IVA IT03289650214\
+      Telefono: +39 351 3642110\
+      E-mail: digitalwerkstatt@t-wolf.it
+
+      Non abbiamo nominato un responsabile della protezione dei dati (DPO), non essendo obbligati a farlo.
+
+      ## File di log del server
+
+      Quando apre le pagine sul telefono, il server registra dati tecnicamente necessari:
+
+      - indirizzo IP completo
+      - data e ora
+      - pagina visitata e quantità di dati trasferiti
+      - browser e sistema operativo
+
+      Ci servono per rendere disponibili le pagine. La base giuridica è il nostro legittimo interesse a un funzionamento sicuro e senza interruzioni (art. 6, par. 1, lett. f GDPR). I file di log sono conservati attualmente per circa 18 mesi e vengono consultati solo in caso di guasto o di sospetto attacco.
+
+      ## Conteggio dei codici QR
+
+      Se apre una pagina tramite un codice QR dello schermo, il server conta l’accesso per argomento e per giorno. Viene salvato solo un numero, senza indirizzo IP e senza cookie. Vediamo quali argomenti interessano, ma non chi li ha aperti.
+
+      ## Memoria del Suo telefono
+
+      Il browser salva sul telefono le pagine aperte, con immagini e porzioni di mappa, e gli ultimi dati su meteo, partenze e avvisi, perché restino leggibili anche quando il segnale è debole. Non contengono informazioni su di Lei e nulla viene inviato a noi. Può cancellare questa memoria in qualsiasi momento dalle impostazioni del browser.
+
+      ## Webcam
+
+      Le immagini delle webcam in Alto Adige le scarica il nostro server da foto-webcam.eu; nessuna informazione su di Lei arriva lì.
+
+      ## Link ad altri fornitori
+
+      Alcuni link portano ad altri fornitori, ad esempio Google Maps, Komoot o i siti dei fornitori di meteo e orari. Solo quando tocca uno di questi link il fornitore riceve dati come il Suo indirizzo IP. In quel caso vale l’informativa sulla privacy del fornitore.
+
+      ## Chi riceve i dati
+
+      Il server in Germania è gestito per nostro conto da Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germania. Non trasferiamo dati in Paesi al di fuori dell’UE.
+
+      ## I Suoi diritti
+
+      Ha il diritto di accedere ai Suoi dati (art. 15 GDPR) e di ottenerne la rettifica (art. 16), la cancellazione (art. 17) e la limitazione del trattamento (art. 18).
+
+      **Opposizione (art. 21 GDPR):** se trattiamo dati sulla base del nostro legittimo interesse, può opporsi in qualsiasi momento per motivi connessi alla Sua situazione particolare.
+
+      Per esercitare questi diritti ci scriva a digitalwerkstatt@t-wolf.it. Può inoltre proporre reclamo a un’autorità di controllo (art. 77 GDPR), in Italia al Garante per la protezione dei dati personali, Piazza Venezia 11, 00187 Roma, www.garanteprivacy.it.
+
+      ## Richieste
+
+      Se ci scrive, vale l’informativa sulla privacy pubblicata su www.t-wolf.it.
+    en: |-
+      Last updated: December 2026
+
+      ## At a glance
+
+      This information terminal shows useful information for a stay at a hotel, on the screen in the lobby and on your phone. The hotel is fictional; the demonstration is run by T-Wolf.it. There is no tracking, it sets no cookies on your phone, and you never have to enter anything about yourself. Fonts, maps and images come from our own server. The screen in the lobby does not record who uses it.
+
+      ## Data controller
+
+      T-Wolf.it · Digitalwerkstatt, Thomas Wolfsteiner\
+      Tschirland 158, 39025 Naturns (BZ), Italy\
+      VAT no. IT03289650214\
+      Telephone: +39 351 3642110\
+      Email: digitalwerkstatt@t-wolf.it
+
+      We have not appointed a data protection officer, as we are not required to do so.
+
+      ## Server logs
+
+      When you open the pages on your phone, the server logs data that is technically necessary:
+
+      - full IP address
+      - date and time
+      - page visited and amount of data transferred
+      - browser and operating system
+
+      We need this data to deliver the pages. The legal basis is our legitimate interest in secure and reliable operation (Art. 6(1)(f) GDPR). The logs are currently kept for around 18 months and are only looked at if there is a fault or a suspected attack.
+
+      ## Counting QR codes
+
+      If you open a page using a QR code on the screen, the server counts the visit by topic and day. Only a number is stored, without an IP address or a cookie. We can see which topics are popular, but not who opened them.
+
+      ## Storage on your phone
+
+      Your browser stores the pages you open, with their pictures and map sections, and the latest weather, departures and notices on your phone, so that you can still read them when your signal is weak. This does not include any information about you, and none of it is sent to us. You can delete this storage at any time in your browser settings.
+
+      ## Webcams
+
+      Our server fetches the pictures of the webcams in South Tyrol from foto-webcam.eu; no information about you is sent there.
+
+      ## Links to other providers
+
+      Some links lead to other providers, such as Google Maps, Komoot or the websites of the weather and timetable providers. Only when you tap one of these links does the provider receive data such as your IP address. Its own privacy policy then applies.
+
+      ## Who receives data
+
+      The server in Germany is operated on our behalf by Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany. We do not transfer data to countries outside the EU.
+
+      ## Your rights
+
+      You have the right to access your data (Art. 15 GDPR) and to have it corrected (Art. 16) or erased (Art. 17), and the right to restrict its processing (Art. 18).
+
+      **Objection (Art. 21 GDPR):** where we process data on the basis of our legitimate interest, you may object at any time on grounds relating to your particular situation.
+
+      To exercise these rights, please write to digitalwerkstatt@t-wolf.it. You may also lodge a complaint with a data protection authority (Art. 77 GDPR), in Italy with the Garante per la protezione dei dati personali, Piazza Venezia 11, 00187 Rome, www.garanteprivacy.it.
+
+      ## Enquiries
+
+      If you write to us, the privacy policy at www.t-wolf.it applies.
+  stand: belegt
+
+# Lizenzen geprüft am 23.12.2026. Die Reihenfolge ist die Reihenfolge auf der Seite „Quellen“. Wo keine
+# Lizenz belegt ist, fehlt das Feld „lizenz“, und dort steht nur die Quelle.
+#
+# Datenportal Südtirol (data.civis.bz.it): Verkehrsbericht, öffentlicher Verkehr und Geländemodell
+# stehen dort unter CC0, der Wetterbericht unter CC BY 4.0.
+# Südtirolmobil: Die Abfahrten kommen nicht aus dem Datenportal, sondern von der Fahrplanauskunft der
+# STA (efa.sta.bz.it). Ob CC0 auch dafür gilt, ist nicht belegt, und für Inhalte der Webseite verlangen
+# die Nutzungsbedingungen von suedtirolmobil.info eine Genehmigung. Bis zu einer Antwort der STA steht hier
+# und in Credits.php (server/) keine Lizenz.
+# Lawinen.report: Berichte unverändert wiedergeben, Änderungen kennzeichnen. Empfohlene Nennung:
+# „Lawinenwarndienst der Autonomen Provinz Bozen“ mit Link und Lizenz.
+# Terrain Tiles: Wortlaut der Nennung aus github.com/tilezen/joerd, docs/attribution.md.
+quellen:
+  - name: { de: Open Data Hub Südtirol, it: Open Data Hub Alto Adige, en: Open Data Hub South Tyrol }
+    wofuer:
+      de: Veranstaltungen, Wetter für Martell, Messwerte, Bergbahnen, Wander- und Radwege
+      it: Eventi, meteo per Martello, dati della stazione meteo, impianti di risalita, sentieri e itinerari ciclabili
+      en: Events, weather for Martell, weather station readings, lifts, trails and cycle routes
+    lizenz: CC0 1.0
+    url: https://opendatahub.com
+  - name: { de: Landeswetterdienst Südtirol, it: Servizio meteorologico Alto Adige, en: South Tyrol weather service }
+    wofuer:
+      de: Wetterbericht, Bergwetter und Messwerte
+      it: Bollettino meteo, tempo in montagna e misurazioni
+      en: Weather report, mountain weather and readings
+    lizenz: CC BY 4.0
+    url: { de: "https://wetter.provinz.bz.it", it: "https://meteo.provincia.bz.it", en: "https://weather.province.bz.it" }
+  - name:
+      de: Lawinenwarndienst der Autonomen Provinz Bozen
+      it: Servizio Prevenzione Valanghe della Provincia Autonoma di Bolzano
+      en: Avalanche Warning Service of the Autonomous Province of Bolzano
+    wofuer:
+      de: Lawinenbericht
+      it: Bollettino valanghe
+      en: Avalanche report
+    lizenz: CC BY 4.0
+    url: { de: "https://lawinen.report", it: "https://valanghe.report", en: "https://avalanche.report" }
+  - name: { de: südtirolmobil (STA), it: altoadigemobilità (STA), en: südtirolmobil (STA) }
+    wofuer:
+      de: Abfahrten von Bus und Bahn
+      it: Partenze di autobus e treni
+      en: Bus and train departures
+    url: { de: "https://www.suedtirolmobil.info/de", it: "https://www.suedtirolmobil.info/it", en: "https://www.suedtirolmobil.info/en" }
+  - name: { de: Verkehrsmeldezentrale Südtirol, it: Centrale viabilità provinciale, en: South Tyrol Traffic Reporting Centre }
+    wofuer:
+      de: Verkehrsmeldungen und Passstraßen
+      it: Avvisi sul traffico e passi di montagna
+      en: Traffic reports and mountain passes
+    lizenz: CC0 1.0
+    url: { de: "https://verkehr.provinz.bz.it/de", it: "https://traffico.provincia.bz.it/", en: "https://verkehr.provinz.bz.it/en" }
+  - name:
+      de: Autonome Provinz Bozen – Südtirol
+      it: Provincia Autonoma di Bolzano – Alto Adige
+      en: Autonomous Province of Bolzano – South Tyrol
+    wofuer:
+      de: Geländemodell für die Höhenangaben und Höhenprofile der Touren
+      it: Modello digitale del terreno per le quote e i profili altimetrici degli itinerari
+      en: Terrain model for the altitudes and elevation profiles of the routes
+    lizenz: CC0 1.0
+    url:
+      de: https://data.civis.bz.it/de/dataset/modello-digitale-del-terreno-dtm-25m
+      it: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+      en: https://data.civis.bz.it/de/dataset/modello-digitale-del-terreno-dtm-25m
+  - name: © OpenStreetMap contributors
+    wofuer:
+      de: Kartendaten und der Verlauf einiger Touren
+      it: Dati cartografici e tracciato di alcuni itinerari
+      en: Map data and the course of some routes
+    lizenz: ODbL 1.0
+    url: https://www.openstreetmap.org/copyright
+  - name: Protomaps
+    wofuer:
+      de: Kartengrundlage
+      it: Base cartografica
+      en: Base map
+    lizenz: ODbL 1.0, BSD-3-Clause
+    url: https://protomaps.com
+  - name: Terrain Tiles (AWS Open Data)
+    wofuer:
+      de: Höhenmodell für Relief und Höhenlinien der Karte und für die Berglinie
+      it: Modello altimetrico per il rilievo e le curve di livello della mappa e per il profilo delle montagne
+      en: Elevation model for the relief and contour lines of the map and for the mountain skyline
+    lizenz: >-
+      Europe terrain data produced using Copernicus data and information funded by the European Union
+      – EU-DEM layers; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+      Österreich; GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
+    url: https://registry.opendata.aws/terrain-tiles/
+  - name: foto-webcam.eu
+    wofuer:
+      de: Webcams in Südtirol
+      it: Webcam in Alto Adige
+      en: Webcams in South Tyrol
+    lizenz: © foto-webcam.eu und die Betreiber der Kameras
+    url: https://www.foto-webcam.eu
+  - name: MapLibre GL JS
+    wofuer:
+      de: Darstellung der Karten
+      it: Visualizzazione delle mappe
+      en: Map display
+    lizenz: BSD-3-Clause
+    url: https://maplibre.org
+  - name: Inter
+    wofuer:
+      de: Schrift für Texte
+      it: Carattere per i testi
+      en: Typeface for text
+    lizenz: SIL OFL 1.1
+    url: https://github.com/rsms/inter
+  - name: Playfair Display
+    wofuer:
+      de: Schrift für Überschriften
+      it: Carattere per i titoli
+      en: Typeface for headings
+    lizenz: SIL OFL 1.1
+    url: https://github.com/clauseggers/Playfair
+  - name: Noto Sans
+    wofuer:
+      de: Schrift in den Karten
+      it: Carattere nelle mappe
+      en: Typeface on the maps
+    lizenz: SIL OFL 1.1
+    url: https://notofonts.github.io/
+  - name: Lucide
+    wofuer:
+      de: Symbole
+      it: Icone
+      en: Icons
+    lizenz: ISC
+    url: https://lucide.dev

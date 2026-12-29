@@ -1,0 +1,447 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "Open Data Hub Alto Adige",
+   "url": "https://opendatahub.com",
+   "lizenz": "CC0"
+  },
+  {
+   "name": "Servizio meteorologico Alto Adige",
+   "url": "https://meteo.provincia.bz.it",
+   "lizenz": "CC BY"
+  },
+  {
+   "name": "Servizio Prevenzione Valanghe della Provincia Autonoma di Bolzano",
+   "url": "https://valanghe.report",
+   "lizenz": "CC BY"
+  }
+ ],
+ "daten": {
+  "jetzt": {
+   "station": "Alta Val Martello",
+   "hoehe": 1720,
+   "gemessen": "2026-12-23T11:40:00+01:00",
+   "temperatur": -0.7,
+   "feuchte": 77,
+   "windKmh": 9.4,
+   "boeenKmh": 15.5,
+   "windRichtung": "S",
+   "niederschlagMm": 0,
+   "schneehoeheCm": null
+  },
+  "tage": [
+   {
+    "datum": "2026-12-23",
+    "min": -3,
+    "max": 3,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 5,
+    "niederschlagMm": 0,
+    "sonnenstunden": 4
+   },
+   {
+    "datum": "2026-12-24",
+    "min": -1,
+    "max": 6,
+    "code": "j",
+    "beschreibung": "Coperto, piogge deboli",
+    "regenProzent": 60,
+    "niederschlagMm": 2,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-25",
+    "min": 3,
+    "max": 9,
+    "code": "f",
+    "beschreibung": "Nuvoloso, piogge moderate",
+    "regenProzent": 80,
+    "niederschlagMm": 14,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-26",
+    "min": 3,
+    "max": 9,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 20,
+    "niederschlagMm": 0,
+    "sonnenstunden": 6
+   },
+   {
+    "datum": "2026-12-27",
+    "min": 0,
+    "max": 6,
+    "code": "q",
+    "beschreibung": "Nuvoloso, pioggia e neve",
+    "regenProzent": 25,
+    "niederschlagMm": 3,
+    "sonnenstunden": 6
+   }
+  ],
+  "stunden": [
+   {
+    "zeit": "2026-12-23T12:00:00+01:00",
+    "temperatur": 0,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T15:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T18:00:00+01:00",
+    "temperatur": 1,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T21:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T00:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T03:00:00+01:00",
+    "temperatur": -1,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T06:00:00+01:00",
+    "temperatur": -1,
+    "code": "d",
+    "beschreibung": "Molto nuvoloso",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T09:00:00+01:00",
+    "temperatur": 0,
+    "code": "n",
+    "beschreibung": "Coperto, nevicate deboli",
+    "regenProzent": 50,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-24T12:00:00+01:00",
+    "temperatur": 2,
+    "code": "d",
+    "beschreibung": "Molto nuvoloso",
+    "regenProzent": 50,
+    "niederschlagMm": 0.3
+   },
+   {
+    "zeit": "2026-12-24T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Coperto",
+    "regenProzent": 35,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T18:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Coperto, piogge deboli",
+    "regenProzent": 55,
+    "niederschlagMm": 0.2
+   },
+   {
+    "zeit": "2026-12-24T21:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Coperto, piogge deboli",
+    "regenProzent": 55,
+    "niederschlagMm": 0.5
+   },
+   {
+    "zeit": "2026-12-25T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Coperto, piogge deboli",
+    "regenProzent": 60,
+    "niederschlagMm": 0.9
+   },
+   {
+    "zeit": "2026-12-25T03:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Coperto, piogge deboli",
+    "regenProzent": 60,
+    "niederschlagMm": 1.1
+   },
+   {
+    "zeit": "2026-12-25T06:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Coperto, piogge moderate",
+    "regenProzent": 60,
+    "niederschlagMm": 2.2
+   },
+   {
+    "zeit": "2026-12-25T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Coperto, piogge moderate",
+    "regenProzent": 75,
+    "niederschlagMm": 3.5
+   },
+   {
+    "zeit": "2026-12-25T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "h",
+    "beschreibung": "Coperto, piogge moderate",
+    "regenProzent": 80,
+    "niederschlagMm": 3.6
+   },
+   {
+    "zeit": "2026-12-25T15:00:00+01:00",
+    "temperatur": 8,
+    "code": "h",
+    "beschreibung": "Coperto, piogge moderate",
+    "regenProzent": 75,
+    "niederschlagMm": 2.5
+   },
+   {
+    "zeit": "2026-12-25T18:00:00+01:00",
+    "temperatur": 7,
+    "code": "f",
+    "beschreibung": "Nuvoloso, piogge moderate",
+    "regenProzent": 45,
+    "niederschlagMm": 0.8
+   },
+   {
+    "zeit": "2026-12-25T21:00:00+01:00",
+    "temperatur": 6,
+    "code": "d",
+    "beschreibung": "Molto nuvoloso",
+    "regenProzent": 30,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T00:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Coperto",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T03:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Coperto",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T06:00:00+01:00",
+    "temperatur": 5,
+    "code": "d",
+    "beschreibung": "Molto nuvoloso",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T15:00:00+01:00",
+    "temperatur": 7,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T18:00:00+01:00",
+    "temperatur": 6,
+    "code": "a",
+    "beschreibung": "Sereno",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T21:00:00+01:00",
+    "temperatur": 5,
+    "code": "a",
+    "beschreibung": "Sereno",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "a",
+    "beschreibung": "Sereno",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T03:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Sereno",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T06:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Sereno",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T09:00:00+01:00",
+    "temperatur": 3,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 15,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T12:00:00+01:00",
+    "temperatur": 4,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 25,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "q",
+    "beschreibung": "Nuvoloso, pioggia e neve",
+    "regenProzent": 25,
+    "niederschlagMm": 1.3
+   },
+   {
+    "zeit": "2026-12-27T18:00:00+01:00",
+    "temperatur": 3,
+    "code": "l",
+    "beschreibung": "Nuvoloso, nevicate deboli",
+    "regenProzent": 20,
+    "niederschlagMm": 1.5
+   },
+   {
+    "zeit": "2026-12-27T21:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Nuvoloso",
+    "regenProzent": 25,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-28T00:00:00+01:00",
+    "temperatur": 1,
+    "code": "b",
+    "beschreibung": "Poco nuvoloso",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   }
+  ],
+  "land": {
+   "ausgegeben": "2026-12-23T11:00:00+01:00",
+   "titel": "Sole e nubi",
+   "text": "In giornata la nuvolosità tenderà ad aumentare da ovest, in particolare sui settori settentrionali.",
+   "lage": "Le correnti in quota si disporranno da nord. Le masse d'aria in quota diverranno più umide.",
+   "temperaturen": "Temperature massime tra 1° a Vipiteno e 8° a Bolzano.",
+   "tendenzTitel": "Sabato soleggiato",
+   "tendenz": "Il giorno di Natale il tempo rimarrà instabile a nord con neve e pioggia soprattutto sulla valle Aurina, mentre a sud il Föhn favorirà la presenza di schiarite. Limite della neve in innalzamento da 1300 a 2000 m.\nSabato il tempo sarà soleggiato, salvo la presenza di nubi residue al mattino.\nDomenica la nuvolosità tenderà ad aumentare soprattutto a nord.\nLunedì le condizioni saranno buone, con sole e nubi."
+  },
+  "berge": [
+   {
+    "datum": "2026-12-23",
+    "titel": "Sole e nubi",
+    "text": "Le nubi aumenteranno con il passare delle ore. In particolare sulla cresta di confine saranno possibili debolissime nevicate.",
+    "temp1000": 3,
+    "temp2000": -3,
+    "temp3000": -8,
+    "temp4000": -14,
+    "nullgrad": 1600,
+    "schneefallgrenze": null,
+    "wind": "debole da nord",
+    "sonnenaufgang": "07:56",
+    "sonnenuntergang": "16:33"
+   },
+   {
+    "datum": "2026-12-24",
+    "titel": "Sole e nubi",
+    "text": "Sulle montagne lungo la cresta di confine nevicherà a tratti debolmente sin dal mattino. Nel pomeriggio inizierà a nevicare intensamente, soprattutto sulle Alpi della Zillertal. Sui gruppi montuosi meridionali il cielo sarà parzialmente nuvoloso. Nella seconda parte della giornata rovesci potranno anche interessare gruppi più a meridione. Soffierà un vento da nord-ovest a tratti molto forte.",
+    "temp1000": 5,
+    "temp2000": 0,
+    "temp3000": -7,
+    "temp4000": -12,
+    "nullgrad": 2100,
+    "schneefallgrenze": null,
+    "wind": "molto forte da nordovest",
+    "sonnenaufgang": "07:57",
+    "sonnenuntergang": "16:33"
+   }
+  ],
+  "lawinen": {
+   "hoechste": 3,
+   "stufen": [
+    {
+     "stufe": 2,
+     "von": null,
+     "bis": "waldgrenze"
+    },
+    {
+     "stufe": 3,
+     "von": "waldgrenze",
+     "bis": null
+    }
+   ],
+   "gebiet": "Gruppo dell’Ortles",
+   "ueberschrift": "Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente ancora in seguito al passaggio di un singolo appassionato di sport invernali.",
+   "text": "Le valanghe possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano sui pendii ripidi esposti a ovest, nord ed est al di sopra del limite del bosco, anche sui pendii ripidi esposti a sud al di sopra dei 2400 m circa. Le valanghe possono staccarsi negli strati basali del manto e, soprattutto nelle zone al riparo dal vento, raggiungere grandi dimensioni a livello isolato. I punti pericolosi sono piuttosto frequenti e difficili da individuare. Tali punti pericolosi aumenteranno con l'altitudine. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo. Sono possibili distacchi a distanza.\nInoltre sono possibili isolate valanghe di slittamento. Ciò sui pendii erbosi ripidi al di sotto dei 2400 m circa nelle aree con tanta neve.",
+   "probleme": [
+    "Strati deboli persistenti"
+   ],
+   "gueltigVon": "2026-12-22T17:00:00+01:00",
+   "gueltigBis": "2026-12-23T17:00:00+01:00"
+  }
+ }
+}

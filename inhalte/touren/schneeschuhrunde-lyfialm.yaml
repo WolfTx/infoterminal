@@ -1,0 +1,198 @@
+# Wandertour: Schneeschuhrunde Enzianhütte, Peder-Stieralm, Lyfialm
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 39, 20, 20A, 35 und 8 aus dem Wanderwegenetz des Landes
+
+id: schneeschuhrunde-lyfialm
+art: wandern
+typ: winter
+reihe: 30
+
+titel:
+  de: Schneeschuhrunde zur Lyfialm
+  it: Ciaspolata alla Malga Lyfi
+  en: Snowshoe loop to the Lyfialm
+kurz:
+  de: Rundweg am Talschluss über Peder-Stieralm und Lyfialm, mit Blick auf die Ortlergruppe.
+  it: Giro in fondo alla valle passando per Malga Peder e Malga Lyfi, con vista sul gruppo dell’Ortles.
+  en: A loop at the head of the valley via the Peder-Stieralm and Lyfialm, with views of the Ortler Range.
+text:
+  de: |-
+    Von der Endstation Enzianhütte gehen Sie auf der Forststraße zur Enzianalm. Dort beginnt auf Weg Nr. 20 der steile Anstieg ins Pedertal. Oben queren Sie den Bach und biegen rechts auf Weg Nr. 20A ab. Er führt zur Peder-Stieralm auf rund 2.250 m; sie ist nicht bewirtschaftet, bietet aber eine schöne Aussicht. Weg Nr. 35 quert danach den Hang und führt hinunter zur Lyfialm. Auf der Forststraße Nr. 8 kommen Sie zurück.
+
+    Einfacher ist es, auf der Forststraße hin und zurück zu gehen. Sie ist meist gespurt; für die 6,4 Kilometer brauchen Sie etwa 2 Stunden.
+  it: |-
+    Dal capolinea Rifugio Genziana si segue la strada forestale fino alla Malga Genziana. Qui comincia, sul sentiero n. 20, la ripida salita nella Val Peder. In alto si attraversa il torrente e si svolta a destra sul sentiero n. 20A, che porta alla Malga Peder, a circa 2.250 m: non è gestita, ma offre un bel panorama. Il sentiero n. 35 prosegue a mezza costa e scende alla Malga Lyfi. Si torna lungo la strada forestale n. 8.
+
+    È più semplice andare e tornare sulla strada forestale, di solito battuta: per i 6,4 chilometri servono circa 2 ore.
+  en: |-
+    From the Enzianhütte terminus, follow the forest road to the Enzianalm. Here path 20 begins its steep climb into the Pedertal. At the top you cross the stream and turn right onto path 20A, which leads to the Peder-Stieralm at about 2,250 m. The hut is not staffed, but it has a fine view. Path 35 then crosses the slope and drops to the Lyfialm. Forest road 8 takes you back to the start.
+
+    For an easier outing, follow the forest road both ways. It is usually packed down, and the 6.4 kilometres take about 2 hours.
+
+# Die Runde verläuft unterhalb steiler Hänge: „heute nicht“ schon, wenn irgendwo im Gebiet Lawinenstufe 3 gilt
+steileHaenge: true
+schwierigkeit: mittel
+dauerMinuten: 210
+laengeKm: 6
+aufstieg: 310
+abstieg: 310
+hoechsterPunkt: 2261
+tiefsterPunkt: 2046
+rundweg: true
+saison:
+  von: 12
+  bis: 3
+  text:
+    de: Dezember bis März
+    it: Da dicembre a marzo
+    en: December to March
+
+start:
+  name:
+    de: Haltestelle Enzianhütte
+    it: Fermata Rifugio Genziana
+    en: Enzianhütte bus stop
+  lat: 46.48822
+  lon: 10.68743
+  hoehe: 2048
+  haltestelle:
+    name: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    linien: ["262"]
+    gehminuten: 0
+    nur:
+      de: im Winter nur Sa, So, feiertags und in den Ferien
+      it: in inverno solo sabato, domenica, festivi e vacanze scolastiche
+      en: in winter only Sat, Sun, public and school holidays
+  parkplatz:
+    de: Parkplatz Hintermartell am Ende der Straße, gebührenpflichtig. Bei Schnee oder Eis brauchen Sie Winterreifen oder Ketten.
+    it: Parcheggio in fondo alla valle, alla fine della strada, a pagamento. Con neve o ghiaccio servono pneumatici invernali o catene montate.
+    en: Hintermartell car park at the end of the road; a charge applies. In snow or ice you need winter tyres or fitted snow chains.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 30 Minuten. Im Winter fährt der Bus nur am Wochenende, an Feiertagen und in den Schulferien so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die genauen Tage und die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 30 minuti. In inverno l’autobus arriva fin qui solo nei fine settimana, nei giorni festivi e durante le vacanze scolastiche; l’ultima corsa di ritorno è nel pomeriggio. I giorni esatti e gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 30 minutes from the Gand stop. In winter it only runs this far up the valley at weekends, on public holidays and during school holidays, with the last bus back in the afternoon. The exact days and departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Enzianalm, it: Malga Genziana, en: Enzianalm }
+    lat: 46.4908
+    lon: 10.6876
+    hoehe: 2061
+  - name: { de: Peder-Stieralm, it: Malga Peder, en: Peder-Stieralm }
+    lat: 46.49654
+    lon: 10.68847
+    hoehe: 2252
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    lat: 46.5038
+    lon: 10.70299
+    hoehe: 2165
+
+wegnummern: ["39", "20", "20A", "35", "8"]
+
+einkehr:
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    text:
+      de: Am Rundweg, nach etwa der halben Strecke. Im Winter öffnet die Alm je nach Schneelage und nicht an jedem Tag; bitte rufen Sie vorher an.
+      it: "Lungo il percorso, a circa metà. In inverno apre a seconda dell’innevamento e non tutti i giorni: telefoni prima di partire."
+      en: On the loop, about halfway round. In winter it opens depending on the snow and not every day, so please ring first.
+    kontakt:
+      telefon: "+39 333 2770100"
+      email: info@lyfialm.it
+      # Mit https antwortet die Seite mit einem falschen Zertifikat (23.12.2026).
+      web: http://www.lyfialm.it
+      adresse: { de: "Hintermartell 204, Martell", it: "Alta Valle 204, Martello", en: "Hintermartell 204, Martell" }
+    lat: 46.50404
+    lon: 10.70341
+
+hinweise:
+  - de: Die Runde verläuft unterhalb steiler Hänge. Gehen Sie nur bei sicheren Verhältnissen und lesen Sie vorher den Lawinenbericht unter „Wetter & Webcam“.
+    it: Il giro passa sotto pendii ripidi. Parta solo in condizioni sicure e consulti prima il bollettino valanghe alla voce «Meteo e webcam».
+    en: The loop passes below steep slopes. Only go when conditions are safe, and check the avalanche report under “Weather & webcam” first.
+  - de: Zwischen Peder-Stieralm und Lyfialm führt Weg Nr. 35 über eine felsige Stelle mit Holzgeländer. Bei Schnee und Eis ist dort Vorsicht nötig.
+    it: "Tra Malga Peder e Malga Lyfi il sentiero n. 35 supera un tratto roccioso con una ringhiera di legno: con neve e ghiaccio serve prudenza."
+    en: Between the Peder-Stieralm and the Lyfialm, path 35 crosses a rocky section with a wooden handrail. Take care there in snow and ice.
+  - de: Besteht Lawinengefahr, müssen Sie in Italien auch beim Schneeschuhwandern LVS-Gerät, Schaufel und Sonde dabeihaben.
+    it: Quando c’è pericolo di valanghe, in Italia ARTVA, pala e sonda sono obbligatori anche per chi cammina con le ciaspole.
+    en: In Italy, snowshoe hikers must by law carry an avalanche transceiver, shovel and probe whenever there is a risk of avalanches.
+  - de: "Schneeschuhe verleiht der Gasthof Stallwies, bitte rufen Sie vorher an: +39 0473 744552. Ob es näher einen Verleih gibt, erfahren Sie an der Rezeption."
+    it: "Può noleggiare le ciaspole al Gasthof Stallwies, telefonando prima: +39 0473 744552. Alla reception Le diranno se c’è un noleggio più vicino."
+    en: "You can hire snowshoes at the Stallwies inn, but please ring first: +39 0473 744552. Reception can tell you whether there is anywhere closer."
+  - de: Im Winter 2026/27 gibt es an ausgewählten Tagen geführte Schneeschuhwanderungen im Martelltal, auf Wunsch mit Leihausrüstung. Die Termine stehen unter „Veranstaltungen“, Anmeldung und Treffpunkt unter „Guest Pass“.
+    it: Nell’inverno 2026/27 in Val Martello ci sono ciaspolate guidate in date prestabilite, anche con attrezzatura a noleggio. Le date sono alla voce «Eventi», iscrizione e ritrovo alla voce «Guest Pass».
+    en: In winter 2026/27 there are guided snowshoe hikes in the Martell Valley on selected dates, with equipment for hire. See “Events” for the dates and “Guest Pass” for registration and the meeting point.
+    gueltig: { bis: "2027-04-01" }
+  - de: Bleiben Sie auf der Spur und führen Sie Hunde an der Leine. So stören Sie das Wild nicht.
+    it: Resti sulla traccia e tenga i cani al guinzaglio, così non disturba la fauna selvatica.
+    en: Stay on the trail and keep dogs on a lead so as not to disturb the wildlife.
+
+bild: schneeschuh
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 20 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12165343
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 20A (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164941
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 35 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164100
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 8 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12174637
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestelle, Parkplatz)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Schneeschuhwanderung zur Lyfialm
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/ski-wintersport/schneeschuh-winterwandern/121146113-schneeschuhwanderung-zur-lyfialm.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (Verlauf, Gehzeit, Forstweg meist gespurt, Schneeschuhverleih in Stallwies)
+    url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Wanderführer 2020 (Peder-Stieralm nicht bewirtschaftet)
+    url: https://www.vinschgau.net/media/90ead3db-c190-4bc9-a9bb-cb9826f59370/wanderfuehrer.pdf
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Peder-Stieralm und Lyfialm (Verlauf über 20A, felsige Stelle mit Geländer)
+    url: https://www.almenrausch.at/touren/detail/peder-stieralm-lyfialm-rundwanderung-von-hintermartell/
+    abgerufen: "2026-12-23"
+  - name: Lyfialm, Winter und Öffnungszeiten
+    url: http://www.lyfialm.it/de/winter.html
+    abgerufen: "2026-12-23"
+  - name: Zufallhütte, Anreise (Parkplatz auch im Winter erreichbar)
+    url: https://zufallhuette.com/urlaub/anreise
+    abgerufen: "2026-12-23"
+  - name: Autonome Provinz Bozen, Verkehrsmeldezentrale, Merkblatt zur Winterausrüstungspflicht
+    url: https://verkehr.provinz.bz.it/de/info-downloads
+    abgerufen: "2026-12-23"
+  - name: Normattiva, D.Lgs. 28.02.2021 Nr. 40, Art. 26 (LVS-Gerät, Schaufel, Sonde)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-02-28;40~art26
+    abgerufen: "2026-12-23"
+  - name: suedtirol.info, Geführte Schneeschuhwanderung im Martelltal
+    url: https://www.suedtirol.info/de/de/erlebnisse-und-events/events-suedtirol/pdp-event.0BB2B28DEA8F4532B5267D655F3F1795.gefuehrte-schneeschuhwanderung-im-martelltal.martell
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Geführte Schneeschuhwanderung im Martelltal (Leihausrüstung, Anmeldung, Treffpunkt)
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-0BB2B28DEA8F4532B5267D655F3F1795-gefuehrte-schneeschuhwanderung-im-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Open Data Hub Südtirol, Gasthof Stallwies (Telefon)
+    url: https://tourism.api.opendatahub.com/v1/Accommodation/B18CDE8E580511D48B980050BF070B7E
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Lawinenwarndienst der Autonomen Provinz Bozen, Lawinenbericht
+    url: https://lawinen.report
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

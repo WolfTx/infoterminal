@@ -1,0 +1,33 @@
+# Fremde Pakete
+node_modules/
+
+# Bau: entsteht mit werkzeuge/bauen.sh und paket/bauen.sh
+/dist/
+/dist.neu/
+/dist.alt/
+/web/dist/
+/web/public/bilder/
+/web/public/inhalte/
+/web/public/touren/
+/web/public/karten/touren/
+/server/privat/inhalte-server.json
+/server/privat/nur-terminal/
+*.deb
+__pycache__/
+*.pyc
+
+# Einstellungen, Schlüssel und Laufzeitdaten
+server.ini
+geheim.ini
+geraet.ini
+sftp.conf
+sftp-passwort
+/konfig/
+/daten/
+/zugang/
+/werkzeuge/hochgeladen-*
+
+# Eigene Arbeitsumgebung
+.vscode/
+.idea/
+.DS_Store

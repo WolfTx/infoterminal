@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="robots" content="noindex" />
+    <title>Noch nicht öffentlich</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* Alles steht in dieser einen Datei: Ohne Code gibt der Server auch Schriften und Bilder nicht heraus. */
+      body {
+        margin: 0;
+        background: #f6f5f1;
+        color: #171717;
+        font: 1.0625rem/1.5 system-ui, sans-serif;
+      }
+      main {
+        box-sizing: border-box;
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: max(2rem, 12vh) 1.25rem 2rem;
+      }
+      h1 {
+        margin: 0 0 1.25rem;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 0.75rem;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        margin-top: 2rem;
+      }
+      label {
+        width: 100%;
+        font-weight: 600;
+      }
+      input,
+      button {
+        box-sizing: border-box;
+        min-height: 3rem;
+        padding: 0 1rem;
+        border: 1px solid #6b6459;
+        border-radius: 0.5rem;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+      }
+      input {
+        flex: 1 1 12rem;
+        min-width: 0;
+      }
+      button {
+        border-color: #2b4fa3;
+        background: #2b4fa3;
+        color: #fff;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 3px solid #171717;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Noch nicht öffentlich</h1>
+      <p>Diese Seite entsteht gerade. Mit einem Zugangscode können Sie sie schon ansehen. Erscheint sie danach wieder, stimmt der Code nicht.</p>
+      <p lang="it">Questa pagina è in preparazione. Con un codice di accesso può già consultarla. Se appare di nuovo questo avviso, il codice non è corretto.</p>
+      <p lang="en">This page is not public yet. With an access code you can already take a look. If you see this message again, the code is not correct.</p>
+      <!-- Ohne action: So öffnet der Code gleich die Seite, zu der jemand wollte. -->
+      <form>
+        <label for="code">Zugangscode · <span lang="it">Codice di accesso</span> · <span lang="en">Access code</span></label>
+        <input id="code" name="zugang" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        <button>OK</button>
+      </form>
+    </main>
+  </body>
+</html>

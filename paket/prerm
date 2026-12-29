@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] && [ -e /etc/infoterminal/kiosk.json ]; then
+    echo "Dieses Gerät ist als Kiosk eingerichtet; seine Dienste brauchen das Programm." >&2
+    echo "Zuerst zurücknehmen: sudo infoterminal kiosk-entfernen" >&2
+    exit 1
+fi
+py3clean -p infoterminal

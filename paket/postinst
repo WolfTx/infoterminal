@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ]; then
+    # Übersetzt vorab, sonst täte es Python bei jedem Start aufs Neue.
+    py3compile -p infoterminal /usr/share/infoterminal
+
+    # Läuft hier ein Kiosk, soll eine neue Fassung sofort gelten.
+    if [ -n "$2" ] && [ -d /run/systemd/system ] && systemctl --quiet is-enabled infoterminal-anzeige.service 2> /dev/null; then
+        systemctl try-restart infoterminal-server.service infoterminal-dienste.service infoterminal-anzeige.service || true
+        echo "Die neue Fassung gilt. Ob sich auch an der Einrichtung etwas geändert hat, zeigt:"
+        echo "  sudo infoterminal kiosk-einrichten"
+    fi
+fi

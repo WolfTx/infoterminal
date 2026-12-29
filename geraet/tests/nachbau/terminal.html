@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <title>Nachbau der Terminal-Ansicht</title>
+  <body style="margin: 0; background: #f7f3ec; font: 3rem sans-serif">
+    Nachbau der Terminal-Ansicht
+    <script>
+      // Meldet, was der Browser vorfindet; die Tests lesen es aus der Ablage.
+      const schluessel = new URLSearchParams(location.hash.slice(1)).get('schluessel');
+      setTimeout(async () => {
+        const ton = new AudioContext();
+        await new Promise((weiter) => setTimeout(weiter, 200));
+        fetch('/api/lebenszeichen', {
+          method: 'POST',
+          headers: { 'X-Geraeteschluessel': schluessel },
+          body: JSON.stringify({ breite: innerWidth, hoehe: innerHeight, suche: location.search,
+            touch: 'ontouchstart' in window, ton: ton.state }),
+        });
+      }, 1000);
+    </script>
+  </body>
+</html>

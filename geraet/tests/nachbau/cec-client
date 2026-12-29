@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Nachgestellter cec-client mit den Ausgaben der Versionen 6 und 7 (nach deren Quelltext).
+
+Der Ordner in NACHBAU enthält cec.json: {"adapter": "da", "strom": "standby", "gehorcht": true}.
+adapter: da, fehlt, belegt oder haengt; strom: was der Fernseher auf "pow 0" antwortet.
+Jeder Befehl landet in cec.log.
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+folder = Path(os.environ["NACHBAU"])
+state = json.loads((folder / "cec.json").read_text())
+arguments = sys.argv[1:]
+
+if "-l" in arguments:
+    print("libCEC version: 7.1.1, compiled on Linux")
+    if state["adapter"] == "fehlt":
+        print("Found devices: NONE")
+    else:
+        print("Found devices: 1\n\ndevice:              1\ncom port:            /dev/ttyACM0\n"
+              "vendor id:           2548\nproduct id:          1002\nfirmware version:    12\n"
+              "firmware build date: Thu Dec 15 13:52:18 2022 +0000\ntype:                Pulse-Eight USB-CEC Adapter")
+    sys.exit(0)
+
+if arguments[:3] != ["-s", "-d", "1"]:
+    sys.exit("unerwarteter Aufruf")
+name = arguments[arguments.index("-o") + 1]
+if len(name) > 14:
+    sys.exit("Name zu lang")
+print(f"using osd name {name}")
+print("opening a connection to the CEC adapter...", flush=True)
+if state["adapter"] == "fehlt":
+    print("autodetect FAILED")
+    sys.exit(1)
+if state["adapter"] == "belegt":
+    print("unable to open the device on port /dev/ttyACM0")
+    sys.exit(1)
+if state["adapter"] == "haengt":
+    time.sleep(60)
+
+command = sys.stdin.readline().strip()
+with (folder / "cec.log").open("a") as log:
+    log.write(command + "\n")
+if command == "pow 0":
+    print(f"power status: {state['strom']}")
+elif command in ("on 0", "standby 0") and state["gehorcht"]:
+    state["strom"] = "on" if command == "on 0" else "standby"
+    (folder / "cec.json").write_text(json.dumps(state))
+elif command not in ("on 0", "standby 0", "as"):
+    print("ERROR:   [              42]\tunbekannter Befehl")

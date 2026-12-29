@@ -1,0 +1,3 @@
+# Strg+Alt+Entf startet das Gerät nicht neu. Diese Datei ersetzt den Verweis auf reboot.target.
+[Unit]
+Description=Strg+Alt+Entf (ohne Wirkung)

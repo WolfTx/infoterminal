@@ -1,0 +1,195 @@
+# Wandertour: Marteller Höhenweg von der Enzianhütte über Lyfialm und Stallwies nach Martell Dorf
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 8, 15 und 11 aus dem Wanderwegenetz des Landes, die letzten Meter im Dorf aus OpenStreetMap
+
+id: marteller-hoehenweg
+art: wandern
+typ: bergtour
+reihe: 100
+
+titel:
+  de: Marteller Höhenweg
+  it: Alta Via di Martello
+  en: Martell High Trail
+kurz:
+  de: "Ein ganzer Tag hoch über dem Tal: von der Enzianhütte über Stallwies nach Martell Dorf."
+  it: "Una giornata intera in quota: dal Rifugio Genziana, passando per Stallwies, fino a Martello Paese."
+  en: A full day high above the valley, from the Enzianhütte via Stallwies to Martell village.
+text:
+  de: |-
+    Mit dem Bus fahren Sie zur Endstation Enzianhütte und wandern auf Weg Nr. 8 talauswärts zurück. Bis zur Lyfialm ist es eine Forststraße, danach ein Steig hoch über dem Zufrittsee und dem Tal. Er verliert unterwegs gut 250 Höhenmeter, steigt wieder an und führt an der Schluderalm vorbei nach Stallwies. Von der Lyfialm nach Stallwies brauchen Sie etwa 3½ Stunden.
+
+    Kurz nach Stallwies kommen Sie am Kaandlwaal vorbei, einer Bewässerungsrinne aus ausgehöhlten Baumstämmen, die bis heute genutzt wird. Über Saugwies führen die Wege Nr. 15 und 11 hinunter nach Martell Dorf. Von dort fährt der Bus nach Gand; zu Fuß sind es rund 1,3 Kilometer.
+  it: |-
+    In autobus si arriva al capolinea Rifugio Genziana e si torna a piedi verso valle sul sentiero n. 8. Fino alla Malga Lyfi è una strada forestale, poi un sentiero che corre alto sopra il Lago di Gioveretto e la valle. Perde più di 250 metri di quota, risale e, oltre la Malga di Sluder, arriva a Stallwies. Dalla Malga Lyfi a Stallwies calcoli circa 3 ore e mezza.
+
+    Poco dopo Stallwies si passa accanto al Kaandlwaal, un canale d’irrigazione in tronchi scavati, usato ancora oggi. Passando per Saugwies, i sentieri n. 15 e 11 scendono a Martello Paese. Da lì l’autobus riporta a Ganda; a piedi sono circa 1,3 chilometri.
+  en: |-
+    Take the bus to the Enzianhütte terminus and walk back down the valley on path 8. As far as the Lyfialm it is a forest road; after that, a trail runs high above the Zufrittsee and the valley. It drops by more than 250 metres, climbs again and passes the Schluderalm before reaching Stallwies. Allow about 3½ hours from the Lyfialm to Stallwies.
+
+    Just beyond Stallwies you pass the Kaandlwaal, an irrigation channel made of hollowed-out tree trunks that is still in use. Paths 15 and 11 then lead via Saugwies down to Martell village. From there, take the bus to Gand or walk about 1.3 kilometres.
+
+schwierigkeit: schwer
+dauerMinuten: 450
+laengeKm: 15.8
+aufstieg: 720
+abstieg: 1470
+hoechsterPunkt: 2204
+tiefsterPunkt: 1305
+rundweg: false
+saison:
+  von: 7
+  bis: 9
+  text:
+    de: Juli bis September
+    it: Da luglio a settembre
+    en: July to September
+
+start:
+  name:
+    de: Haltestelle Enzianhütte
+    it: Fermata Rifugio Genziana
+    en: Enzianhütte bus stop
+  lat: 46.48822
+  lon: 10.68743
+  hoehe: 2048
+  haltestelle:
+    name: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    linien: ["262"]
+    gehminuten: 0
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 30 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 30 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 30 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Enzianalm, it: Malga Genziana, en: Enzianalm }
+    lat: 46.4908
+    lon: 10.6876
+    hoehe: 2061
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    lat: 46.5038
+    lon: 10.70299
+    hoehe: 2165
+  - name: { de: Schluderalm, it: Malga di Sluder, en: Schluderalm }
+    lat: 46.53395
+    lon: 10.7318
+    hoehe: 2028
+  - name: Stallwies
+    lat: 46.54032
+    lon: 10.74657
+    hoehe: 1930
+  - name: Kaandlwaal
+    lat: 46.54293
+    lon: 10.75222
+    hoehe: 1950
+  - name: Saugwies
+    lat: 46.5649
+    lon: 10.7646
+    hoehe: 1819
+  - name: { de: Martell Dorf, it: Martello Paese, en: Martell village }
+    lat: 46.56504
+    lon: 10.78254
+    hoehe: 1310
+
+wegnummern: ["8", "15", "11"]
+
+einkehr:
+  - name: { de: Lyfialm, it: Malga Lyfi, en: Lyfialm }
+    text:
+      de: Geöffnet etwa von Ende Mai bis Mitte Oktober. Montags Ruhetag, außer im August.
+      it: Aperta all’incirca da fine maggio a metà ottobre. Chiusa il lunedì, tranne in agosto.
+      en: Open roughly from late May to mid-October. Closed on Mondays except in August.
+    kontakt:
+      telefon: "+39 333 2770100"
+      email: info@lyfialm.it
+      # Mit https antwortet die Seite mit einem falschen Zertifikat (23.12.2026).
+      web: http://www.lyfialm.it
+      adresse: { de: "Hintermartell 204, Martell", it: "Alta Valle 204, Martello", en: "Hintermartell 204, Martell" }
+    lat: 46.50404
+    lon: 10.70341
+  - name: Gasthof Stallwies
+    text:
+      de: Geöffnet von Mai bis Oktober. Im Sommer 2026 waren Mittwoch und Donnerstag Ruhetage.
+      it: Aperto da maggio a ottobre. Nell’estate 2026 era chiuso il mercoledì e il giovedì.
+      en: Open from May to October. In summer 2026 it was closed on Wednesdays and Thursdays.
+    kontakt:
+      telefon: "+39 0473 744552"
+      email: info@stallwies.com
+      web: https://www.stallwies.com
+      adresse: { de: "Waldberg 1, Martell", it: "Selva 1, Martello", en: "Waldberg 1, Martell" }
+    lat: 46.54032
+    lon: 10.74657
+
+hinweise:
+  - de: Eine lange Tour für ausdauernde, trittsichere Wanderer. Fahren Sie mit dem ersten Bus des Tages und nehmen Sie genug zu essen und zu trinken mit; zwischen Lyfialm und Stallwies können Sie nicht mit einer Einkehr rechnen.
+    it: Un’escursione lunga, per chi ha resistenza e passo sicuro. Prenda il primo autobus della giornata e porti cibo e acqua a sufficienza; tra la Malga Lyfi e Stallwies non conti su punti di ristoro.
+    en: A long hike for fit, sure-footed walkers. Take the first bus of the day and carry enough food and water; do not count on a refreshment stop between the Lyfialm and Stallwies.
+  - de: Gehen Sie nur bei beständigem Wetter und sehen Sie vorher unter „Wetter & Webcam“ nach.
+    it: Parta solo con tempo stabile e consulti prima la voce «Meteo e webcam».
+    en: Only go in settled weather, and check “Weather & webcam” first.
+  - de: "Kürzer wird die Tour, wenn Sie schon von Stallwies ins Tal absteigen: Weg Nr. 5 führt in etwa einer Stunde hinunter zur Haltestelle St. Maria in der Schmelz. Beachten Sie: Der letzte Bus fährt dort am Nachmittag."
+    it: "Per accorciare, da Stallwies può scendere sul sentiero n. 5: in circa un’ora arriva alla fermata Santa Maria alla Fonderia. Attenzione: l’ultimo autobus passa nel pomeriggio."
+    en: To shorten the hike, descend from Stallwies on path 5, which takes about an hour to reach the St. Maria in der Schmelz stop. Check the time of the last bus from there; it leaves in the afternoon.
+  - de: Halten Sie Abstand zu Weidetieren, schließen Sie die Gatter und führen Sie Hunde an der Leine.
+    it: Mantenga la distanza dagli animali al pascolo, richiuda i cancelli e tenga i cani al guinzaglio.
+    en: Keep your distance from grazing animals, close gates behind you and keep dogs on a lead.
+
+komoot: https://www.komoot.com/tour/782752735
+
+bild: hoehenweg-blick
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 8 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12174637
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 15 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164411
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 11 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164848
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (letztes Stück im Dorf, Haltestellen)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Marteller Höhenweg
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/wandern-im-martelltal/121146703-marteller-hoehenweg.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Kaandlwaal
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/waalwege/121146035-kaandlwaal.html
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Marmorrundweg Etappe 1 von der Zufallhütte nach Stallwies
+    url: https://www.vinschgau.net/de/aktivurlaub/wandern-bergtouren/marmorrundweg/121295738-marmorrundweg-etappe-1-von-der-zufallhuette-nach-stallwies.html
+    abgerufen: "2026-12-23"
+  - name: ich-geh-wandern.de, Marteller Höhenweg (Schwierigkeit)
+    url: https://www.ich-geh-wandern.de/marteller-hoehenweg
+    abgerufen: "2026-12-23"
+  - name: Lyfialm, Sommer (Gehzeit nach Stallwies)
+    url: http://www.lyfialm.it/de/sommer.html
+    abgerufen: "2026-12-23"
+  - name: Komoot, Marteller Höhenweg (Profil des Tourismusvereins)
+    url: https://www.komoot.com/tour/782752735
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Öffnung und Ruhetage)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Open Data Hub Südtirol, Gasthof Stallwies
+    url: https://tourism.api.opendatahub.com/v1/Accommodation/B18CDE8E580511D48B980050BF070B7E
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

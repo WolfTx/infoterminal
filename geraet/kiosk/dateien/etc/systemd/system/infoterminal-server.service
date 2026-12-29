@@ -1,0 +1,37 @@
+[Unit]
+Description=Info-Terminal: Server
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+# Bereit ist er erst, wenn er antwortet. So lange wartet auch die Anzeige.
+Type=notify
+User=infoterminal
+ExecStart=/usr/bin/infoterminal server
+Restart=always
+RestartSec=2
+# Das Programm meldet sich, solange der Server antwortet. Hängt er, startet systemd beides neu.
+WatchdogSec=2min
+WatchdogSignal=SIGTERM
+TimeoutStopSec=15
+
+# In der Vorführung erreichen ihn auch Handys im Haus. Schreiben darf er nur seine eigenen Daten.
+StateDirectory=infoterminal
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

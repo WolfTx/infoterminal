@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Infoterminal
+Comment=Startet das Info-Terminal im Vollbild
+# Das Fenster bleibt am Ende offen: Darin stehen das Kennwort vom ersten Start und Fehlermeldungen.
+Exec=sh -c "infoterminal start; echo; echo Enter schließt dieses Fenster.; read -r antwort"
+Icon=infoterminal
+Terminal=true
+StartupNotify=false
+Categories=Utility;
+Keywords=Hotel;Kiosk;Terminal;Martell;

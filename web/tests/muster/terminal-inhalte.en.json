@@ -1,0 +1,14 @@
+[
+ {
+  "id": "wlan",
+  "symbol": "wifi",
+  "titel": "Wi-Fi",
+  "textHtml": "<p>Wi‑Fi is free of charge.</p>\n<p><strong>On your phone:</strong> open the camera, point it at the QR code and tap the message that appears.</p>\n<p><strong>On a laptop:</strong> choose the network in your Wi‑Fi settings and enter the password. It is case-sensitive.</p>\n<p>If it does not work, reception will be happy to help.</p>",
+  "stand": "belegt",
+  "wlan": {
+   "name": "Berghotel Muster-Gast",
+   "passwort": "muster-passwort",
+   "art": "WPA"
+  }
+ }
+]

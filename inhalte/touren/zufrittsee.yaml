@@ -1,0 +1,143 @@
+# Wandertour: Uferweg am Zufrittsee von der Haltestelle Zum See zur Staumauer und zurück
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 36 und 17A aus dem Wanderwegenetz des Landes, hin und zurück
+
+id: zufrittsee
+art: wandern
+typ: spaziergang
+reihe: 50
+
+titel:
+  de: Am Zufrittsee entlang
+  it: Lungo il Lago di Gioveretto
+  en: Zufrittsee lakeside walk
+kurz:
+  de: Fast ebener Uferweg am Stausee bis zur Staumauer. Zurück können Sie auch mit dem Bus fahren.
+  it: Sentiero quasi pianeggiante lungo la riva fino alla diga. Il ritorno è possibile anche in autobus.
+  en: An almost level lakeside walk to the dam. You can return by bus if you like.
+text:
+  de: |-
+    Von der Haltestelle Zum See kommen Sie auf die Forststraße Nr. 36. Sie folgt dem Ufer gegenüber der Landesstraße. Nach knapp drei Kilometern führt ein kurzer Steig mit Holzgeländer zur Staumauer. Auf der 83 Meter hohen Mauer gehen Sie hinüber zur Haltestelle am anderen Ufer. Dort können Sie in den Bus steigen oder umkehren und auf demselben Weg zurückgehen.
+
+    Der Stausee liegt auf rund 1.850 m und ist etwa 70 Hektar groß. Wer eine Runde machen möchte, nimmt von der Staumauer die Steige Nr. 17A und Nr. 17. Sie führen durch den Wald bis auf fast 2.200 m hinauf und sind deutlich anstrengender.
+  it: |-
+    Dalla fermata Al Lago si raggiunge la strada forestale n. 36, che segue la sponda opposta alla strada provinciale. Dopo poco meno di tre chilometri un breve sentiero con ringhiera di legno porta alla diga. Camminando sulla diga, alta 83 metri, si passa sull’altra sponda, dove si trova la fermata. Qui può prendere l’autobus oppure tornare per la stessa via.
+
+    Il lago artificiale si trova a circa 1.850 m e misura circa 70 ettari. Se preferisce un giro ad anello, dalla diga può prendere i sentieri n. 17A e n. 17: salgono nel bosco fino a quasi 2.200 m e sono decisamente più faticosi.
+  en: |-
+    From the Zum See stop you join forest road 36. It follows the shore opposite the main road. After just under three kilometres, a short path with a wooden handrail leads to the dam. Walk across the 83-metre-high dam to the bus stop on the far side, where you can catch the bus or turn round and return the same way.
+
+    The reservoir lies at about 1,850 m and covers some 70 hectares. If you prefer a loop, take paths 17A and then 17 from the dam. They climb through the forest to almost 2,200 m and are considerably harder.
+
+schwierigkeit: leicht
+dauerMinuten: 120
+laengeKm: 6.3
+aufstieg: 90
+abstieg: 90
+hoechsterPunkt: 1876
+tiefsterPunkt: 1849
+rundweg: false
+saison:
+  von: 6
+  bis: 10
+  text:
+    de: Juni bis Oktober
+    it: Da giugno a ottobre
+    en: June to October
+
+start:
+  name:
+    de: Haltestelle Zum See
+    it: Fermata Al Lago
+    en: Zum See bus stop
+  lat: 46.49552
+  lon: 10.70729
+  hoehe: 1863
+  haltestelle:
+    name: { de: Zum See, it: Al Lago, en: Zum See }
+    linien: ["262"]
+    gehminuten: 0
+  parkplatz:
+    de: Parkplatz Zum See, gebührenpflichtig.
+    it: Parcheggio Al Lago, a pagamento.
+    en: Zum See car park; a charge applies.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 23 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 23 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno; l’ultima corsa di ritorno è nel pomeriggio. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 23 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day, with the last bus back in the afternoon. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Staumauer, it: Diga, en: Dam }
+    lat: 46.51076
+    lon: 10.73016
+    hoehe: 1850
+  - name: { de: Haltestelle Staumauer Zufrittsee, it: Fermata Diga Lago di Gioveretto, en: Staumauer Zufrittsee bus stop }
+    lat: 46.50942
+    lon: 10.72567
+    hoehe: 1853
+
+wegnummern: ["36", "17A"]
+
+einkehr:
+  - name: { de: Hotel Zum See, it: Hotel Al Lago, en: Hotel Zum See }
+    text:
+      de: Am Ausgangspunkt. Bitte fragen Sie vorher nach, ob geöffnet ist.
+      it: Al punto di partenza. Verifichi prima se è aperto.
+      en: At the start. Please check beforehand whether it is open.
+    kontakt:
+      telefon: "+39 0473 744668"
+      web: https://www.hotelzumsee.com
+      adresse: { de: "Hintermartell 207, Martell", it: "Alta Valle 207, Martello", en: "Hintermartell 207, Martell" }
+    lat: 46.49604
+    lon: 10.70812
+
+hinweise:
+  - de: Bei Schnee und Eis können Wege gesperrt oder schwer begehbar sein. Auskunft gibt der Tourismusverein Latsch-Martell, Telefon +39 0473 623109.
+    it: Con neve e ghiaccio i sentieri possono essere chiusi o difficili da percorrere. Per informazioni si rivolga all’associazione turistica Laces-Val Martello, telefono +39 0473 623109.
+    en: In snow and ice, paths may be closed or hard going. For information, call the Latsch-Martell tourist office on +39 0473 623109.
+  - de: Im Nationalpark Stilfserjoch gehören Hunde an die Leine.
+    it: Nel Parco Nazionale dello Stelvio i cani vanno tenuti al guinzaglio.
+    en: Dogs must be kept on a lead in Stelvio National Park.
+
+bild: zufrittsee
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 36 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12165449
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 17A (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12164550
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestellen, Parkplatz)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Seerunde im Hintermartell
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/wandern-im-martelltal/121146721-seerunde-im-hintermartell.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Winterwanderung um den Zufrittsee (Staumauer)
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/ski-wintersport/schneeschuh-winterwandern/121147217-winterwanderung-um-den-zufrittsee-im-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Größe und Höhe des Sees)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Zufrittsee-Rundwanderung (Gehzeit, Steig zur Staumauer, Parkgebühr)
+    url: https://www.almenrausch.at/touren/detail/zufrittsee-rundwanderung-vom-hotel-zum-see/
+    abgerufen: "2026-12-23"
+  - name: Hotel Zum See (Betrieb 2027, Kontakt)
+    url: https://www.hotelzumsee.com/de/hotel-zum-see/
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

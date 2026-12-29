@@ -1,0 +1,158 @@
+# Wandertour: Winterspaziergang von der Haltestelle Hölderle zur Kapelle St. Maria in der Schmelz
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Talweg 36 aus dem Wanderwegenetz des Landes, hin und zurück
+
+id: winterspaziergang-schmelz
+art: wandern
+typ: winter
+reihe: 10
+
+titel:
+  de: Winterspaziergang nach St. Maria in der Schmelz
+  it: Passeggiata invernale a Santa Maria alla Fonderia
+  en: Winter walk to St. Maria in der Schmelz
+kurz:
+  de: Sanft ansteigend an der Plima entlang zu einer kleinen Kapelle, zurück auf demselben Weg.
+  it: In leggera salita lungo il rio Plima fino a una piccola cappella, ritorno per la stessa via.
+  en: A gentle climb beside the Plima to a small chapel, returning the same way.
+text:
+  de: |-
+    Von der Haltestelle Hölderle folgen Sie dem Talweg Nr. 36 an der Plima entlang taleinwärts. Nach gut einem Kilometer kommen Sie am Hotel Waldheim vorbei, wenige Minuten später stehen Sie vor der Kapelle St. Maria in der Schmelz. Die Grafen Hendl ließen sie 1711 für ihre Bergknappen bauen.
+
+    Bei Kälte bilden sich im Bach und am Brunnen der Kapelle Eisformationen. Hin und zurück sind Sie 1 bis 1½ Stunden unterwegs. Für einen Spaziergang am Abend brauchen Sie eine Taschenlampe; der Bus fährt dann nicht mehr.
+  it: |-
+    Dalla fermata Hölderle si segue il sentiero di fondovalle n. 36, che risale lungo il rio Plima. Dopo poco più di un chilometro si passa accanto all’Hotel Waldheim e pochi minuti più tardi si arriva alla cappella di Santa Maria alla Fonderia. La fecero costruire nel 1711 i conti Hendl per i loro minatori.
+
+    Quando fa freddo, nel torrente e sulla fontana della cappella si creano formazioni di ghiaccio. Per andata e ritorno calcoli da un’ora a un’ora e mezza. Per una passeggiata serale serve una torcia; a quell’ora l’autobus non passa più.
+  en: |-
+    From the Hölderle stop, follow valley path 36 upstream beside the Plima. After a little over a kilometre you pass Hotel Waldheim, and a few minutes later you reach the chapel of St. Maria in der Schmelz. The Counts of Hendl had it built for their miners in 1711.
+
+    In cold weather, ice formations build up in the stream and on the fountain by the chapel. Allow 1 to 1½ hours there and back. For an evening walk you will need a torch, and by then the bus will have stopped running.
+
+schwierigkeit: leicht
+dauerMinuten: 90
+laengeKm: 3.6
+aufstieg: 90
+abstieg: 90
+hoechsterPunkt: 1560
+tiefsterPunkt: 1462
+rundweg: false
+saison:
+  von: 12
+  bis: 3
+  text:
+    de: Dezember bis März
+    it: Da dicembre a marzo
+    en: December to March
+
+start:
+  name:
+    de: Haltestelle Hölderle
+    it: Fermata Hölderle
+    en: Hölderle bus stop
+  lat: 46.53908
+  lon: 10.76526
+  hoehe: 1462
+  haltestelle:
+    name: Hölderle
+    linien: ["262"]
+    gehminuten: 0
+    nur:
+      de: im Winter nur Sa, So, feiertags und in den Ferien
+      it: in inverno solo sabato, domenica, festivi e vacanze scolastiche
+      en: in winter only Sat, Sun, public and school holidays
+  parkplatz:
+    de: Wanderparkplatz beim Café Hölderle.
+    it: Parcheggio per escursionisti presso il Café Hölderle.
+    en: Hikers’ car park by Café Hölderle.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in 4 Minuten. Im Winter fährt der Bus nur am Wochenende, an Feiertagen und in den Schulferien so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die genauen Tage und die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in 4 minuti. In inverno l’autobus arriva fin qui solo nei fine settimana, nei giorni festivi e durante le vacanze scolastiche; l’ultima corsa di ritorno è nel pomeriggio. I giorni esatti e gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes 4 minutes from the Gand stop. In winter it only runs this far up the valley at weekends, on public holidays and during school holidays, with the last bus back in the afternoon. The exact days and departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: St. Maria in der Schmelz, it: Santa Maria alla Fonderia, en: St. Maria in der Schmelz }
+    lat: 46.53207
+    lon: 10.74783
+    hoehe: 1555
+
+wegnummern: ["36"]
+
+einkehr:
+  - name: Café Hölderle
+    text:
+      de: Am Ausgangspunkt. Montags Ruhetag.
+      it: Al punto di partenza. Chiuso il lunedì.
+      en: At the start. Closed on Mondays.
+    kontakt:
+      telefon: "+39 0473 744642"
+      adresse: { de: "Hintermartell 17, Martell", it: "Alta Valle 17, Martello", en: "Hintermartell 17, Martell" }
+    lat: 46.53959
+    lon: 10.76628
+  - name: Hotel Waldheim
+    text:
+      de: Am Weg, kurz vor der Kapelle.
+      it: Lungo il percorso, poco prima della cappella.
+      en: On the route, just before the chapel.
+    kontakt:
+      telefon: "+39 0473 744545"
+      web: { de: "https://www.waldheim.info", it: "https://www.waldheim.info/it/", en: "https://www.waldheim.info/en/" }
+      adresse: { de: "St. Maria in der Schmelz 16, Martell", it: "Santa Maria alla Fonderia 16, Martello", en: "St. Maria in der Schmelz 16, Martell" }
+    lat: 46.5342
+    lon: 10.75065
+
+hinweise:
+  - de: Über dem Tal liegen steile Hänge. Lesen Sie vor dem Aufbruch den Lawinenbericht unter „Wetter & Webcam“, vor allem nach starkem Schneefall.
+    it: Sopra la valle ci sono pendii ripidi. Prima di partire consulti il bollettino valanghe alla voce «Meteo e webcam», soprattutto dopo nevicate abbondanti.
+    en: There are steep slopes above the valley. Before you set out, check the avalanche report under “Weather & webcam”, especially after heavy snowfall.
+  - de: Der Weg kann vereist sein. Tragen Sie feste Schuhe mit griffiger Sohle.
+    it: "Il sentiero può essere ghiacciato: indossi scarpe robuste con suola antiscivolo."
+    en: The path may be icy. Wear sturdy shoes with a good grip.
+  - de: Kurz vor der Kapelle queren Sie die Landesstraße. Achten Sie dort auf den Verkehr.
+    it: "Poco prima della cappella si attraversa la strada provinciale: faccia attenzione al traffico."
+    en: Shortly before the chapel you cross the main valley road. Please watch out for traffic.
+  - de: Ein Teil des Weges verläuft neben der Langlaufloipe. Gehen Sie dort bitte nur am Rand. Weiter taleinwärts, ab der Thialbrücke, ist die Loipe den Langläufern vorbehalten.
+    it: "In parte il percorso costeggia la pista da fondo. La preghiamo di camminare solo sul bordo. Più avanti nella valle, dal ponte Thial (Thialbrücke) in poi, la pista è riservata ai fondisti."
+    en: Part of the route runs alongside the cross-country ski trail. Please keep to the edge. Further up the valley, from the Thial bridge (Thialbrücke) onwards, the trail is for skiers only.
+  - de: Im Nationalpark Stilfserjoch gehören Hunde an die Leine.
+    it: Nel Parco Nazionale dello Stelvio i cani vanno tenuti al guinzaglio.
+    en: Dogs must be kept on a lead in Stelvio National Park.
+
+
+bild: winterwald
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 36 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12165449
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestelle, Parkplatz, Kapelle, Querung der Landesstraße)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Winterspaziergang Maria i.d. Schmelz
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/ski-wintersport/schneeschuh-winterwandern/121146719-winterspaziergang-maria-i-d-schmelz.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (Verlauf, Gehzeit, Kapelle, Loipe)
+    url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Ruhetag und Adressen)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Biathlonzentrum Martell, Loipen (Regel für Fußgänger)
+    url: https://www.biathlon-martell.com/de/winter/loipen
+    abgerufen: "2026-12-23"
+  - name: Lawinenwarndienst der Autonomen Provinz Bozen, Lawinenbericht
+    url: https://lawinen.report
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

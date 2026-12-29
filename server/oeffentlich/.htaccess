@@ -1,0 +1,139 @@
+# Info-Terminal: Regeln für Apache auf dem Webspace (DocumentRoot = dieser Ordner).
+#
+# server/entwicklung/router.php bildet dieselben Regeln für den eingebauten PHP-Server nach.
+# Wer hier etwas ändert, ändert es dort mit; server/tests/run.php prüft beide mit denselben
+# Anfragen. Keine php_value-Zeilen: Mit PHP über FastCGI antwortet Apache darauf mit Fehler 500.
+
+Options -Indexes
+DirectoryIndex index.html
+FileETag MTime Size
+AddDefaultCharset utf-8
+AddCharset utf-8 .css .js .mjs .json .svg .webmanifest
+
+AddType application/json .json
+AddType application/geo+json .geojson
+AddType application/gpx+xml .gpx
+AddType application/manifest+json .webmanifest
+AddType application/vnd.pmtiles .pmtiles
+AddType application/x-protobuf .pbf
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType text/javascript .js .mjs
+
+# PageSpeed schreibt HTML um und fügt eingebettete Skripte ein; die Content-Security-Policy
+# würde sie sperren.
+<IfModule pagespeed_module>
+    ModPagespeed off
+</IfModule>
+<IfModule mod_pagespeed.c>
+    ModPagespeed off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Nur als DocumentRoot. Führt auch eine andere Domain hierher, etwa mit …/oeffentlich/ in der Adresse,
+    # bleibt alles zu: Der Zugangsschutz unten fände dort seinen Ordner nicht.
+    RewriteCond $0#%{REQUEST_URI} !^(.*)#/\1$
+    RewriteRule ^.*$ - [F]
+
+    # Nachweise für Zertifikate müssen unverändert erreichbar bleiben.
+    RewriteRule ^\.well-known/ - [END]
+
+    # Nur verschlüsselt und ohne www. IP-Adressen und localhost sind Prüfungen im eigenen Netz.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|[0-9.]+)(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,END]
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,END]
+
+    # Zugangsschutz, solange das Terminal nur vorgeführt wird. Er gilt, sobald neben diesem Ordner
+    # einer namens zugang liegt; jede Datei darin heißt wie ein Code. Wer einen gültigen mitbringt
+    # (?zugang=…, so steht er in den QR-Codes), bekommt ein Cookie und kommt ein Jahr lang herein.
+    # Alle anderen sehen zugang.html. Schnittstelle und Verwaltung prüfen selbst, wer fragt; Logo und
+    # Schriften braucht auch die Verwaltung. Zu bleiben die Bilder der Webcam, denn in der Vorführung sind
+    # es Fotos des Hauses; hochladen (POST) darf sie das Gerät auch ohne Code.
+    RewriteCond %{HTTP_COOKIE} (?:^|;\ )zugang=([A-Za-z0-9-]+)
+    RewriteCond %{DOCUMENT_ROOT}/../zugang/%1 -f
+    RewriteRule ^ - [E=ZUGANG:ja]
+    RewriteCond %{QUERY_STRING} (?:^|&)zugang=([A-Za-z0-9-]+)
+    RewriteCond %{DOCUMENT_ROOT}/../zugang/%1 -f
+    RewriteRule ^ - [E=ZUGANG:ja,CO=zugang:%1:%{HTTP_HOST}:525600:/:secure:httponly:lax]
+    RewriteCond %{DOCUMENT_ROOT}/../zugang -d
+    RewriteCond %{ENV:ZUGANG} !=ja
+    RewriteRule !^((api|verwaltung)(/|$)|(logo|schriften)/[a-z-]+\.(svg|woff2)$|zugang\.html$) - [F]
+    RewriteCond %{DOCUMENT_ROOT}/../zugang -d
+    RewriteCond %{ENV:ZUGANG} !=ja
+    RewriteCond %{REQUEST_METHOD} !=POST
+    RewriteRule ^api/webcams?(/|$) - [F]
+
+    # Schnittstelle und Verwaltung. Vorhandene Dateien, z. B. ein Stylesheet, gehen direkt hinaus.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(api|verwaltung)(/.*)?$ $1/index.php [END]
+
+    RewriteRule ^terminal/?$ terminal.html [END]
+
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [END]
+
+    # Eine fehlende Datei ist ein Fehler. Bekäme der Browser statt eines Skripts die Startseite,
+    # bliebe die Seite ohne erkennbaren Grund leer.
+    RewriteRule \.[A-Za-z0-9]+$ - [R=404,END]
+
+    # Alles andere sind Seiten der Handy-Ansicht, z. B. /de/wandern/zufrittsee.
+    RewriteRule ^ index.html [END]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # "always" gilt auch für Fehlerseiten. PHP setzt einzelne Kopfzeilen selbst; ohne "unset"
+    # kämen sie doppelt an.
+    Header onsuccess unset X-Content-Type-Options
+    Header always set X-Content-Type-Options "nosniff"
+    Header onsuccess unset Referrer-Policy
+    Header always set Referrer-Policy "no-referrer"
+
+    # Wer einmal über HTTPS hier war, kommt 30 Tage lang nur noch verschlüsselt her. Mehr dazu in
+    # server/LIESMICH.md. req_novary, damit die Antwort nicht als je nach Kopfzeile verschieden gilt.
+    Header always set Strict-Transport-Security "max-age=2592000" "expr=%{HTTPS} == 'on' || req_novary('X-Forwarded-Proto') == 'https'"
+
+    # Gilt für index.html und terminal.html. Die Seiten der Verwaltung setzen ihre eigene in PHP.
+    <FilesMatch "\.html$">
+        Header always set Content-Security-Policy "default-src 'self'; connect-src 'self' https://sender.example; media-src 'self' blob: https://sender.example; img-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    </FilesMatch>
+
+    # Zwischenspeicherung im Browser. Dateinamen in assets/ und bilder/ tragen eine Prüfsumme:
+    # Ändert sich der Inhalt, ändert sich der Name. Schriften, Logos und Glyphen der Karte
+    # ändern sich fast nie. Alles Übrige fragt jedes Mal nach und bekommt meist nur
+    # "unverändert"; so ist eine Aktualisierung sofort überall da. Was PHP selbst angibt, bleibt; läuft
+    # es über FastCGI, sieht das nur resp(), nicht setifempty.
+    <If "%{REQUEST_URI} =~ m#^/(assets|bilder)/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <ElseIf "%{REQUEST_URI} =~ m#\.(woff2|webp|png|jpg|svg|ico|pbf)$#">
+        Header set Cache-Control "public, max-age=86400"
+    </ElseIf>
+    <Else>
+        Header set Cache-Control "no-cache" "expr=-z resp('Cache-Control')"
+    </Else>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json application/geo+json application/gpx+xml application/manifest+json application/x-protobuf image/svg+xml
+
+    # Gepackten Antworten hängt Apache "-gzip" oder "-br" an die Kennung und erkennt sie bei der nächsten
+    # Nachfrage selbst nicht wieder: Statt "unverändert" käme jedes Mal die ganze Datei.
+    <IfModule mod_headers.c>
+        RequestHeader edit* If-None-Match "-(gzip|br)\"" "\""
+    </IfModule>
+</IfModule>
+
+<If "-d '%{DOCUMENT_ROOT}/../zugang'">
+    ErrorDocument 403 /zugang.html
+</If>
+
+# Nichts Verstecktes und keine liegen gebliebenen Sicherungen ausliefern
+<FilesMatch "(?i)(^\.|~$|\.(bak|ini|log|orig|sql|swp)$)">
+    Require all denied
+</FilesMatch>

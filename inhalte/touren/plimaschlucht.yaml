@@ -1,0 +1,171 @@
+# Wandertour: Plima-Schluchtenweg mit Aussichtspunkten, Hängebrücke, alter Staumauer und Zufallhütte
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: OpenStreetMap, mit den Stichwegen zu Kelle, Sichel, Kanzel und Hängebrücke
+
+id: plimaschlucht
+art: wandern
+typ: wanderung
+reihe: 60
+
+titel:
+  de: Plima-Schluchtenweg
+  it: Sentiero della gola del Plima
+  en: Plima Gorge Trail
+kurz:
+  de: Rundweg am Talschluss mit vier Aussichtsbauten, einer davon eine Hängebrücke.
+  it: Giro in fondo alla valle con quattro punti panoramici, tra cui un ponte sospeso.
+  en: A loop at the head of the valley with four viewing structures, one of them a suspension bridge.
+text:
+  de: |-
+    Von der Endstation Enzianhütte gehen Sie bis ans Ende der Straße und dann am Rand der Plimaschlucht bergauf. Vier Bauwerke öffnen den Blick hinein: Die Kelle ragt weit über die Kante, die Sichel zieht sich an ihr entlang, die Kanzel zeigt die Schlucht von oben, und die Hängebrücke führt quer darüber.
+
+    Der Weg steigt weiter zur alten Staumauer auf rund 2.300 m und führt auf der anderen Seite zur Zufallhütte hinunter. Kurz danach kommen Sie am Badhaus vorbei, einem Militärbad aus dem Ersten Weltkrieg, das heute ein kleines Museum ist. Weg Nr. 151 bringt Sie zurück. Wer über die Hängebrücke direkt zur Hütte geht, spart fast zwei Kilometer.
+  it: |-
+    Dal capolinea Rifugio Genziana si va fino al termine della strada, poi si sale lungo il bordo della gola del Plima. Quattro strutture permettono di guardarci dentro: la Cazzuola sporge ben oltre il ciglio, la Falce lo costeggia, il Pulpito mostra la gola dall’alto e il ponte sospeso la attraversa.
+
+    Il sentiero sale ancora fino alla vecchia diga, a circa 2.300 m, e sull’altro lato scende al Rifugio Nino Corsi. Poco dopo si passa accanto al Badhaus: nella Prima guerra mondiale i soldati vi facevano il bagno, oggi è un piccolo museo. Si rientra per il sentiero n. 151. Chi dal ponte sospeso va direttamente al rifugio risparmia quasi due chilometri.
+  en: |-
+    From the Enzianhütte terminus, walk to the end of the road, then climb along the edge of the Plima Gorge. Four structures let you look right into it: the Trowel (Kelle) juts out far over the edge, the Crescent (Sichel) runs along it, the Pulpit (Kanzel) shows the gorge from above and the suspension bridge crosses it.
+
+    The trail climbs on to the old dam at about 2,300 m and drops to the Zufallhütte on the other side. You soon pass the Badhaus, a First World War military bathhouse, now a small museum. Path 151 takes you back. Crossing the suspension bridge straight to the hut saves almost two kilometres.
+
+schwierigkeit: mittel
+dauerMinuten: 150
+laengeKm: 5.8
+aufstieg: 280
+abstieg: 280
+hoechsterPunkt: 2320
+tiefsterPunkt: 2048
+rundweg: true
+saison:
+  von: 6
+  bis: 10
+  text:
+    de: Juni bis Oktober
+    it: Da giugno a ottobre
+    en: June to October
+
+start:
+  name:
+    de: Haltestelle Enzianhütte
+    it: Fermata Rifugio Genziana
+    en: Enzianhütte bus stop
+  lat: 46.48822
+  lon: 10.68743
+  hoehe: 2048
+  haltestelle:
+    name: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    linien: ["262"]
+    gehminuten: 0
+  parkplatz:
+    de: Parkplatz Hintermartell am Ende der Straße, gebührenpflichtig.
+    it: Parcheggio in fondo alla valle, alla fine della strada, a pagamento.
+    en: Hintermartell car park at the end of the road; a charge applies.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 30 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 30 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno; l’ultima corsa di ritorno è nel pomeriggio. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 30 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day, with the last bus back in the afternoon. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Kelle, it: Cazzuola, en: Trowel (Kelle) }
+    lat: 46.48388
+    lon: 10.68577
+  - name: { de: Sichel, it: Falce, en: Crescent (Sichel) }
+    lat: 46.48264
+    lon: 10.68411
+  - name: { de: Kanzel, it: Pulpito, en: Pulpit (Kanzel) }
+    lat: 46.48168
+    lon: 10.68199
+  - name: { de: Hängebrücke, it: Ponte sospeso, en: Suspension bridge }
+    lat: 46.4801
+    lon: 10.68083
+    hoehe: 2196
+  - name: { de: Alte Staumauer, it: Vecchia diga, en: Old dam }
+    lat: 46.4761
+    lon: 10.6773
+    hoehe: 2315
+  - name: { de: Zufallhütte, it: Rifugio Nino Corsi, en: Zufallhütte }
+    lat: 46.48152
+    lon: 10.67918
+    hoehe: 2264
+  - name: Badhaus
+    lat: 46.48074
+    lon: 10.67923
+    hoehe: 2250
+
+wegnummern: ["37", "40", "103", "150", "151"]
+
+einkehr:
+  - name: { de: Zufallhütte, it: Rifugio Nino Corsi, en: Zufallhütte }
+    text:
+      de: Am Rundweg. Geöffnet etwa von Mitte Juni bis Oktober.
+      it: Lungo il percorso. Aperto all’incirca da metà giugno a ottobre.
+      en: On the loop. Open roughly from mid-June to October.
+    kontakt:
+      telefon: "+39 335 6306603"
+      email: info@zufallhuette.com
+      web: { de: "https://zufallhuette.com", it: "https://zufallhuette.com/index-it", en: "https://zufallhuette.com/index-en" }
+      adresse: { de: "Hintermartell 197, Martell", it: "Alta Valle 197, Martello", en: "Hintermartell 197, Martell" }
+    lat: 46.48152
+    lon: 10.67918
+  - name: { de: Alpengasthof Schönblick, it: Albergo Schönblick, en: Alpengasthof Schönblick }
+    text:
+      de: Am Ausgangspunkt. Bitte fragen Sie vorher nach, ob geöffnet ist.
+      it: Al punto di partenza. Verifichi prima se è aperto.
+      en: At the start. Please check beforehand whether it is open.
+    kontakt:
+      telefon: "+39 0473 744776"
+      email: info@gasthof-schoenblick.it
+      web: https://www.gasthof-schoenblick.it
+      adresse: { de: "Hintermartell 199, Martell", it: "Alta Valle 199, Martello", en: "Hintermartell 199, Martell" }
+    lat: 46.48791
+    lon: 10.6876
+
+hinweise:
+  - de: Der Weg ist gut angelegt, verlangt aber feste Schuhe und einen sicheren Tritt. Nehmen Sie Kinder an der Schluchtkante an die Hand.
+    it: Il percorso è ben tracciato, ma richiede scarponi e passo sicuro. Lungo il bordo della gola tenga i bambini per mano.
+    en: The trail is well made but calls for sturdy boots and a sure foot. Hold children’s hands along the edge of the gorge.
+  - de: Zwischen der alten Staumauer und der Zufallhütte geht es über eine steile, felsige Stufe. Sie liegt im Schatten und kann schon im Herbst vereist sein.
+    it: "Tra la vecchia diga e il Rifugio Nino Corsi si supera un ripido gradino roccioso: è in ombra e può essere ghiacciato già in autunno."
+    en: Between the old dam and the Zufallhütte the trail crosses a steep, rocky step. It lies in shade and can be icy as early as autumn.
+  - de: Bei Schnee und Eis können Wege gesperrt oder schwer begehbar sein. Auskunft gibt der Tourismusverein Latsch-Martell, Telefon +39 0473 623109.
+    it: Con neve e ghiaccio i sentieri possono essere chiusi o difficili da percorrere. Per informazioni si rivolga all’associazione turistica Laces-Val Martello, telefono +39 0473 623109.
+    en: In snow and ice, paths may be closed or hard going. For information, call the Latsch-Martell tourist office on +39 0473 623109.
+  - de: Im Nationalpark Stilfserjoch gehören Hunde an die Leine.
+    it: Nel Parco Nazionale dello Stelvio i cani vanno tenuti al guinzaglio.
+    en: Dogs must be kept on a lead in Stelvio National Park.
+
+bild: plimaschlucht
+
+stand: belegt
+quellen:
+  - name: OpenStreetMap-Mitwirkende (Linie, Aussichtspunkte, Parkplatz)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Erlebnis Plimaschlucht
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/themenwanderungen/121146483-erlebnis-plimaschlucht.html
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Plima-Schluchtenweg im Martelltal (Gehzeit, Schwierigkeit)
+    url: https://www.almenrausch.at/touren/detail/plima-schluchtenweg-im-martelltal/
+    abgerufen: "2026-12-23"
+  - name: renaiolo.ch, Tourenbericht vom 13.10.2026 (vereiste Felsstufe oberhalb der Zufallhütte)
+    url: https://renaiolo.ch/2026/10/13/
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Badhaus, Hütten)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Zufallhütte
+    url: https://zufallhuette.com
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

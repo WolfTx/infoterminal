@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Nur zum Entwickeln: zeigt Karte und Höhenprofil ohne den Rest der App. Der Gesamtbau nimmt
+  diese Seite nicht mit; werkzeuge/karten/standbilder.mjs fotografiert mit ihr die Touren.
+
+    cd web && INFOTERMINAL_PORT=8121 npx vite
+    http://localhost:8121/karte-pruefung.html?ansicht=tour&tour=<id>&sprache=de&geraet=terminal
+
+  ansicht = tour | uebersicht | orte | standbild, geraet = terminal | handy
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karte prüfen</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/lib/map/check.ts"></script>
+  </body>
+</html>

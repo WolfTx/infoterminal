@@ -1,0 +1,158 @@
+# Wandertour: Winterwanderung von St. Maria in der Schmelz (Hotel Waldheim) nach Stallwies
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Weg 5 aus dem Wanderwegenetz des Landes, hin und zurück
+
+id: waldheim-stallwies
+art: wandern
+typ: winter
+reihe: 20
+
+titel:
+  de: Winterwanderung nach Stallwies
+  it: Escursione invernale a Stallwies
+  en: Winter hike to Stallwies
+kurz:
+  de: Auf Weg Nr. 5 durch den Wald hinauf zum Gasthof Stallwies, rund 400 Höhenmeter.
+  it: Sul sentiero n. 5 nel bosco fino al Gasthof Stallwies, circa 400 m di dislivello.
+  en: Path 5 climbs through the forest to the Stallwies inn, gaining about 400 m.
+text:
+  de: |-
+    Die Wanderung beginnt an der Haltestelle St. Maria in der Schmelz beim Hotel Waldheim. Weg Nr. 5 steigt durch den Wald stetig und recht steil an. Nach zwei Kilometern erreichen Sie den Parkplatz an der alten Mühle, wenige Minuten später den Gasthof Stallwies auf rund 1.930 m.
+
+    Zum Hof gehören die Mühle, ein Streichelzoo und eine Rodelwiese, und Sie können dort Schneeschuhe leihen. Zurück gehen Sie auf demselben Weg. Für die ganze Strecke rechnen Sie am besten mit 2 bis 3 Stunden.
+  it: |-
+    L’escursione parte dalla fermata Santa Maria alla Fonderia, presso l’Hotel Waldheim. Il sentiero n. 5 sale nel bosco in modo costante e piuttosto ripido. Dopo due chilometri si arriva al parcheggio del vecchio mulino e pochi minuti più tardi al Gasthof Stallwies, a circa 1.930 m.
+
+    Fanno parte del maso il mulino, un piccolo zoo con animali da accarezzare e un prato per lo slittino; sul posto si possono anche noleggiare le ciaspole. Si torna per la stessa via. Per l’intero percorso calcoli da 2 a 3 ore.
+  en: |-
+    The hike starts at the St. Maria in der Schmelz stop, next to Hotel Waldheim. Path 5 climbs steadily and quite steeply through the forest. After two kilometres you reach the car park by the old mill, and a few minutes later the Stallwies inn at about 1,930 m.
+
+    The mill belongs to the farm, as do a petting zoo and a meadow for tobogganing, and you can hire snowshoes there. Return the same way. Allow 2 to 3 hours in total.
+
+# Weg 5 quert Waldhänge von rund 40 Grad: „heute nicht“ schon, wenn irgendwo im Gebiet Lawinenstufe 3 gilt
+steileHaenge: true
+schwierigkeit: mittel
+dauerMinuten: 180
+laengeKm: 4.4
+aufstieg: 400
+abstieg: 400
+hoechsterPunkt: 1932
+tiefsterPunkt: 1540
+rundweg: false
+saison:
+  von: 12
+  bis: 3
+  text:
+    de: Dezember bis März
+    it: Da dicembre a marzo
+    en: December to March
+
+start:
+  name:
+    de: Haltestelle St. Maria in der Schmelz
+    it: Fermata Santa Maria alla Fonderia
+    en: St. Maria in der Schmelz bus stop
+  lat: 46.53403
+  lon: 10.75062
+  hoehe: 1541
+  haltestelle:
+    name: { de: St. Maria in der Schmelz, it: Santa Maria alla Fonderia, en: St. Maria in der Schmelz }
+    linien: ["262"]
+    gehminuten: 0
+    nur:
+      de: im Winter nur Sa, So, feiertags und in den Ferien
+      it: in inverno solo sabato, domenica, festivi e vacanze scolastiche
+      en: in winter only Sat, Sun, public and school holidays
+  parkplatz:
+    de: Parkplatz Schmelz an der Landesstraße, gebührenpflichtig.
+    it: Parcheggio Santa Maria alla Fonderia lungo la strada provinciale, a pagamento.
+    en: Schmelz car park on the main road; a charge applies.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 7 Minuten. Im Winter fährt der Bus nur am Wochenende, an Feiertagen und in den Schulferien so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die genauen Tage und die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 7 minuti. In inverno l’autobus arriva fin qui solo nei fine settimana, nei giorni festivi e durante le vacanze scolastiche; l’ultima corsa di ritorno è nel pomeriggio. I giorni esatti e gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 7 minutes from the Gand stop. In winter it only runs this far up the valley at weekends, on public holidays and during school holidays, with the last bus back in the afternoon. The exact days and departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Alte Mühle, it: Vecchio mulino, en: Old mill }
+    lat: 46.54082
+    lon: 10.74885
+    hoehe: 1925
+  - name: Stallwies
+    lat: 46.54032
+    lon: 10.74657
+    hoehe: 1930
+
+wegnummern: ["5"]
+
+einkehr:
+  - name: Gasthof Stallwies
+    text:
+      de: Das Ziel der Wanderung. Im Winter ist nicht an jedem Tag geöffnet. Bitte rufen Sie vorher an und fragen Sie dabei, ob der Weg gespurt ist.
+      it: "La meta dell’escursione. In inverno non è aperto tutti i giorni: telefoni prima di partire e chieda se il sentiero è battuto."
+      en: The destination of the hike. In winter it is not open every day, so please ring first and ask whether the path has been packed down.
+    kontakt:
+      telefon: "+39 0473 744552"
+      email: info@stallwies.com
+      web: https://www.stallwies.com
+      adresse: { de: "Waldberg 1, Martell", it: "Selva 1, Martello", en: "Waldberg 1, Martell" }
+    lat: 46.54032
+    lon: 10.74657
+  - name: Hotel Waldheim
+    text:
+      de: Am Ausgangspunkt.
+      it: Al punto di partenza.
+      en: At the start.
+    kontakt:
+      telefon: "+39 0473 744545"
+      web: { de: "https://www.waldheim.info", it: "https://www.waldheim.info/it/", en: "https://www.waldheim.info/en/" }
+      adresse: { de: "St. Maria in der Schmelz 16, Martell", it: "Santa Maria alla Fonderia 16, Martello", en: "St. Maria in der Schmelz 16, Martell" }
+    lat: 46.5342
+    lon: 10.75065
+
+hinweise:
+  - de: Der Waldweg ist steil und kann vereist sein. Tragen Sie feste Schuhe mit griffiger Sohle; Stöcke helfen beim Abstieg.
+    it: Il sentiero nel bosco è ripido e può essere ghiacciato. Indossi scarponi con suola antiscivolo; i bastoncini aiutano in discesa.
+    en: The forest path is steep and may be icy. Wear sturdy boots with a good grip; poles help on the way down.
+  - de: Der Weg quert steile Hänge. Gehen Sie nur bei sicheren Verhältnissen und lesen Sie vorher den Lawinenbericht unter „Wetter & Webcam“.
+    it: Il sentiero attraversa pendii ripidi. Parta solo in condizioni sicure e consulti prima il bollettino valanghe alla voce «Meteo e webcam».
+    en: The path crosses steep slopes. Only go when conditions are safe, and check the avalanche report under “Weather & webcam” first.
+  - de: Im Nationalpark Stilfserjoch gehören Hunde an die Leine.
+    it: Nel Parco Nazionale dello Stelvio i cani vanno tenuti al guinzaglio.
+    en: Dogs must be kept on a lead in Stelvio National Park.
+
+bild: stallwies
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 5 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12163615
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestelle, Parkplatz, alte Mühle)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Waldheim-Stallwies
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/ski-wintersport/schneeschuh-winterwandern/121145812-waldheim-stallwies.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Winterbegleiter 2025 (Verlauf, Gehzeit, Angebot in Stallwies)
+    url: https://www.venosta.net/media/ba8679f1-dd45-41f8-91c1-8ca3f46d92d5/winterbegleiter-2025-tv-latschmartell-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Open Data Hub Südtirol, Gasthof Stallwies
+    url: https://tourism.api.opendatahub.com/v1/Accommodation/B18CDE8E580511D48B980050BF070B7E
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Lawinenwarndienst der Autonomen Provinz Bozen, Lawinenbericht
+    url: https://lawinen.report
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

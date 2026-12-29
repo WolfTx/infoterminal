@@ -1,0 +1,149 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "altoadigemobilità",
+   "url": "https://www.suedtirolmobil.info/it"
+  }
+ ],
+ "daten": {
+  "halt": "gand",
+  "name": "Martello, Gand",
+  "abfahrten": [
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T12:24:00+01:00",
+    "erwartet": "2026-12-23T12:24:18+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Silandro via Coldrano",
+    "geplant": "2026-12-23T12:31:00+01:00",
+    "erwartet": "2026-12-23T12:31:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T13:36:00+01:00",
+    "erwartet": "2026-12-23T13:36:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Coldrano",
+    "geplant": "2026-12-23T13:43:00+01:00",
+    "erwartet": "2026-12-23T13:43:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T14:34:00+01:00",
+    "erwartet": "2026-12-23T14:34:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Coldrano",
+    "geplant": "2026-12-23T14:41:00+01:00",
+    "erwartet": "2026-12-23T14:41:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T15:24:00+01:00",
+    "erwartet": "2026-12-23T15:24:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Silandro via Coldrano",
+    "geplant": "2026-12-23T15:31:00+01:00",
+    "erwartet": "2026-12-23T15:31:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T16:24:00+01:00",
+    "erwartet": "2026-12-23T16:24:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Coldrano",
+    "geplant": "2026-12-23T16:31:00+01:00",
+    "erwartet": "2026-12-23T16:31:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martello Paese",
+    "geplant": "2026-12-23T17:24:00+01:00",
+    "erwartet": "2026-12-23T17:24:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Silandro via Coldrano",
+    "geplant": "2026-12-23T17:31:00+01:00",
+    "erwartet": "2026-12-23T17:31:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   }
+  ],
+  "meldungen": []
+ }
+}

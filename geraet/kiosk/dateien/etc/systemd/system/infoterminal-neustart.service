@@ -1,0 +1,10 @@
+[Unit]
+Description=Info-Terminal: nächtlicher Neustart
+# Laufen die Updates noch, wartet er auf sie.
+After=apt-daily.service apt-daily-upgrade.service
+
+[Service]
+Type=oneshot
+# Stellt die Uhr sich gleich nach einem Neustart zurück, käme sonst sofort der nächste.
+ExecCondition=/bin/sh -c 'read -r seconds _ < /proc/uptime && [ "$${seconds%%.*}" -gt 3600 ]'
+ExecStart=/usr/bin/systemctl --no-block reboot

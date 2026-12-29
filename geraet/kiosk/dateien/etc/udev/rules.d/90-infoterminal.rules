@@ -1,0 +1,10 @@
+# Die Anzeige hört nur auf den Touchrahmen. Steckt jemand Tastatur, Maus oder Presenter an, geschieht
+# nichts. An der Textkonsole (Wartung) funktioniert die Tastatur trotzdem: Die Regel gilt nur für
+# libinput, also für das, was Cage und der Browser zu sehen bekommen.
+ACTION=="remove", GOTO="infoterminal_ende"
+SUBSYSTEM!="input", GOTO="infoterminal_ende"
+ENV{ID_INPUT_TOUCHSCREEN}=="1", GOTO="infoterminal_ende"
+# Einfache Touchrahmen geben sich als Maus aus, die Stellen statt Bewegungen meldet.
+ENV{ID_INPUT_MOUSE}=="1", ATTRS{capabilities/abs}!="0", GOTO="infoterminal_ende"
+ENV{LIBINPUT_IGNORE_DEVICE}="1"
+LABEL="infoterminal_ende"

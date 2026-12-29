@@ -1,0 +1,447 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "Open Data Hub South Tyrol",
+   "url": "https://opendatahub.com",
+   "lizenz": "CC0"
+  },
+  {
+   "name": "South Tyrol weather service",
+   "url": "https://weather.province.bz.it",
+   "lizenz": "CC BY"
+  },
+  {
+   "name": "Avalanche Warning Service of the Autonomous Province of Bolzano",
+   "url": "https://avalanche.report",
+   "lizenz": "CC BY"
+  }
+ ],
+ "daten": {
+  "jetzt": {
+   "station": "Hintermartell",
+   "hoehe": 1720,
+   "gemessen": "2026-12-23T11:40:00+01:00",
+   "temperatur": -0.7,
+   "feuchte": 77,
+   "windKmh": 9.4,
+   "boeenKmh": 15.5,
+   "windRichtung": "S",
+   "niederschlagMm": 0,
+   "schneehoeheCm": null
+  },
+  "tage": [
+   {
+    "datum": "2026-12-23",
+    "min": -3,
+    "max": 3,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 5,
+    "niederschlagMm": 0,
+    "sonnenstunden": 4
+   },
+   {
+    "datum": "2026-12-24",
+    "min": -1,
+    "max": 6,
+    "code": "j",
+    "beschreibung": "Overcast, light rain",
+    "regenProzent": 60,
+    "niederschlagMm": 2,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-25",
+    "min": 3,
+    "max": 9,
+    "code": "f",
+    "beschreibung": "Cloudy, moderate rain",
+    "regenProzent": 80,
+    "niederschlagMm": 14,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-26",
+    "min": 3,
+    "max": 9,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 20,
+    "niederschlagMm": 0,
+    "sonnenstunden": 6
+   },
+   {
+    "datum": "2026-12-27",
+    "min": 0,
+    "max": 6,
+    "code": "q",
+    "beschreibung": "Cloudy, sleet",
+    "regenProzent": 25,
+    "niederschlagMm": 3,
+    "sonnenstunden": 6
+   }
+  ],
+  "stunden": [
+   {
+    "zeit": "2026-12-23T12:00:00+01:00",
+    "temperatur": 0,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T15:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T18:00:00+01:00",
+    "temperatur": 1,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T21:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T00:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T03:00:00+01:00",
+    "temperatur": -1,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T06:00:00+01:00",
+    "temperatur": -1,
+    "code": "d",
+    "beschreibung": "Very cloudy",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T09:00:00+01:00",
+    "temperatur": 0,
+    "code": "n",
+    "beschreibung": "Overcast, light snow",
+    "regenProzent": 50,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-24T12:00:00+01:00",
+    "temperatur": 2,
+    "code": "d",
+    "beschreibung": "Very cloudy",
+    "regenProzent": 50,
+    "niederschlagMm": 0.3
+   },
+   {
+    "zeit": "2026-12-24T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Overcast",
+    "regenProzent": 35,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T18:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Overcast, light rain",
+    "regenProzent": 55,
+    "niederschlagMm": 0.2
+   },
+   {
+    "zeit": "2026-12-24T21:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Overcast, light rain",
+    "regenProzent": 55,
+    "niederschlagMm": 0.5
+   },
+   {
+    "zeit": "2026-12-25T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Overcast, light rain",
+    "regenProzent": 60,
+    "niederschlagMm": 0.9
+   },
+   {
+    "zeit": "2026-12-25T03:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Overcast, light rain",
+    "regenProzent": 60,
+    "niederschlagMm": 1.1
+   },
+   {
+    "zeit": "2026-12-25T06:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Overcast, moderate rain",
+    "regenProzent": 60,
+    "niederschlagMm": 2.2
+   },
+   {
+    "zeit": "2026-12-25T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Overcast, moderate rain",
+    "regenProzent": 75,
+    "niederschlagMm": 3.5
+   },
+   {
+    "zeit": "2026-12-25T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "h",
+    "beschreibung": "Overcast, moderate rain",
+    "regenProzent": 80,
+    "niederschlagMm": 3.6
+   },
+   {
+    "zeit": "2026-12-25T15:00:00+01:00",
+    "temperatur": 8,
+    "code": "h",
+    "beschreibung": "Overcast, moderate rain",
+    "regenProzent": 75,
+    "niederschlagMm": 2.5
+   },
+   {
+    "zeit": "2026-12-25T18:00:00+01:00",
+    "temperatur": 7,
+    "code": "f",
+    "beschreibung": "Cloudy, moderate rain",
+    "regenProzent": 45,
+    "niederschlagMm": 0.8
+   },
+   {
+    "zeit": "2026-12-25T21:00:00+01:00",
+    "temperatur": 6,
+    "code": "d",
+    "beschreibung": "Very cloudy",
+    "regenProzent": 30,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T00:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Overcast",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T03:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Overcast",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T06:00:00+01:00",
+    "temperatur": 5,
+    "code": "d",
+    "beschreibung": "Very cloudy",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T15:00:00+01:00",
+    "temperatur": 7,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T18:00:00+01:00",
+    "temperatur": 6,
+    "code": "a",
+    "beschreibung": "Clear",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T21:00:00+01:00",
+    "temperatur": 5,
+    "code": "a",
+    "beschreibung": "Clear",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "a",
+    "beschreibung": "Clear",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T03:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Clear",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T06:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Clear",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T09:00:00+01:00",
+    "temperatur": 3,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 15,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T12:00:00+01:00",
+    "temperatur": 4,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 25,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "q",
+    "beschreibung": "Cloudy, sleet",
+    "regenProzent": 25,
+    "niederschlagMm": 1.3
+   },
+   {
+    "zeit": "2026-12-27T18:00:00+01:00",
+    "temperatur": 3,
+    "code": "l",
+    "beschreibung": "Cloudy, light snow",
+    "regenProzent": 20,
+    "niederschlagMm": 1.5
+   },
+   {
+    "zeit": "2026-12-27T21:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Cloudy",
+    "regenProzent": 25,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-28T00:00:00+01:00",
+    "temperatur": 1,
+    "code": "b",
+    "beschreibung": "Partly cloudy",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   }
+  ],
+  "land": {
+   "ausgegeben": "2026-12-23T11:00:00+01:00",
+   "titel": "Sun and clouds",
+   "text": "Wednesday will start off sunny. As the day progresses, some thicker bands of cloud will move in from the west, becoming densest along the border with North Tyrol.",
+   "lage": "The upper-level airflow is turning northerly, bringing increasingly moist air masses back into the region at higher altitudes.",
+   "temperaturen": "Maximum temperatures from 1° to 8°.",
+   "tendenzTitel": "Thursday and Friday unstable",
+   "tendenz": "On Christmas Day, the weather will remain unsettled, especially in the northern half of South Tyrol, with rain and snow. The heaviest precipitation will fall in the Ahrntal Valley. The snow line will rise to between 1300 and 2000 m. In the south, the sun will break through at times with northerly foehn winds.\nOn Boxing Day, any remaining morning clouds will clear, and the sun will shine across the whole region.\nDuring Sunday, some patches of cloud will move through, with more extensive cloud cover in the northern parts of the region.\nMonday will bring a pleasant mix of sunshine and clouds."
+  },
+  "berge": [
+   {
+    "datum": "2026-12-23",
+    "titel": "Sun and clouds",
+    "text": "Some clouds will move through during the day. They will be densest along the main Alpine ridge, where a few snowflakes are also possible.",
+    "temp1000": 3,
+    "temp2000": -3,
+    "temp3000": -8,
+    "temp4000": -14,
+    "nullgrad": 1600,
+    "schneefallgrenze": null,
+    "wind": "light northerly",
+    "sonnenaufgang": "07:56",
+    "sonnenuntergang": "16:33"
+   },
+   {
+    "datum": "2026-12-24",
+    "titel": "Strong winds at times",
+    "text": "In the mountains along the main Alpine ridge, light snow will fall intermittently from early morning. Heavy snowfall will set in during the afternoon, particularly in the Zillertal Alps. In the southern mountain ranges, there will be a mix of clouds and sunshine. During the second half of the day, snow showers will also move through these areas. Northwesterly winds will be strong to gale force at times.",
+    "temp1000": 5,
+    "temp2000": 0,
+    "temp3000": -7,
+    "temp4000": -12,
+    "nullgrad": 2100,
+    "schneefallgrenze": null,
+    "wind": "heavy northwesterly",
+    "sonnenaufgang": "07:57",
+    "sonnenuntergang": "16:33"
+   }
+  ],
+  "lawinen": {
+   "hoechste": 3,
+   "stufen": [
+    {
+     "stufe": 2,
+     "von": null,
+     "bis": "waldgrenze"
+    },
+    {
+     "stufe": 3,
+     "von": "waldgrenze",
+     "bis": null
+    }
+   ],
+   "gebiet": "Ortler Range",
+   "ueberschrift": "Weak layers in the old snowpack can still be released easily by individual winter sport participants.",
+   "text": "Avalanches can be released, even by a single winter sport participant. The avalanche prone locations are to be found on steep west, north and east facing slopes above the tree line, this also applies on steep south facing slopes above approximately 2400 m. Avalanches can be triggered in near-ground layers and reach large size in isolated cases in particular in places that are protected from the wind. The avalanche prone locations are quite prevalent and are difficult to recognise. The prevalence of such avalanche prone locations will increase with altitude. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger. Remotely triggered avalanches are possible.\nIn addition individual gliding avalanches are possible. This applies on steep grassy slopes below approximately 2400 m in the regions with a lot of snow.",
+   "probleme": [
+    "Persistent weak layers"
+   ],
+   "gueltigVon": "2026-12-22T17:00:00+01:00",
+   "gueltigBis": "2026-12-23T17:00:00+01:00"
+  }
+ }
+}

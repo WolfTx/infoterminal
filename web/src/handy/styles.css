@@ -1,0 +1,73 @@
+/* Nur Handy: Schriftgrade und Grundverhalten. Dieselben Namen wie am Terminal, damit gemeinsame
+   Bausteine in beiden Ansichten stimmen. */
+:root {
+  --text-klein: 0.875rem;
+  --text-normal: 1.0625rem;
+  --text-gross: 1.25rem;
+  --text-titel: min(2rem, 11.5vw);
+  --rand: 1.125rem;
+  /* Spalte in der Mitte breiter Fenster (Tablet, Notebook) samt Rand */
+  --seitenbreite: 46rem;
+  --rand-spalte: max(var(--rand), calc((100% - var(--seitenbreite)) / 2 + var(--rand)));
+  /* So weit gehen Bilder über den Rand hinaus: am Handy bis an die Kante, in breiten Fenstern gar nicht. */
+  --anschnitt: var(--rand);
+  scroll-padding-top: 1rem;
+}
+@media (width > 46rem) {
+  :root {
+    --anschnitt: 0rem;
+  }
+}
+
+/* Wer große Schrift eingestellt hat, bekommt sie, solange in eine Zeile noch 14 rem passen. Darunter
+   rissen Wörter auseinander, und Symbole und Knöpfe hätten nebeneinander keinen Platz mehr. Unter 16 px
+   geht es dafür nie: Beim Laden hält der Browser das Fenster manchmal noch für 1 px breit. Eine Karte,
+   die gerade dann ihre Maße nimmt, würde riesig, und die Seite hinge. */
+html {
+  font-size: min(100%, max(16px, 100vw / 14));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* Dann sind die Spalten schmal. Lange Wörter trennt der Browser nach Silben, statt sie irgendwo zu brechen. */
+@media (width < 19rem) {
+  html {
+    hyphens: auto;
+  }
+}
+
+body {
+  font-size: var(--text-normal);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: rgb(43 79 163 / 0.12);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--farbe-akzent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.06em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.1875rem;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--fokus);
+  outline-offset: 0.15rem;
+  border-radius: 0.2rem;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}

@@ -1,0 +1,180 @@
+# Verkehr & Panne: wichtige Nummern, Verhalten bei Panne und Unfall
+#
+# Schema: web/scripts/content-schema.mjs
+# Verkehrsmeldungen kommen live vom Land und stehen nicht hier.
+# Alle Nummern sind amtlich bzw. beim Betreiber geprüft (23.12.2026). Einmal im Jahr nachprüfen,
+# vor allem die 116117: Sie startete am 15.09.2026 als Versuch und nur im Gesundheitsbezirk Bozen.
+
+nummern:
+  - id: notruf
+    nummer: "112"
+    titel:
+      de: Notruf
+      it: Emergenza
+      en: Emergency
+    text:
+      de: "Rettungsdienst, Bergrettung, Feuerwehr und Polizei: kostenlos, rund um die Uhr, in vielen Sprachen. Sagen Sie, wo Sie sind, was passiert ist und wie viele Menschen Hilfe brauchen. Legen Sie erst auf, wenn die Notrufzentrale keine Fragen mehr hat. Adresse des Hauses: Musterweg 1, Martell. Die App „112 Where ARE U“ übermittelt Ihren Standort."
+      it: "Soccorso sanitario, soccorso alpino, vigili del fuoco e polizia: gratuito, 24 ore su 24, in molte lingue. Dica dove si trova, che cosa è successo e quante persone hanno bisogno di aiuto. Riagganci solo quando la centrale non ha più domande. Indirizzo dell’hotel: Musterweg 1, Martello. L’app «112 Where ARE U» trasmette la Sua posizione."
+      en: "Ambulance, mountain rescue, fire brigade and police: free of charge, around the clock, in many languages. Say where you are, what has happened and how many people need help. Stay on the line until the operator has no more questions. Hotel address: Musterweg 1, Martell. The “112 Where ARE U” app sends your location."
+    wichtig: true
+    stand: belegt
+    quellen:
+      - name: Agentur für Bevölkerungsschutz, Notruf 112
+        url: https://bevoelkerungsschutz.provinz.bz.it/de/notruf-notfall
+        abgerufen: "2026-12-23"
+      - name: Bergrettungsdienst im Alpenverein Südtirol, Alarmierung
+        url: https://www.bergrettung.it/de/alarmierung-88.html
+        abgerufen: "2026-12-23"
+
+  - id: pannenhilfe
+    nummer: "803 116"
+    zusatz:
+      nummer: "800 116 800"
+      text:
+        de: vom Handy mit ausländischer SIM-Karte
+        it: da cellulare con SIM estera
+        en: from a mobile with a foreign SIM card
+    titel:
+      de: Pannenhilfe (ACI)
+      it: Soccorso stradale (ACI)
+      en: Breakdown assistance (ACI)
+    text:
+      de: "Der italienische Automobilclub hilft täglich rund um die Uhr, auch wenn Sie kein Mitglied sind. Der Anruf ist kostenlos; fragen Sie gleich am Telefon, was der Einsatz kostet. Für gehörlose Menschen: SMS an +39 339 9943116."
+      it: "L’Automobile Club d’Italia interviene ogni giorno 24 ore su 24, anche per chi non è socio. La chiamata è gratuita; chieda subito al telefono quanto costa l’intervento. Per le persone sorde: SMS al +39 339 9943116."
+      en: "Italy’s automobile club helps around the clock, every day, whether or not you are a member. The call is free; ask on the phone what the call-out will cost. For deaf people: text +39 339 9943116."
+    wichtig: false
+    stand: belegt
+    quellen:
+      - name: Automobile Club d’Italia, Guida in sicurezza per turisti stranieri in Italia (Stand 22.10.2026)
+        url: https://aci.gov.it/approfondimento/guida-in-sicurezza-per-turisti-stranieri-in-italia/
+        abgerufen: "2026-12-23"
+        lizenz: CC BY 4.0
+      - name: Automobile Club d’Italia, Numeri di telefono
+        url: https://aci.gov.it/sedi-e-contatti/numeri-di-telefono/
+        abgerufen: "2026-12-23"
+
+  - id: verkehrsmeldezentrale
+    nummer: "+39 0471 200198"
+    titel:
+      de: Verkehrsmeldezentrale Südtirol
+      it: Centrale viabilità provinciale
+      en: South Tyrol traffic information
+    text:
+      de: Auskunft über Verkehrslage, Baustellen und Passstraßen, Montag bis Samstag von 6:00 bis 20:00 Uhr, an Sonn- und Feiertagen von 7:30 bis 20:00 Uhr.
+      it: Informazioni su traffico, cantieri e passi di montagna, dal lunedì al sabato dalle 6:00 alle 20:00, la domenica e nei festivi dalle 7:30 alle 20:00.
+      en: The province’s Traffic Reporting Centre has information on traffic, roadworks and mountain passes, Monday to Saturday from 6:00 to 20:00, Sundays and public holidays from 7:30 to 20:00.
+    wichtig: false
+    stand: belegt
+    quellen:
+      - name: Autonome Provinz Bozen, Verkehrsmeldezentrale
+        url: https://verkehr.provinz.bz.it/de/info-downloads
+        abgerufen: "2026-12-23"
+
+  - id: notaufnahme
+    nummer: "+39 0473 738111"
+    titel:
+      de: Notaufnahme Schlanders
+      it: Pronto soccorso di Silandro
+      en: Accident & emergency, Schlanders
+    text:
+      de: Krankenhaus Schlanders, Krankenhausstraße 3, an jedem Tag rund um die Uhr. Bei Lebensgefahr rufen Sie 112.
+      it: Ospedale di Silandro, Via Ospedale 3, ogni giorno 24 ore su 24. In pericolo di vita chiami il 112.
+      en: Schlanders hospital, Krankenhausstraße 3, open around the clock every day. If someone’s life is in danger, call 112.
+    wichtig: false
+    stand: belegt
+    quellen:
+      - name: Südtiroler Sanitätsbetrieb, Notaufnahme Schlanders
+        url: https://www.sabes.it/de/notaufnahme-schlanders
+        abgerufen: "2026-12-23"
+
+  - id: bereitschaftsarzt
+    nummer: "+39 0473 263333"
+    titel:
+      de: Arzt am Wochenende
+      it: Medico nel fine settimana
+      en: Doctor at weekends
+    text:
+      de: Am Wochenende und an Feiertagen nennt Ihnen die Telefonzentrale des Krankenhauses Meran den diensthabenden Arzt. An Werktagen fragen Sie an der Rezeption nach einer Arztpraxis in der Nähe. Die Nummer 116117 ist im Vinschgau noch nicht in Betrieb.
+      it: Nel fine settimana e nei festivi il centralino dell’ospedale di Merano Le indica il medico di turno. Nei giorni feriali chieda alla reception dove trovare un ambulatorio medico nelle vicinanze. Il numero 116117 non è ancora attivo in Val Venosta.
+      en: At weekends and on public holidays, the switchboard at Merano hospital will tell you which doctor is on duty. On weekdays, ask at reception for a doctor’s surgery nearby. The 116117 number is not yet in service in the Vinschgau valley.
+    wichtig: false
+    stand: belegt
+    quellen:
+      - name: Südtiroler Sanitätsbetrieb, Dienst für Basismedizin Territorium Meran
+        url: https://www.sabes.it/de/dienst-fuer-basismedizin-territorium-me
+        abgerufen: "2026-12-23"
+      - name: Südtiroler Sanitätsbetrieb, Rufnummer 116117
+        url: https://www.sabes.it/de/rufnummer-116117
+        abgerufen: "2026-12-23"
+
+# Belege, abgerufen am 23.12.2026 (das Schema hat hier kein Feld für Quellen):
+# - Warnweste, Warndreieck, Pflichten nach einem Unfall, SOS-Säulen: ACI, „Guida in sicurezza per
+#   turisti stranieri in Italia“, https://aci.gov.it/approfondimento/guida-in-sicurezza-per-turisti-stranieri-in-italia/
+# - Winterausrüstung: Merkblatt der Verkehrsmeldezentrale „Winterausrüstungspflicht in Südtirol und
+#   Österreich“, verlinkt auf https://verkehr.provinz.bz.it/de/info-downloads
+panne:
+  de: |-
+    ## Panne
+
+    - Ziehen Sie vor dem Aussteigen die Warnweste an. Außerorts ist sie nachts und bei schlechter Sicht Pflicht, auch für Mitfahrende.
+    - Stellen Sie das Warndreieck mindestens 50 m hinter dem Auto auf.
+    - Rufen Sie die Pannenhilfe, auf der Autobahn auch über die SOS-Säulen.
+
+    ## Unfall
+
+    - Halten Sie an und sichern Sie die Stelle. Gibt es Verletzte, helfen Sie und rufen Sie 112.
+    - Bei reinem Blechschaden machen Sie die Fahrbahn frei, soweit das geht.
+
+    ## Im Winter
+
+    Bei Schnee, Matsch oder Eis brauchen Sie auf Staats- und Landesstraßen Winterreifen oder montierte Schneeketten. Auf der Brennerautobahn und in Bozen sind vom 15. November bis 15. April Winterreifen oder mitgeführte Schneeketten Pflicht.
+  it: |-
+    ## Guasto
+
+    - Prima di scendere indossi il giubbotto catarifrangente. Fuori dai centri abitati è obbligatorio di notte e con scarsa visibilità, anche per i passeggeri.
+    - Posizioni il triangolo almeno 50 metri dietro l’auto.
+    - Chiami il soccorso stradale, in autostrada anche dalle colonnine SOS.
+
+    ## Incidente
+
+    - Si fermi e metta in sicurezza il luogo. Se ci sono feriti, li aiuti e chiami il 112.
+    - Se ci sono solo danni ai veicoli, liberi la carreggiata, se possibile.
+
+    ## D’inverno
+
+    Con neve, fanghiglia o ghiaccio, sulle strade statali e provinciali servono pneumatici invernali o catene montate. Sull’autostrada del Brennero e a Bolzano pneumatici invernali o catene a bordo sono obbligatori dal 15 novembre al 15 aprile.
+  en: |-
+    ## Breakdown
+
+    - Put on a high-visibility vest before getting out. Outside built-up areas it is compulsory at night and in poor visibility, for passengers too.
+    - Place the warning triangle at least 50 m behind the car.
+    - Call breakdown assistance; on motorways you can also use the SOS phones.
+
+    ## Accident
+
+    - Stop and make the area safe. If anyone is hurt, help them and call 112.
+    - If only vehicles are damaged, clear the road if you can.
+
+    ## In winter
+
+    In snow, slush or ice, you need winter tyres or fitted chains on state and provincial roads. On the Brenner motorway and in Bolzano, you must have winter tyres or carry chains from 15 November to 15 April.
+
+links:
+  - titel:
+      de: Verkehrslage in Südtirol
+      it: Traffico in Alto Adige
+      en: Traffic in South Tyrol
+    url:
+      de: https://verkehr.provinz.bz.it/de
+      it: https://traffico.provincia.bz.it/
+      en: https://verkehr.provinz.bz.it/en
+  - titel:
+      de: ACI-Leitfaden für ausländische Autofahrer (Italienisch, Englisch, Französisch)
+      it: Guida dell’ACI per turisti stranieri (italiano, inglese, francese)
+      en: ACI guide for foreign motorists (Italian, English, French)
+    url: https://aci.gov.it/approfondimento/guida-in-sicurezza-per-turisti-stranieri-in-italia/
+  - titel:
+      de: App „112 Where ARE U“
+      it: App «112 Where ARE U»
+      en: “112 Where ARE U” app
+    url: https://where.areu.lombardia.it/

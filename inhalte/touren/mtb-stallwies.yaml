@@ -1,0 +1,147 @@
+# Radtour: Runde mit dem E-MTB oder Mountainbike von Gand über Stallwies
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: MTB-Routen 278 (hinauf) und 279 (hinunter) des Landes, dazu die Dorfstraße ab Gand (OpenStreetMap)
+
+id: mtb-stallwies
+art: rad
+typ: mtb
+reihe: 130
+
+titel:
+  de: E-Bike-Runde über Stallwies
+  it: Anello di Stallwies in e-bike
+  en: E-bike loop via Stallwies
+kurz:
+  de: Vom Hotel durch das Dorf und auf einem Forstweg zum Gasthof Stallwies, zurück an Bergbauernhöfen vorbei.
+  it: Dall’hotel, attraverso il paese e su una strada forestale, fino al Gasthof Stallwies; ritorno tra i masi di montagna.
+  en: From the hotel through the village and up a forest road to the Stallwies inn, back past the mountain farms.
+text:
+  de: |-
+    Vom Hotel geht es durch Martell Dorf hinauf zum Gasthof Premstl. Oberhalb davon zweigt rechts die Straße Richtung Radund ab. Von dort folgen Sie der Route 278 auf einem Forstweg zwischen Lärchen und Bergwiesen bis zum Gasthof Stallwies. Der höchste Punkt liegt auf rund 2.020 Metern.
+
+    Zurück nehmen Sie die Route 279, die asphaltierte Straße über den Waldberg. Sie führt an Bergbauernhöfen vorbei; beim Niederhof öffnet sich der Blick zum Cevedale.
+
+    Der Aufstieg ist lang und stellenweise steil. Mit Motor fährt er sich deutlich leichter.
+  it: |-
+    Dall’hotel si sale attraverso Martello Paese fino al Gasthof Premstl. Poco sopra si svolta a destra in direzione Radund; da lì il percorso 278 segue una strada forestale tra larici e prati di montagna fino al Gasthof Stallwies. Il punto più alto è a circa 2.020 metri.
+
+    Per il ritorno si prende il percorso 279, la strada asfaltata di Selva (Waldberg), che passa tra i masi di montagna. Al Niederhof la vista si apre verso il Cevedale.
+
+    La salita è lunga e a tratti ripida: con la pedalata assistita è molto più agevole.
+  en: |-
+    From the hotel you climb through Martell village to Gasthof Premstl. Just above it, a road branches off to the right towards Radund. From there, route 278 follows a forest road between larches and mountain meadows to the Stallwies inn. The highest point is at around 2,020 metres.
+
+    Return on route 279, the asphalt road across the Waldberg hillside. It passes mountain farms, and at the Niederhof the view opens towards Monte Cevedale.
+
+    The climb is long and steep in places, and a good deal easier on an e-bike.
+
+schwierigkeit: mittel
+dauerMinuten: 150
+laengeKm: 18
+aufstieg: 750
+abstieg: 750
+hoechsterPunkt: 2020
+tiefsterPunkt: 1260
+rundweg: true
+saison:
+  von: 5
+  bis: 10
+  text:
+    de: Etwa Mai bis Oktober, je nach Schnee
+    it: Da maggio a ottobre circa, a seconda della neve
+    en: Roughly May to October, depending on snow
+
+start:
+  name: { de: Gand, it: Ganda, en: Gand }
+  lat: 46.55486
+  lon: 10.78139
+  hoehe: 1270
+  vomHotel:
+    de: Die Straße ins Dorf führt direkt am Haus vorbei.
+    it: La strada per il paese passa proprio davanti all’hotel.
+    en: The road to the village runs right past the hotel.
+
+wegpunkte:
+  - name: { de: Martell Dorf, it: Martello Paese, en: Martell village }
+    lat: 46.56504
+    lon: 10.78254
+    hoehe: 1305
+  - name: Gasthof Premstl
+    lat: 46.56038
+    lon: 10.7721
+    hoehe: 1555
+  - name: Stallwies
+    lat: 46.54029
+    lon: 10.74658
+    hoehe: 1930
+  - name: Niederhof
+    lat: 46.54635
+    lon: 10.77057
+    hoehe: 1650
+
+wegnummern: ["278", "279"]
+
+einkehr:
+  - name: Gasthof Stallwies
+    text:
+      de: Nach etwa der halben Strecke. Geöffnet von Mai bis Oktober, im Sommer 2026 waren Mittwoch und Donnerstag Ruhetage. Rufen Sie am besten vorher an.
+      it: A circa metà del giro. Aperto da maggio a ottobre; nell’estate 2026 era chiuso il mercoledì e il giovedì. È consigliabile telefonare prima.
+      en: About halfway round. Open from May to October; in summer 2026 it was closed on Wednesdays and Thursdays. It is best to ring first.
+    kontakt:
+      telefon: "+39 0473 744552"
+      web: https://www.stallwies.com
+      adresse: { de: "Waldberg 1, Martell", it: "Selva 1, Martello", en: "Waldberg 1, Martell" }
+    lat: 46.54029
+    lon: 10.74658
+
+hinweise:
+  - de: Im Nationalpark fahren Sie bitte nur auf den ausgewiesenen Radrouten. Schließen Sie die Gatter wieder und halten Sie Abstand zum Weidevieh.
+    it: Nel Parco Nazionale si pedala solo sui percorsi ciclabili segnalati. Richiuda i cancelli e si tenga a distanza dal bestiame al pascolo.
+    en: In the National Park, please ride only on the signposted cycling routes. Close gates behind you and keep your distance from grazing livestock.
+  - de: "E-Bikes zum Leihen: Martell E-Bike in Trattla, 2,2 km talauswärts beim Besucherzentrum culturamartell. Von Mitte Mai bis Mitte Oktober auf Anfrage, Telefon +39 380 7486879."
+    it: "Noleggio e-bike: Martell E-Bike a Trattla, 2,2 km più a valle, presso il centro visite culturamartell. Da metà maggio a metà ottobre su richiesta, telefono +39 380 7486879."
+    en: "E-bike hire: Martell E-Bike in Trattla, 2.2 km down the valley at the culturamartell visitor centre. Mid-May to mid-October on request, phone +39 380 7486879."
+
+bild: stallwies
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, MTB-Route 278 „E-Biketour Stallwies“ (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:mountainbikeroutes:routes-mtb.1816110
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, MTB-Route 279 „Stallwieshof-Tour“ (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:mountainbikeroutes:routes-mtb.1816052
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Anschluss ab Hotel, Belag)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhen)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Stallwieshof Tour
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/e-bike-martelltal/121147328-stallwieshof-tour.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Waldberg-Wiesboden Tour (Blick vom Niederhof)
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/e-bike-martelltal/121147054-waldberg-wiesboden-tour.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, E-Bike Martelltal (Verleih)
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/rad-bike/e-bike-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026 (Martell E-Bike, Ruhetage Stallwies)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, ausgewiesene Mountainbike-Touren
+    url: https://www.nationalpark-stelvio.it/de/erleben/radfahren-mountainbiken/mountainbike-touren-und-trails/3.html
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Regeln im Nationalpark
+    url: https://merano-suedtirol.it/media/05ed1ea3-92bc-4b53-8ab5-78eacf9cc74f/regeln-im-nationalpark-stilfserjoch.pdf
+    abgerufen: "2026-12-23"
+  - name: Open Data Hub Südtirol, Gasthof Stallwies
+    url: https://tourism.api.opendatahub.com/v1/Accommodation/B18CDE8E580511D48B980050BF070B7E
+    abgerufen: "2026-12-23"
+    lizenz: CC0

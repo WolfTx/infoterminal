@@ -1,0 +1,666 @@
+# Bilder für Terminal und Handy. Die Dateien liegen in inhalte/bilder/.
+#
+# Reihenfolge: Im Ruhezustand laufen alle Bilder mit "ruhezustand: true" durch, zuerst die der
+# Jahreszeit, dann die ohne "saison", jeweils in der Reihenfolge dieser Datei. Das erste davon steht
+# auch auf dem Startbildschirm, wenn Fernsehen und Webcam fehlen.
+#
+# saison: Monate, in denen ein Bild im Ruhezustand läuft, damit Schnee und grüne Wiesen nicht
+# nebeneinander stehen. Ohne Angabe läuft es das ganze Jahr. Jeder Monat braucht mindestens acht
+# Bilder.
+#
+# fokus: Punkt, der beim Zuschnitt im Rahmen bleibt. Der erste Wert (waagrecht) wirkt, wenn der Rahmen
+# schmaler ist als das Bild (Hausseiten, Orte, Karten am Terminal), der zweite (senkrecht), wenn er
+# breiter ist (Ruhezustand, Tablets). Im Ruhezustand verdeckt die Bodenleiste das untere Sechstel und
+# das Logo die linke obere Ecke; das Motiv muss frei bleiben.
+#
+# rechte: hotel = Foto des Hauses, Nutzungsrecht vor dem öffentlichen Betrieb bestätigen lassen.
+#         frei  = freie Lizenz. Urheber, Lizenz und der Hinweis „zugeschnitten und verkleinert“
+#                 müssen am Bild oder im Bildnachweis stehen. Das übernimmt die App: Der Ruhezustand
+#                 zeigt Urheber und Lizenz am Bild, die Seite „Quellen“ alle Bilder mit Quelle.
+#         offen = Herkunft oder Erlaubnis ungeklärt. Vor dem öffentlichen Betrieb klären oder ersetzen.
+#
+# Hier stehen nur frei lizenzierte Bilder, die meisten von Wikimedia Commons. Die Bilder von Haus,
+# Zimmern und Pferden zeigen andere Orte; ein echtes Haus ersetzt sie durch eigene.
+#
+# Alle Bilder: sRGB, ohne Metadaten, nur zugeschnitten und verkleinert. Längste Kante höchstens 2880
+# Pixel, im Ruhezustand 3840: Dort füllt ein Bild den ganzen Fernseher. Im Bild „bus“ sind Kennzeichen
+# und Fahrer unkenntlich gemacht.
+
+# --- Ruhezustand, in dieser Reihenfolge --------------------------------------------------------
+
+tal-winter:
+  datei: tal-winter.jpg
+  alt:
+    de: Blick zwischen verschneiten Fichten in ein weites Tal in Tirol, darüber ein Gipfel im Morgenlicht
+    it: Vista tra gli abeti innevati su un’ampia valle del Tirolo, in alto una cima nella luce del mattino
+    en: View between snow-covered spruces into a wide valley in Tyrol, with a peak in the morning light above
+  urheber: Bart Prins bartprins
+  rechte: frei
+  lizenz: CC0
+  quelle: https://commons.wikimedia.org/wiki/File:Snowy_mountains_in_Tirol,_Austria_(Unsplash).jpg
+  fokus: "55% 40%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+schneeschuh:
+  datei: schneeschuh.jpg
+  alt:
+    de: Zugefrorener Zufrittsee unter Schnee, dahinter die verschneiten Berge des Talschlusses
+    it: Il Lago di Gioveretto ghiacciato e coperto di neve, sullo sfondo le montagne innevate che chiudono la valle
+    en: The frozen, snow-covered Zufrittsee reservoir, with snowy mountains at the head of the valley
+  urheber: Aconcagua
+  rechte: frei
+  lizenz: CC BY-SA 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:070406-10_Martelltal_Stausee.jpg
+  fokus: "28% 45%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+winterwald:
+  datei: winterwald.jpg
+  alt:
+    de: Frisch verschneiter Wald am Lago di Valle im Trentino
+    it: Bosco coperto di neve fresca sul Lago di Valle, in Trentino
+    en: Forest covered in fresh snow by the Lago di Valle in Trentino
+  urheber: Syrio
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Lago_di_Valle_invernale_03.jpg
+  fokus: "50% 45%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+winterabend:
+  datei: winterabend.jpg
+  alt:
+    de: Kleine Kapelle und beleuchtete Häuser im verschneiten Wenns in Tirol am Abend
+    it: Piccola cappella e case illuminate a Wenns, in Tirolo, sotto la neve di sera
+    en: A small chapel and lit houses in snowy Wenns, Tyrol, in the evening
+  urheber: Chris Walch
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Farmie_Kapelle_Richtung_Norden.jpg
+  fokus: "55% 55%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+langlauf:
+  datei: langlauf.jpg
+  alt:
+    de: Langläufer auf einer Loipe auf der Seiser Alm, dahinter die verschneiten Dolomiten
+    it: Fondisti su una pista all’Alpe di Siusi, sullo sfondo le Dolomiti innevate
+    en: Cross-country skiers on a trail on the Seiser Alm, with the snow-covered Dolomites behind
+  urheber: Holger Uwe Schmitt
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:An_einem_sonnigen_Februar-Tag_auf_der_Seiser_Alm._07.jpg
+  fokus: "50% 60%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+winterufer:
+  datei: winterufer.jpg
+  alt:
+    de: Verschneites Ufer des Lago di Valle im Trentino mit Schilf und kahlen Bäumen
+    it: Riva innevata del Lago di Valle, in Trentino, con canneto e alberi spogli
+    en: The snowy shore of the Lago di Valle in Trentino, with reeds and bare trees
+  urheber: Syrio
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Lago_di_Valle_invernale_01.jpg
+  fokus: "55% 60%"
+  ruhezustand: true
+  saison: { von: 12, bis: 3 }
+
+zufrittsee:
+  datei: zufrittsee.jpg
+  alt:
+    de: Der türkisgrüne Zufrittsee mit bewaldeten Hängen, die sich im Wasser spiegeln
+    it: Il Lago di Gioveretto verde turchese con i pendii boscosi che si riflettono nell’acqua
+    en: The turquoise Zufrittsee reservoir with wooded slopes reflected in the water
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Zufrittsee_2021c.jpg
+  fokus: "50% 55%"
+  ruhezustand: true
+  saison: { von: 5, bis: 11 }
+
+schluderalm:
+  datei: schluderalm.jpg
+  alt:
+    de: Zwei sonnengebräunte Almhütten am steilen Wiesenhang, dahinter der Zufrittsee und verschneite Gipfel
+    it: Due baite annerite dal sole su un ripido prato, sullo sfondo il Lago di Gioveretto e cime innevate
+    en: Two sun-darkened alpine huts on a steep meadow, with the Zufrittsee and snowy peaks behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Schluderalm_Zufrittsee_2024a.jpg
+  fokus: "55% 60%"
+  ruhezustand: true
+  saison: { von: 6, bis: 10 }
+
+nationalpark:
+  datei: nationalpark.jpg
+  alt:
+    de: Ein Rudel Steinböcke am felsigen Hang, dahinter die Gletscher der Ortler-Alpen
+    it: Un branco di stambecchi su un pendio roccioso, dietro i ghiacciai delle Alpi dell’Ortles
+    en: A herd of ibex on a rocky slope, with the glaciers of the Ortler Alps behind
+  urheber: Jonatan Moerman jonatanmoerman
+  rechte: frei
+  lizenz: CC0
+  quelle: https://commons.wikimedia.org/wiki/File:Mountain_goats_(Unsplash_S4bCkx7_X2g).jpg
+  fokus: "50% 55%"
+  ruhezustand: true
+  saison: { von: 6, bis: 11 }
+
+haflinger-weide:
+  datei: haflinger-weide.jpg
+  alt:
+    de: Pferde auf einer blühenden Weide unter einem großen Baum, dahinter Wald und Berge
+    it: Cavalli in un prato fiorito sotto un grande albero, sullo sfondo bosco e montagne
+    en: Horses in a flowering meadow under a large tree, with forest and mountains behind
+  urheber: Johann Jaritz
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Arnoldstein_Radendorf_Siebenbr%C3%BCnn_Pferde_an_Kastanienbaum_25052020_9080.jpg
+  fokus: "60% 60%"
+  ruhezustand: true
+  saison: { von: 4, bis: 9 }
+
+berge-weit:
+  datei: berge-weit.jpg
+  alt:
+    de: Weiter Blick über eine Bergkette mit Gletschern unter tiefblauem Himmel
+    it: Ampio panorama su una catena di montagne con ghiacciai sotto un cielo blu intenso
+    en: A wide view of a mountain range with glaciers under a deep blue sky
+  urheber: Jonatan Moerman jonatanmoerman
+  rechte: frei
+  lizenz: CC0
+  quelle: https://commons.wikimedia.org/wiki/File:Snow_blanket_on_a_mountain_ridge_(Unsplash).jpg
+  fokus: "50% 65%"
+  ruhezustand: true
+  saison: { von: 4, bis: 11 }
+
+plimaschlucht:
+  datei: plimaschlucht.jpg
+  alt:
+    de: Wasserfall in der Plimaschlucht zwischen schräg geschichteten Felsen
+    it: Cascata nella gola del Plima tra rocce dagli strati inclinati
+    en: Waterfall in the Plima Gorge between slanting layers of rock
+  urheber: J. M. from Wien, Austria
+  rechte: frei
+  lizenz: CC BY-SA 2.0
+  quelle: https://commons.wikimedia.org/wiki/File:Plimaschlucht_near_%22Zufallh%C3%BCtte%22_(43250115604).jpg
+  fokus: "48% 90%"
+  ruhezustand: true
+  saison: { von: 5, bis: 10 }
+
+erdbeeren:
+  datei: erdbeeren.jpg
+  alt:
+    de: Eine Kiste voller reifer Erdbeeren
+    it: Una cassetta piena di fragole mature
+    en: A box full of ripe strawberries
+  urheber: Eduardo Sánchez eduardoequis
+  rechte: frei
+  lizenz: CC0
+  quelle: https://commons.wikimedia.org/wiki/File:Box_of_Strawberries_(Unsplash).jpg
+  fokus: "50% 50%"
+  ruhezustand: true
+  saison: { von: 5, bis: 8 }
+
+haflinger:
+  datei: haflinger.jpg
+  alt:
+    de: Ein Haflinger mit heller Mähne blickt über die Schulter
+    it: Un cavallo Haflinger dalla criniera chiara guarda verso di noi
+    en: A Haflinger horse with a light mane looking round
+  urheber: Recoil16
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:2022-04-29_Haflinger_chews_grass.jpg
+  fokus: "65% 35%"
+  ruhezustand: true
+  saison: { von: 4, bis: 10 }
+
+hoehenweg-blick:
+  datei: hoehenweg-blick.jpg
+  alt:
+    de: Blick vom Marteller Höhenweg ins Martelltal mit seinen Wiesen und Wäldern, hinten der Vinschgau
+    it: Vista dall’Alta Via di Martello sulla valle con prati e boschi, sullo sfondo la Val Venosta
+    en: View from the Martell High Trail over the valley’s meadows and forests, with the Vinschgau beyond
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Martelltal_vom_Zirmbichl.jpg
+  fokus: "60% 55%"
+  ruhezustand: true
+  saison: { von: 5, bis: 10 }
+
+haflinger-alm:
+  datei: haflinger-alm.jpg
+  alt:
+    de: Zwei Pferde auf einer Alm vor einem weiten Berghang
+    it: Due cavalli in alpeggio davanti a un ampio pendio di montagna
+    en: Two horses on an alpine pasture in front of a wide mountainside
+  urheber: PtrQs
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:20160816_KuehtaiTirol_ZweiPferde_DSC07078_PtrQs.jpg
+  fokus: "70% 60%"
+  ruhezustand: true
+  saison: { von: 6, bis: 10 }
+
+martell-dorf:
+  datei: martell-dorf.jpg
+  alt:
+    de: Martell Dorf mit der Pfarrkirche auf einer Wiesenterrasse, darüber Wald und Gipfel
+    it: Martello Paese con la chiesa parrocchiale su un terrazzo di prati, sopra il bosco e le cime
+    en: Martell village with its parish church on a terrace of meadows, forest and peaks above
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Martell_Dorf.jpg
+  fokus: "85% 100%"
+  ruhezustand: true
+  saison: { von: 4, bis: 10 }
+
+kastelbell:
+  datei: kastelbell.jpg
+  alt:
+    de: Schloss Kastelbell mit Rundturm und Zinnen auf einem Felsen
+    it: Il Castello di Castelbello con torre rotonda e merli su uno sperone roccioso
+    en: Kastelbell Castle with its round tower and battlements on a rock
+  urheber: Tilman2007
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:15262_Schlo%C3%9F_Kastelbell_Castello_di_Castelbello_Kastellbell_20220904_0230.jpg
+  fokus: "18% 25%"
+  ruhezustand: true
+  saison: { von: 4, bis: 10 }
+
+wiesen-thal:
+  datei: wiesen-thal.jpg
+  alt:
+    de: Steile Bergwiesen mit Holzzäunen zwischen Stallwies und dem Niederhof, hinten verschneite Gipfel
+    it: Ripidi prati di montagna con steccati tra Stallwies e il maso Niederhof, sullo sfondo cime innevate
+    en: Steep mountain meadows with wooden fences between Stallwies and the Niederhof farm, snowy peaks behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Wiesen_oberhalb_von_Thal_im_Martelltal.jpg
+  fokus: "60% 55%"
+  ruhezustand: true
+  saison: { von: 5, bis: 10 }
+
+burg-montani:
+  datei: burg-montani.jpg
+  alt:
+    de: Ruine der Burg Obermontani bei Morter, dahinter ein bewaldeter Berghang
+    it: Le rovine del castello di Montani di Sopra presso Morter, sullo sfondo un versante boscoso
+    en: The ruins of Obermontani Castle near Morter, with a wooded mountainside behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Burg_Obermontani_2021c.jpg
+  fokus: "90% 100%"
+  ruhezustand: true
+  saison: { von: 4, bis: 11 }
+
+juval:
+  datei: juval.jpg
+  alt:
+    de: Schloss Juval auf einem Felsrücken, darunter herbstlich gefärbte Büsche
+    it: Castel Juval su un costone roccioso, sotto cespugli dai colori autunnali
+    en: Juval Castle on a rocky ridge, with shrubs in autumn colours below
+  urheber: ManfredK
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Kastelbell-Tschars_Juval_2021.jpg
+  fokus: "40% 0%"
+  ruhezustand: true
+  saison: { von: 10, bis: 11 }
+
+haus-stube:
+  datei: haus-stube.jpg
+  alt:
+    de: Stube am Abend mit großen Sofas und brennendem Kamin
+    it: Stube di sera con grandi divani e il camino acceso
+    en: A lounge in the evening with large sofas and a fire in the fireplace
+  urheber: Moutonnoir2200
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:La_Cord%C3%A9e_des_Alpes_Prestige_Suite.jpg
+  fokus: "50% 60%"
+  ruhezustand: true
+
+haus-fruehstueck:
+  datei: haus-fruehstueck.jpg
+  alt:
+    de: Gedeckter Frühstückstisch mit Croissant, Kaffee, Orangensaft und Ei
+    it: Tavola della colazione con croissant, caffè, succo d’arancia e uovo
+    en: A breakfast table with a croissant, coffee, orange juice and an egg
+  urheber: Kklerks
+  rechte: frei
+  lizenz: CC BY-SA 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:Breakfast2.jpg
+  fokus: "40% 60%"
+  ruhezustand: true
+
+zimmer-hell:
+  datei: zimmer-hell.jpg
+  alt:
+    de: Helles Zimmer mit Doppelbett, Holzwand am Kopfende und Fenster in der Dachschräge
+    it: Camera luminosa con letto matrimoniale, testata in legno e finestra nel sottotetto
+    en: A bright room with a double bed, a wooden headboard and a window under the sloping roof
+  urheber: Mattgoot
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Doppelzimmer_St._Peter-Ording.jpg
+  fokus: "40% 60%"
+  ruhezustand: true
+
+# --- Haus und Partner --------------------------------------------------------------------------
+
+zimmer-detail:
+  datei: zimmer-detail.jpg
+  alt:
+    de: Bett mit Leselampe an einem Brett aus Altholz, davor eine Orchidee
+    it: Letto con lampada da lettura su una tavola di legno antico, davanti un’orchidea
+    en: A bed with a reading lamp on a board of old wood, with an orchid in front
+  urheber: Mattgoot
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Einzelzimmer_Sankt_Peter-Ording.jpg
+  fokus: "40% 60%"
+
+appartement:
+  datei: appartement.jpg
+  alt:
+    de: Wohnzimmer mit Schlafcouch, Fernseher und kleinem Schreibtisch
+    it: Soggiorno con divano letto, televisore e piccola scrivania
+    en: A living room with a sofa bed, a television and a small desk
+  urheber: Mattgoot
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Doppelzimmer_No._2.jpg
+  fokus: "50% 60%"
+
+zimmer-dach:
+  datei: zimmer-dach.jpg
+  alt:
+    de: Zimmer unter dem Dach mit Doppelbett aus Kiefernholz
+    it: Camera nel sottotetto con letto matrimoniale in legno di pino
+    en: A room under the roof with a pine double bed
+  urheber: Андрей Романенко
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Mansard_room_in_the_hotel_Zur_Linde,_Krippehna.jpg
+  fokus: "60% 60%"
+
+kosmetik-oel:
+  datei: kosmetik-oel.jpg
+  alt:
+    de: Braunes Fläschchen mit Pipette und frische Rosmarinzweige auf einem Holzbrett
+    it: Boccetta marrone con contagocce e rametti freschi di rosmarino su un tagliere di legno
+    en: A small brown bottle with a dropper and fresh sprigs of rosemary on a wooden board
+  urheber: formulatehealth
+  rechte: frei
+  lizenz: CC BY 2.0
+  quelle: https://commons.wikimedia.org/wiki/File:Rosemary_Oil_in_a_bottle_and_rosemary_herb.jpg
+  fokus: "50% 60%"
+
+# --- Umgebung und Touren -----------------------------------------------------------------------
+
+stausee:
+  datei: stausee.jpg
+  alt:
+    de: Staumauer und Zufrittsee von oben, davor eine einzelne Zirbe
+    it: La diga e il Lago di Gioveretto dall’alto, in primo piano un cirmolo isolato
+    en: The dam and the Zufrittsee reservoir from above, with a single stone pine in front
+  urheber: Rohoko
+  rechte: frei
+  lizenz: CC BY-SA 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:Stausee_Martelltal.JPG
+  fokus: "40% 55%"
+
+hotel-paradiso:
+  datei: hotel-paradiso.jpg
+  alt:
+    de: Das verlassene rote Hotel Paradiso mitten im Wald von Hintermartell, dahinter der Zufrittsee
+    it: L’abbandonato Hotel Paradiso, rosso, in mezzo al bosco della val Martello, sullo sfondo il Lago di Gioveretto
+    en: The abandoned red Hotel Paradiso in the middle of the forest in the upper Martell valley, with the Zufrittsee behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Blick_von_der_Zufallh%C3%BCtte_2024a.jpg
+  fokus: "50% 60%"
+
+gletscherblick:
+  datei: gletscherblick.jpg
+  alt:
+    de: Gletscher am Cevedale, davor Geröll und Eis
+    it: Ghiacciaio sul Cevedale, in primo piano detriti e ghiaccio
+    en: Glacier on the Cevedale, with scree and ice in front
+  urheber: Uwelino
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Auf_dem_Eis_des_Cevedale.jpg
+  fokus: "55% 40%"
+
+wanderschuhe:
+  datei: wanderschuhe.jpg
+  alt:
+    de: Braune Wanderschuhe zwischen hellen Felsen und kleinen blauen Blumen
+    it: Scarponi marroni tra rocce chiare e piccoli fiori azzurri
+    en: Brown walking boots among pale rocks and small blue flowers
+  urheber: Liesel
+  rechte: frei
+  lizenz: Public Domain
+  quelle: https://commons.wikimedia.org/wiki/File:Wanderschuhe.jpg
+  fokus: "80% 100%"
+
+st-walburga:
+  datei: st-walburga.jpg
+  alt:
+    de: "Pfarrkirche St. Walburga in Martell Dorf: weißer Turm mit Uhr und dunkelrotem Spitzhelm"
+    it: "La chiesa parrocchiale di Santa Walburga a Martello Paese: campanile bianco con orologio e cuspide rosso scuro"
+    en: "St. Walburga parish church in Martell village: white tower with a clock and a dark red spire"
+  urheber: Leitzsche
+  rechte: frei
+  lizenz: CC0
+  quelle: https://commons.wikimedia.org/wiki/File:Martell-StWalburg.JPG
+  fokus: "50% 11%"
+
+marteller-huette:
+  datei: marteller-huette.jpg
+  alt:
+    de: Marteller Hütte auf einem Felsrücken über einem kargen Hochtal mit Bach und Schneefeldern
+    it: Il Rifugio Martello su un costone roccioso sopra un’alta valle spoglia con ruscello e nevai
+    en: The Marteller Hütte on a rocky shoulder above a bare high valley with a stream and patches of snow
+  urheber: Uwelino
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Die_Marteller_H%C3%BCtte.jpg
+  fokus: "12% 70%"
+
+zufallhuette:
+  datei: zufallhuette.jpg
+  alt:
+    de: Zufallhütte im hinteren Martelltal von oben, davor die Terrasse mit Sonnenschirmen und eine kleine Kapelle
+    it: Il Rifugio Nino Corsi nell’alta Val Martello visto dall’alto, davanti la terrazza con gli ombrelloni e una piccola cappella
+    en: The Zufallhütte at the head of the Martell Valley from above, with its terrace, parasols and a small chapel
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Zufallh%C3%BCtte_2024b.jpg
+  fokus: "38% 50%"
+
+st-stephan:
+  datei: st-stephan.jpg
+  alt:
+    de: "Innenraum der Kapelle St. Stephan bei Morter: Wände und Gewölbe voller Fresken, in der Mitte der Altar"
+    it: "L’interno della cappella di Santo Stefano presso Morter: pareti e volta coperte di affreschi, al centro l’altare"
+    en: "Inside St. Stephan’s chapel near Morter: walls and vault covered in frescoes, with the altar in the centre"
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:St._Stephan_Morter_Altarbereich.jpg
+  fokus: "50% 30%"
+
+stallwies:
+  datei: stallwies.jpg
+  alt:
+    de: Gasthof Stallwies über einer Blumenwiese, davor ein Holzzaun und Sonnenschirme auf der Terrasse
+    it: La locanda Stallwies sopra un prato fiorito, davanti uno steccato e gli ombrelloni della terrazza
+    en: The Stallwies inn above a flower meadow, with a wooden fence and parasols on the terrace
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Stallwies_2024a.jpg
+  fokus: "20% 25%"
+
+soyalm:
+  datei: soyalm.jpg
+  alt:
+    de: Soyalm auf einem Hang voller Felsblöcke, langes Stallgebäude und Almhütte zwischen Holzzäunen
+    it: La Malga Soy su un pendio cosparso di massi, la lunga stalla e la baita tra steccati di legno
+    en: The Soyalm on a slope strewn with boulders, its long barn and hut between wooden fences
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Soyalm_von_Stallwies_Detail.jpg
+  fokus: "55% 45%"
+
+lyfialm:
+  datei: lyfialm.jpg
+  alt:
+    de: Lyfialm, ein Steinhaus mit Holzdach vor dem Wald, vor der Tür Tische unter einem roten Sonnenschirm
+    it: La Malga Lyfi, una casa di pietra con il tetto in legno davanti al bosco, tavoli sotto un ombrellone rosso
+    en: The Lyfialm, a stone house with a wooden roof in front of the forest, tables under a red parasol at the door
+  urheber: Mateus2019
+  rechte: frei
+  lizenz: CC BY 3.0 DE
+  quelle: https://commons.wikimedia.org/wiki/File:ITA_%E2%80%94_Region_Trentino-S%C3%BCdtirol_%E2%80%94_Provinz_Bozen%E2%80%93S%C3%BCdtirol_%E2%80%94_Bezirksgemeinschaft_Vinschgau_%E2%80%94_Gde._Martell_%E2%80%94_Hintermartell_204_(Lyfi-Alm_%C2%B7_Au%C3%9Fenansicht)_2024-07-16_Mattes.jpg
+  fokus: "55% 60%"
+
+latsch:
+  datei: latsch.jpg
+  alt:
+    de: Latsch im Vinschgau aus der Luft, umgeben von Obstwiesen, dahinter Berge mit Schnee
+    it: Laces in Val Venosta dall’alto, circondata dai frutteti, sullo sfondo montagne innevate
+    en: Latsch in the Vinschgau from the air, surrounded by orchards, with snow-capped mountains behind
+  urheber: Adrian Michael
+  rechte: frei
+  lizenz: CC BY-SA 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:Latsch_Air1.jpg
+  fokus: "55% 60%"
+
+goldrain:
+  datei: goldrain.jpg
+  alt:
+    de: "Schloss Goldrain von Osten: Treppengiebel, Ziegeldächer und Weinreben vor einem Berghang"
+    it: "Castel Coldrano visto da est: frontone a gradoni, tetti di tegole e viti ai piedi del monte"
+    en: "Goldrain Castle from the east: stepped gable, tiled roofs and vines below a mountainside"
+  urheber: ManfredK
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Latsch_Goldrain_Ostansicht.jpg
+  fokus: "80% 60%"
+
+marmor-laas:
+  datei: marmor-laas.jpg
+  alt:
+    de: Lagerplatz mit weißen Marmorblöcken und Portalkran in Laas, daneben die Bahnlinie
+    it: Deposito di blocchi di marmo bianco con gru a portale a Lasa, accanto la linea ferroviaria
+    en: Storage yard with white marble blocks and a gantry crane in Laas, beside the railway line
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Marmorwerk_Laas.jpg
+  fokus: "35% 50%"
+
+vinschger-bahn:
+  datei: vinschger-bahn.jpg
+  alt:
+    de: Zug der Vinschger Bahn nach Mals am Bahnsteig in Goldrain, dahinter ein grüner Berghang
+    it: Treno della ferrovia della Val Venosta per Malles al binario di Coldrano, sullo sfondo un versante verde
+    en: Vinschgau railway train to Mals at the platform in Goldrain, with a green mountainside behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Haltepunkt_Goldrain_2024b.jpg
+  fokus: "46% 70%"
+
+bus:
+  datei: bus.jpg
+  alt:
+    de: Linienbus des Südtiroler Nahverkehrs an einer Straße in Abtei (Badia), dahinter ein Berg der Dolomiten
+    it: Autobus di linea del trasporto pubblico altoatesino su una strada di Badia, sullo sfondo un monte delle Dolomiti
+    en: South Tyrolean public bus on a street in Badia, with a mountain in the Dolomites behind
+  urheber: Tiia Monto
+  rechte: frei
+  lizenz: CC BY-SA 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:Bus_in_Badia.jpg
+  fokus: "22% 60%"
+
+seilbahn-st-martin:
+  datei: seilbahn-st-martin.jpg
+  alt:
+    de: "St. Martin im Kofel hoch über dem Tal: links die Bergstation der Seilbahn, rechts die Kirche"
+    it: "San Martino, in alto sopra la valle: a sinistra la stazione a monte della funivia, a destra la chiesa"
+    en: "St. Martin im Kofel high above the valley: the cable car’s top station on the left, the church on the right"
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:St._Martin_im_Kofel_von_Latsch.jpg
+  fokus: "35% 20%"
+
+tarscher-alm:
+  datei: tarscher-alm.jpg
+  alt:
+    de: Gasthaus auf der Tarscher Alm mit Terrasse, tief unten der Vinschgau, gegenüber hohe Berge
+    it: Il ristoro alla Malga di Tarres con la terrazza, in basso la Val Venosta, di fronte alte montagne
+    en: The inn on the Tarscher Alm with its terrace, the Vinschgau far below and high mountains opposite
+  urheber: Uwelino
+  rechte: frei
+  lizenz: CC BY-SA 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Tarscher_Alm_oberhalb_von_Tarsch_im_Vinschgau.jpg
+  fokus: "78% 60%"
+
+radweg-vinschgau:
+  datei: radweg-vinschgau.jpg
+  alt:
+    de: Asphaltierter Radweg neben einem Holzzaun im oberen Vinschgau, hinten verschneite Gipfel
+    it: Pista ciclabile asfaltata accanto a una staccionata in alta Val Venosta, in fondo cime innevate
+    en: Tarmac cycle path beside a wooden fence in the upper Vinschgau, with snow-capped peaks in the distance
+  urheber: qwesy qwesy
+  rechte: frei
+  lizenz: CC BY 3.0
+  quelle: https://commons.wikimedia.org/wiki/File:Via_Claudia_Augusta_im_Vinschgau_-_panoramio_(1).jpg
+  fokus: "100% 60%"
+
+mtb-latsch:
+  datei: mtb-latsch.jpg
+  alt:
+    de: Jemand fährt mit dem Mountainbike über den Schotterweg an der Latscher Alm, dahinter die Almgebäude
+    it: Ciclista in mountain bike sulla strada sterrata presso la Malga di Laces, sullo sfondo gli edifici della malga
+    en: Mountain biker on the gravel track at the Latscher Alm, with the farm buildings behind
+  urheber: Whgler
+  rechte: frei
+  lizenz: CC BY 4.0
+  quelle: https://commons.wikimedia.org/wiki/File:Latscher_Alm_2012b.jpg
+  fokus: "68% 60%"
+
+winterwandern:
+  datei: winterwandern.jpg
+  alt:
+    de: Verschneite Straße am Haidersee im oberen Vinschgau, dahinter ein Dorf und weiße Berge
+    it: Strada innevata presso il Lago della Muta in alta Val Venosta, sullo sfondo un paese e montagne bianche
+    en: Snow-covered road by the Haidersee in the upper Vinschgau, with a village and white mountains behind
+  urheber: Tourismusbüro Reschen
+  rechte: frei
+  lizenz: CC0
+  quelle: https://doc.lts.it/image-server/api/render-images?ID=6bfef0d34f60484fd7b23ef94ec01bad
+  fokus: "20% 55%"

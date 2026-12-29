@@ -1,0 +1,184 @@
+/*
+ * Farben und Schriften des Hauses. Wer das Terminal für ein anderes Haus anpasst, ändert die sechs Werte
+ * unter „Marke“ und die daraus abgeleiteten; die Kontraste stehen dabei. Dazu: docs/anpassen.md.
+ */
+@font-face {
+  font-family: 'Inter';
+  src: url('/schriften/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/schriften/playfair-display.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  /* Marke */
+  --farbe-akzent: #2b4fa3;
+  --farbe-anthrazit: #171717;
+  --farbe-gruen: #3b6a47;
+  --farbe-braun: #7b5e3c;
+  --farbe-gold: #d9a441; /* nie als Textfarbe */
+  --farbe-grund: #f6f5f1;
+
+  /* abgeleitet */
+  --farbe-boden: #182c44; /* der Boden: alles, was man antippt */
+  --farbe-boden-hell: #2a4463;
+  --farbe-boden-dunst: #a9b8c9; /* hintere Bergkette */
+  --farbe-grund-tief: #e8e6df;
+  --farbe-weiss: #ffffff;
+
+  /* Text und Linien */
+  --text: var(--farbe-anthrazit);
+  --text-leise: #4a4f57; /* 7,9 : 1 auf Grund */
+  --text-auf-boden: #f6f5f1;
+  --text-auf-boden-leise: #c6d2df; /* 8,2 : 1 auf Boden */
+  --linie: #d5d4cd;
+  /* Rahmen um das, was die Tastatur gerade ansteuert. Auf dunklem Grund setzt der Baustein Gold ein. */
+  --fokus: var(--farbe-akzent);
+
+  /* Themengruppen: Farbe begleitet, trägt aber nie allein die Information */
+  --gruppe-draussen: var(--farbe-gruen);
+  --gruppe-unterwegs: var(--farbe-braun);
+  --gruppe-haus: var(--farbe-akzent);
+
+  /* Warnstufen: immer mit Wort oder Symbol */
+  --stufe-hinweis: #3f5f7d;
+  --stufe-behinderung: #a55a00;
+  --stufe-sperre: #a3201d;
+
+  /* Wetter */
+  --wetter-regen: #2f7ab0;
+  --wetter-warm: #b9701a;
+
+  --schrift-info: 'Inter', system-ui, sans-serif;
+  --schrift-titel: 'Playfair Display', Georgia, serif;
+
+  --radius: 0.5rem;
+  --radius-gross: 0.875rem;
+
+  /* Zu lange Wörter brechen, statt abgeschnitten zu werden. Im Kiosk fehlt Chromium das Trennwörterbuch. */
+  overflow-wrap: break-word;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+img,
+svg,
+video {
+  display: block;
+}
+
+body {
+  font-family: var(--schrift-info);
+  color: var(--text);
+  background: var(--farbe-grund);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fließtext aus den Inhalten */
+.fliesstext {
+  text-wrap: pretty;
+}
+.fliesstext > * + * {
+  margin-top: 0.9em;
+}
+/* Zwischenüberschriften treten hinter dem Titel des Abschnitts zurück. */
+.fliesstext h2 {
+  margin-top: 1.75rem;
+  font-size: var(--text-gross);
+}
+.fliesstext h2:first-child {
+  margin-top: 0;
+}
+.fliesstext h2 + * {
+  margin-top: 0.45rem;
+}
+.fliesstext ul {
+  list-style: none;
+}
+.fliesstext li {
+  padding-left: 1.4em;
+  position: relative;
+}
+.fliesstext li + li {
+  margin-top: 0.4em;
+}
+.fliesstext li::before {
+  content: '';
+  position: absolute;
+  left: 0.25em;
+  top: 0.62em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--farbe-akzent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    /* Eine kurze Dauer genügt nicht: Damit bekäme jedes Element einen Übergang, auch für Schrift und Farbe. */
+    transition: none !important;
+  }
+}

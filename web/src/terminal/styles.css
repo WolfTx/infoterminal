@@ -1,0 +1,49 @@
+/* Nur Terminal: Schriftgrade, Gesten, Grundverhalten. Farben stehen in lib/styles/tokens.css. */
+:root {
+  --text-klein: 1.125rem;
+  --text-normal: 1.5rem;
+  --text-gross: 1.875rem;
+  --text-titel: 3rem;
+  --rand: 2.5rem;
+  /* Von selbst wählte Inter den Schnitt nach Pixeln: Bei 4K stünde kleine Schrift so eng wie eine
+     Überschrift, und Zeilen brächen anders um als bei Full HD. */
+  font-variation-settings: 'opsz' 24;
+}
+
+/* Der Maßstab aus scale.ts, schon bevor das Programm läuft. Mit den üblichen 16 px am Anfang bliebe unter Last
+   einzelner Text in dieser Größe stehen, bei 4K also halb so groß wie gedacht. */
+html {
+  font-size: min(100vw / 120, 100vh / 67.5);
+}
+@media (orientation: portrait) {
+  html {
+    font-size: min(100vw / 67.5, 100vh / 120);
+  }
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-size: var(--text-normal);
+  line-height: 1.45;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+:focus-visible {
+  outline: 0.25rem solid var(--fokus);
+  outline-offset: 0.2rem;
+}

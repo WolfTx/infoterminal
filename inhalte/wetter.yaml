@@ -1,0 +1,121 @@
+# Wetter & Webcam: kurze Texte zur Kamera des Hauses, zu fremden Webcams und zum Lawinenbericht, Verweise
+#
+# Schema: web/scripts/content-schema.mjs
+# Wetterdaten, Messwerte und Warnstufen kommen live und stehen nicht hier.
+#
+# Beleg für den Text unter „lawinen“ (das Schema hat dort kein Feld für Quellen), abgerufen am 23.12.2026:
+# - Herausgeber, Uhrzeit und Gültigkeit: Land Tirol, Euregio-Lawinenreport, 23.11.2026,
+#   https://www.tirol.gv.at/presse/meldungen/meldung/euregio-lawinenreport-startet-in-die-neue-wintersaison/
+# - Gefahrenstufen: Europäische Lawinenwarndienste (EAWS),
+#   https://www.avalanches.org/standards/avalanche-danger-scale/
+#   Stufe 3: Auslösung schon durch einen einzelnen Skifahrer oder Schneeschuhgeher möglich.
+# Die Sprache des Lawinenberichts hängt an der Domain: lawinen.report, valanghe.report, avalanche.report.
+
+webcam:
+  titel:
+    de: Webcam
+    it: Webcam
+    en: Webcam
+  text:
+    de: Ein Blick nach draußen, bevor Sie losgehen.
+    it: Uno sguardo fuori prima di partire.
+    en: A look outside before you set off.
+  stand: belegt
+
+# Fremde Webcams in Südtirol, in der Reihenfolge am Bildschirm. Welche gerade ein Bild liefert, weiß der
+# Server; fällt eine aus, fehlt sie, bis sie wieder sendet. „id“ ist der Name der Kamera in ihrer Adresse
+# https://www.foto-webcam.eu/webcam/<id>/. Ort, Höhe und Blickrichtung stehen dort (abgerufen am 28.12.2026).
+#
+# Bedingungen von foto-webcam.eu (https://www.foto-webcam.eu/page/webcam-infos.html, 28.12.2026): Zeigen ist
+# erlaubt, wenn „www.foto-webcam.eu“ deutlich lesbar als Quelle dabeisteht, im Internet als Link zur Kamera.
+# Das Bild immer ganz und in 16:9 zeigen.
+# Mit Absicht nicht dabei: mals, graun, naturns und eppan. Dort werben andere Hotels im Bild oder im Titel.
+kameras:
+  - id: langenferner
+    name: { de: Cevedale, it: Cevedale, en: Cevedale }
+    text:
+      de: Die Gletscher rund um den Cevedale, ganz hinten im Martelltal.
+      it: I ghiacciai del Cevedale, in fondo alla Val Martello.
+      en: The glaciers around Mount Cevedale, at the far end of the Martell valley.
+    hoehe: 3300
+    blick: S
+  - id: trafoi
+    name: { de: Ortler, it: Ortles, en: Ortler }
+    text:
+      de: Die Gletscher am Ortler, gesehen von Trafoi.
+      it: I ghiacciai dell’Ortles, visti da Trafoi.
+      en: The glaciers of the Ortler, seen from Trafoi.
+    hoehe: 2090
+    blick: S
+  - id: tisenjoch
+    name: { de: Ötzi-Fundstelle, it: Luogo di Ötzi, en: Where Ötzi was found }
+    text:
+      de: Vom Tisenjoch zur Fundstelle des Mannes aus dem Eis, entdeckt 1991.
+      it: Dal Giogo di Tisa verso il luogo in cui nel 1991 fu trovato l’Uomo venuto dal ghiaccio.
+      en: From the Tisenjoch towards the spot where the Iceman was found in 1991.
+    hoehe: 3216
+    blick: W
+  - id: chavalatsch
+    name: { de: Piz Chavalatsch, it: Piz Chavalatsch, en: Piz Chavalatsch }
+    text:
+      de: Vom Piz Chavalatsch über dem Vinschgau zum Ortler.
+      it: Dal Piz Chavalatsch, sopra la Val Venosta, verso l’Ortles.
+      en: From Piz Chavalatsch above the Vinschgau valley to the Ortler.
+    hoehe: 2763
+    blick: SO
+  - id: weissbrunnferner
+    name: { de: Ultental, it: Val d’Ultimo, en: Ulten valley }
+    text:
+      de: Der Weißbrunnferner im Ultental, unserem Nachbartal.
+      it: Il ghiacciaio di Fontana Bianca in Val d’Ultimo, la valle accanto alla nostra.
+      en: The Weißbrunnferner glacier in the Ulten valley, right next to ours.
+    hoehe: 2955
+    blick: SW
+  - id: meran
+    name: { de: Meran, it: Merano, en: Merano }
+    text:
+      de: Meran, gesehen vom Marlinger Berg.
+      it: Merano, vista da Monte Marlengo.
+      en: Merano, seen from the Marlinger Berg.
+    hoehe: 780
+    blick: NO
+  - id: gantkofel
+    name: { de: Bozen, it: Bolzano, en: Bolzano }
+    text:
+      de: Vom Gantkofel über Bozen zu den Dolomiten.
+      it: Dal Macaion su Bolzano verso le Dolomiti.
+      en: From the Gantkofel across Bolzano to the Dolomites.
+    hoehe: 1866
+    blick: O
+  - id: rittnerhorn
+    name: { de: Dolomiten, it: Dolomiti, en: Dolomites }
+    text:
+      de: Vom Rittner Horn über das Grödnertal zur Sellagruppe.
+      it: Dal Corno del Renon sulla Val Gardena verso il Gruppo del Sella.
+      en: From the Rittner Horn across Val Gardena to the Sella group.
+    hoehe: 2260
+    blick: O
+
+lawinen:
+  text:
+    de: Der gemeinsame Lawinenbericht von Tirol, Südtirol und dem Trentino erscheint im Winter täglich um 17:00 Uhr und gilt bis zum nächsten Abend. Die Skala reicht von 1 (gering) bis 5 (sehr groß). Schon bei Stufe 3 (erheblich) kann eine einzelne Person an steilen Hängen eine Lawine auslösen.
+    it: Il bollettino valanghe comune di Tirolo, Alto Adige e Trentino esce d’inverno ogni giorno alle 17:00 e vale fino alla sera successiva. La scala va da 1 (debole) a 5 (molto forte). Già con il grado 3 (marcato) una sola persona può provocare una valanga sui pendii ripidi.
+    en: The joint avalanche report for Tyrol, South Tyrol and Trentino is published every day in winter at 17:00 and applies until the following evening. The scale runs from 1 (low) to 5 (very high). Even at level 3 (considerable), a single person can trigger an avalanche on steep slopes.
+  link:
+    titel:
+      de: Lawinenbericht der Euregio
+      it: Bollettino valanghe dell’Euregio
+      en: Euregio avalanche report
+    url: { de: "https://lawinen.report/", it: "https://valanghe.report/", en: "https://avalanche.report/" }
+
+links:
+  - titel:
+      de: Landeswetterdienst Südtirol
+      it: Servizio meteorologico Alto Adige
+      en: South Tyrol weather service
+    url: { de: "https://wetter.provinz.bz.it/de", it: "https://meteo.provincia.bz.it/it", en: "https://weather.province.bz.it/en" }
+  - titel:
+      de: Lawinenbericht der Euregio
+      it: Bollettino valanghe dell’Euregio
+      en: Euregio avalanche report
+    url: { de: "https://lawinen.report/", it: "https://valanghe.report/", en: "https://avalanche.report/" }

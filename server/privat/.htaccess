@@ -1,0 +1,3 @@
+# Dieser Ordner liegt außerhalb des DocumentRoot. Zeigt die Domain einmal auf den falschen Ordner,
+# bleibt trotzdem alles zu: Hier stehen auch Inhalte, die nur im Haus zu sehen sein sollen.
+Require all denied

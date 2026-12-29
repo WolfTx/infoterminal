@@ -1,0 +1,185 @@
+# Radtour: Etschradweg talauf von Goldrain über Göflan ins Marmordorf Laas und zurück
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Radroute 2 „Vinschgau–Bozen“ des Landes, dazu die Wege zum Bahnhof Goldrain und ins Dorf Laas (OpenStreetMap)
+
+id: radweg-laas
+art: rad
+typ: genuss
+reihe: 150
+
+titel:
+  de: Radweg ins Marmordorf Laas
+  it: In bici a Lasa, il paese del marmo
+  en: Cycle path to Laas, the marble village
+kurz:
+  de: Talaufwärts über Göflan und an der Etsch entlang nach Laas; zurück mit dem Rad oder der Bahn.
+  it: Si risale la valle per Covelano e lungo l’Adige fino a Lasa; ritorno in bici o in treno.
+  en: Up the valley via Göflan and along the Adige to Laas; back by bike or by train.
+text:
+  de: |-
+    Vom Bahnhof Goldrain führt der Radweg talaufwärts über Göflan und dann an der Etsch entlang nach Laas. Bis dorthin sind es gut elf Kilometer mit rund 200 Höhenmetern, meist auf Asphalt. Zwischen Göflan und Laas fahren Sie rund drei Kilometer auf feinem Schotter.
+
+    Laas ist für seinen weißen Marmor bekannt. Im Dorf sind sogar Gehsteige damit gepflastert, und die Pfarrkirche hat eine Apsis aus weißem Marmor, die aus dem 12. Jahrhundert stammt.
+
+    Zurück rollen Sie auf demselben Weg, oder Sie nehmen die Vinschger Bahn: Sie braucht von Laas nach Goldrain etwa 18 Minuten.
+  it: |-
+    Dalla stazione di Coldrano la ciclabile risale la valle passando per Covelano e segue poi l’Adige fino a Lasa. Sono poco più di undici chilometri con circa 200 metri di dislivello, per lo più su asfalto; tra Covelano e Lasa ci sono circa tre chilometri di ghiaia fine.
+
+    Lasa è nota per il suo marmo bianco. In paese perfino alcuni marciapiedi sono lastricati di marmo, e la chiesa parrocchiale ha un’abside in marmo bianco del XII secolo.
+
+    Si torna per la stessa via oppure con il treno della Val Venosta, che da Lasa a Coldrano impiega circa 18 minuti.
+  en: |-
+    From Goldrain station the cycle path heads up the valley via Göflan and then follows the Adige to Laas. It is just over eleven kilometres with around 200 metres of climbing, mostly on asphalt. Between Göflan and Laas there are about three kilometres of fine gravel.
+
+    Laas is known for its white marble. Some of the village pavements are even laid with it, and the parish church has a white marble apse from the 12th century.
+
+    Ride back the same way, or catch the Vinschgau railway, which takes about 18 minutes from Laas to Goldrain.
+
+schwierigkeit: leicht
+dauerMinuten: 105
+laengeKm: 22.5
+aufstieg: 210
+abstieg: 210
+hoechsterPunkt: 870
+tiefsterPunkt: 660
+rundweg: false
+saison:
+  von: 3
+  bis: 11
+  text:
+    de: Etwa März bis November
+    it: Da marzo a novembre circa
+    en: Roughly March to November
+
+start:
+  name:
+    de: Bahnhof Goldrain
+    it: Stazione di Coldrano
+    en: Goldrain station
+  lat: 46.61879
+  lon: 10.82131
+  hoehe: 660
+  haltestelle:
+    name: { de: "Goldrain, Bahnhof", it: "Coldrano, Stazione", en: "Goldrain, Bahnhof" }
+    linien: ["250", "262"]
+    gehminuten: 0
+    halt: goldrain
+  vomHotel:
+    de: Rund 10 km talauswärts. Der Bus 262 braucht ab der Haltestelle Gand etwa 18 Minuten; Fahrräder nimmt er meist nicht mit, E-Bikes gar nicht.
+    it: Circa 10 km verso l’imbocco della valle. L’autobus 262 impiega circa 18 minuti dalla fermata Gand; di solito non trasporta biciclette, e in nessun caso e-bike.
+    en: About 10 km down the valley. Bus 262 takes about 18 minutes from the Gand stop; it does not usually carry bicycles, and never carries e-bikes.
+
+wegpunkte:
+  - name: { de: Göflan, it: Covelano, en: Göflan }
+    lat: 46.62076
+    lon: 10.7648
+    hoehe: 720
+  - name: { de: Fischteich Brugg, it: Laghetto di Brugg, en: Brugg fish pond }
+    lat: 46.61171
+    lon: 10.72892
+    hoehe: 815
+  - name: { de: Laas, it: Lasa, en: Laas }
+    lat: 46.61707
+    lon: 10.69869
+    hoehe: 870
+
+wegnummern: ["2"]
+
+einkehr:
+  - name: { de: Fischerstube am Fischteich Brugg, it: Fischerstube al Laghetto di Brugg, en: Fischerstube at the Brugg fish pond }
+    text:
+      de: Direkt am Radweg zwischen Göflan und Laas. Geöffnet von April bis Oktober, freitags Ruhetag (Stand 2026).
+      it: Direttamente sulla ciclabile tra Covelano e Lasa. Aperto da aprile a ottobre, chiuso il venerdì (aggiornato al 2026).
+      en: Right beside the cycle path between Göflan and Laas. Open April to October, closed on Fridays (as of 2026).
+    kontakt:
+      telefon: "+39 388 9580377"
+      adresse: { de: "Brugg 10, Schlanders", it: "Brugg 10, Silandro", en: "Brugg 10, Schlanders" }
+    lat: 46.61171
+    lon: 10.72892
+  - name: { de: "Gasthof zur Sonne, Laas", it: "Gasthof zur Sonne, Lasa", en: "Gasthof zur Sonne, Laas" }
+    text:
+      de: Im alten Dorfkern, mit Vinschger Gerichten. Sonntags Ruhetag (Stand 2026).
+      it: Nel centro storico del paese, con piatti tipici venostani. Chiuso la domenica (aggiornato al 2026).
+      en: In the old village centre, serving local Vinschgau dishes. Closed on Sundays (as of 2026).
+    kontakt:
+      telefon: "+39 0473 626523"
+      email: info@sonnelaas.com
+      web: { de: "https://sonnelaas.com", it: "https://sonnelaas.com/it/", en: "https://sonnelaas.com" }
+      adresse: { de: "Vinschgauerstraße 24, Laas", it: "Via Val Venosta 24, Lasa", en: "Vinschgauerstraße 24, Laas" }
+    lat: 46.61663
+    lon: 10.7005
+
+hinweise:
+  - de: "Gesperrt vom 30. November 2026 bis 13. Februar 2027: der Radweg zwischen Vetzan und Goldrain. Dort wird eine Radbrücke gebaut."
+    it: "Dal 30 novembre 2026 al 13 febbraio 2027 la ciclabile è chiusa tra Vezzano e Coldrano: si sta costruendo un ponte ciclabile."
+    en: "Closed from 30 November 2026 to 13 February 2027: the cycle path between Vetzan and Goldrain, where a cycle bridge is being built."
+    gueltig: { von: "2026-11-30", bis: "2027-02-13" }
+  - de: "Rad in der Bahn: Auch mit Guest Pass brauchen Sie eine Tageskarte für das Rad; sie kostet 7,50 € (Stand Dezember 2026). Plätze lassen sich nicht reservieren. Ist der Zug voll, kann das Personal Fahrräder ablehnen."
+    it: "Bici in treno: anche con il Guest Pass serve un biglietto giornaliero per la bicicletta, che costa 7,50 € (prezzo aggiornato a dicembre 2026). Non è possibile prenotare il posto. Se il treno è pieno, il personale può rifiutare le biciclette."
+    en: "Bikes on the train: even with the Guest Pass you need a day ticket for the bike, which costs €7.50 (as of December 2026). Spaces cannot be reserved, and staff may refuse bicycles when the train is full."
+  - gueltig: { bis: "2027-03-20" }
+    de: Der Ersatzbus B250 nimmt keine Räder mit.
+    it: L’autobus sostitutivo B250 non trasporta biciclette.
+    en: The B250 rail replacement bus does not carry bicycles.
+  - de: "Ohne eigenes Rad: An den Bahnhöfen Latsch und Schlanders verleiht Papin Rent a Bike Räder und E-Bikes, in der Radsaison 2026 täglich. Telefon +39 0474 913450."
+    it: "Per chi non ha la bici: alle stazioni di Laces e Silandro Papin Rent a Bike noleggia biciclette ed e-bike, nella stagione 2026 tutti i giorni. Telefono +39 0474 913450."
+    en: "No bike of your own? At Latsch and Schlanders stations, Papin Rent a Bike hires out bikes and e-bikes, daily in the 2026 season. Phone +39 0474 913450."
+  - gueltig: { bis: "2027-04-17" }
+    de: "Radbus BikeLiner Meran–Mals: 2026 fuhr er vom 18. April bis 4. Oktober, auch mit E-Bikes. Einsteigen konnte man nur in Meran und Mals, unterwegs nur aussteigen. Termine für 2027 waren im Dezember 2026 noch nicht veröffentlicht."
+    it: "Bus per ciclisti BikeLiner Merano–Malles: nel 2026 ha circolato dal 18 aprile al 4 ottobre, anche con e-bike a bordo. Si saliva solo a Merano e a Malles; alle fermate intermedie si poteva solo scendere. A dicembre 2026 le date per il 2027 non erano ancora state pubblicate."
+    en: "BikeLiner bus Merano–Mals: in 2026 it ran from 18 April to 4 October and also carried e-bikes. You could board only in Merano and Mals; stops along the way were for getting off only. As of December 2026, dates for 2027 had not yet been published."
+
+bild: marmor-laas
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Radroute 2 „Vinschgau–Bozen“ (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:intermunicipalcyclingroutes:routes-cyclewaysintermunicipalpaths.189456
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Anschlüsse in Goldrain und Laas, Belag)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhen)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Landesverkehrsmeldezentrale Südtirol, Meldung vom 23.12.2026 zur Radroute
+    url: https://verkehr.provinz.bz.it
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Nationalpark Stilfserjoch, Laas (Marmor, Gehsteige, Pfarrkirche)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/erlebnisorte-in-der-nationalpark-region/laas.html
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan 250 Meran–Mals (gültig bis 20.3.2027)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan B250 Ersatzbus (gültig bis 20.3.2027)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/B250_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Südtirol Guest Pass, Fragen zur Fahrradmitnahme
+    url: https://guestpass.suedtirol.info/de
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrradmitnahme
+    url: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung/fahrradmitnahme
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, BikeLiner 2026
+    url: https://www.suedtirolmobil.info/en/news/details/discover-the-vinschgau-venosta-valley-by-bike
+    abgerufen: "2026-12-23"
+  - name: Papin Sport, Faltblatt Radweg Vinschgau 2026 (Verleih, Rückgabe, Streckenlänge)
+    url: https://www.papinsport.com/wp-content/uploads/2026/05/Faltblatt_Radweg_Vinschgau_26-DRUCK.pdf
+    abgerufen: "2026-12-23"
+  - name: Marmorplus, Laas (Gehsteige aus Marmor)
+    url: https://www.marmorplus.it/
+    abgerufen: "2026-12-23"
+  - name: IDM Südtirol, Fischerstube am Fischteich Brugg
+    url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoib99713628bc97d09ee6fc59264d3ed24.fischerteich-brugg.allitz
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026 (Öffnungszeit und Ruhetage)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Gasthof zur Sonne, Laas
+    url: https://sonnelaas.com/
+    abgerufen: "2026-12-23"

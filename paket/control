@@ -1,0 +1,19 @@
+Package: infoterminal
+Version: @VERSION@
+Architecture: all
+Maintainer: T-Wolf.it <digitalwerkstatt@t-wolf.it>
+Installed-Size: @GROESSE@
+Section: web
+Priority: optional
+Homepage: https://t-wolf.it
+Depends: php-cli (>= 2:8.1), php-curl, php-mbstring, python3 (>= 3.11), python3-pil, iproute2
+Recommends: chromium | google-chrome-stable | chromium-browser | brave-browser | microsoft-edge-stable
+Suggests: cec-utils, dnsmasq-base, mesa-va-drivers, network-manager, x11-xserver-utils
+Description: Infoterminal
+ Zeigt den Gästen auf einem großen Bildschirm mit Touch das Wichtigste aus Haus
+ und Tal: Wetter, Busse, Veranstaltungen, Touren und Webcams. Über
+ QR-Codes nehmen sie die Seiten aufs Handy mit.
+ .
+ Zum Vorführen auf jedem PC genügt der Eintrag im Startmenü oder der Befehl
+ "infoterminal start". Ein eigenes Gerät für die Empfangshalle richtet der
+ Befehl "sudo infoterminal kiosk-einrichten" ein.

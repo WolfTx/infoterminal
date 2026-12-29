@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Nachgestellter Browser: merkt sich seinen Aufruf und startet wie ein echter einen weiteren
+Prozess, den er am Ende mitnimmt. NACHBAU_ENDE = Rückgabewert nach NACHBAU_DAUER Sekunden."""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+if "--version" in sys.argv:
+    print("Chromium 156.0.8078.159 built on nowhere")
+    sys.exit(0)
+helper = subprocess.Popen(["sleep", "300"])
+
+
+def end(*_: object) -> None:
+    helper.kill()
+    sys.exit(0)
+
+
+signal.signal(signal.SIGTERM, end)
+folder = Path(os.environ["INFOTERMINAL_DATEN"])
+with (folder / "test-browser.jsonl").open("a") as file:
+    file.write(json.dumps({"pid": os.getpid(), "helfer": helper.pid, "aufruf": sys.argv[1:]}) + "\n")
+if "NACHBAU_ENDE" in os.environ:
+    time.sleep(float(os.environ.get("NACHBAU_DAUER", "0.2")))
+    print("nachgestellte Meldung", flush=True)
+    sys.exit(int(os.environ["NACHBAU_ENDE"]))
+while True:
+    signal.pause()

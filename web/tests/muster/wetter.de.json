@@ -1,0 +1,447 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "Open Data Hub Südtirol",
+   "url": "https://opendatahub.com",
+   "lizenz": "CC0"
+  },
+  {
+   "name": "Landeswetterdienst Südtirol",
+   "url": "https://wetter.provinz.bz.it",
+   "lizenz": "CC BY"
+  },
+  {
+   "name": "Lawinenwarndienst der Autonomen Provinz Bozen",
+   "url": "https://lawinen.report",
+   "lizenz": "CC BY"
+  }
+ ],
+ "daten": {
+  "jetzt": {
+   "station": "Hintermartell",
+   "hoehe": 1720,
+   "gemessen": "2026-12-23T11:40:00+01:00",
+   "temperatur": -0.7,
+   "feuchte": 77,
+   "windKmh": 9.4,
+   "boeenKmh": 15.5,
+   "windRichtung": "S",
+   "niederschlagMm": 0,
+   "schneehoeheCm": null
+  },
+  "tage": [
+   {
+    "datum": "2026-12-23",
+    "min": -3,
+    "max": 3,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 5,
+    "niederschlagMm": 0,
+    "sonnenstunden": 4
+   },
+   {
+    "datum": "2026-12-24",
+    "min": -1,
+    "max": 6,
+    "code": "j",
+    "beschreibung": "Bedeckt, leichter Regen",
+    "regenProzent": 60,
+    "niederschlagMm": 2,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-25",
+    "min": 3,
+    "max": 9,
+    "code": "f",
+    "beschreibung": "Wolkig, mäßiger Regen",
+    "regenProzent": 80,
+    "niederschlagMm": 14,
+    "sonnenstunden": 1
+   },
+   {
+    "datum": "2026-12-26",
+    "min": 3,
+    "max": 9,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 20,
+    "niederschlagMm": 0,
+    "sonnenstunden": 6
+   },
+   {
+    "datum": "2026-12-27",
+    "min": 0,
+    "max": 6,
+    "code": "q",
+    "beschreibung": "Wolkig, Schneeregen",
+    "regenProzent": 25,
+    "niederschlagMm": 3,
+    "sonnenstunden": 6
+   }
+  ],
+  "stunden": [
+   {
+    "zeit": "2026-12-23T12:00:00+01:00",
+    "temperatur": 0,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T15:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T18:00:00+01:00",
+    "temperatur": 1,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-23T21:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T00:00:00+01:00",
+    "temperatur": 0,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T03:00:00+01:00",
+    "temperatur": -1,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T06:00:00+01:00",
+    "temperatur": -1,
+    "code": "d",
+    "beschreibung": "Stark bewölkt",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T09:00:00+01:00",
+    "temperatur": 0,
+    "code": "n",
+    "beschreibung": "Bedeckt, leichter Schneefall",
+    "regenProzent": 50,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-24T12:00:00+01:00",
+    "temperatur": 2,
+    "code": "d",
+    "beschreibung": "Stark bewölkt",
+    "regenProzent": 50,
+    "niederschlagMm": 0.3
+   },
+   {
+    "zeit": "2026-12-24T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Bedeckt",
+    "regenProzent": 35,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-24T18:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Bedeckt, leichter Regen",
+    "regenProzent": 55,
+    "niederschlagMm": 0.2
+   },
+   {
+    "zeit": "2026-12-24T21:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Bedeckt, leichter Regen",
+    "regenProzent": 55,
+    "niederschlagMm": 0.5
+   },
+   {
+    "zeit": "2026-12-25T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Bedeckt, leichter Regen",
+    "regenProzent": 60,
+    "niederschlagMm": 0.9
+   },
+   {
+    "zeit": "2026-12-25T03:00:00+01:00",
+    "temperatur": 4,
+    "code": "j",
+    "beschreibung": "Bedeckt, leichter Regen",
+    "regenProzent": 60,
+    "niederschlagMm": 1.1
+   },
+   {
+    "zeit": "2026-12-25T06:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Bedeckt, mäßiger Regen",
+    "regenProzent": 60,
+    "niederschlagMm": 2.2
+   },
+   {
+    "zeit": "2026-12-25T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "h",
+    "beschreibung": "Bedeckt, mäßiger Regen",
+    "regenProzent": 75,
+    "niederschlagMm": 3.5
+   },
+   {
+    "zeit": "2026-12-25T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "h",
+    "beschreibung": "Bedeckt, mäßiger Regen",
+    "regenProzent": 80,
+    "niederschlagMm": 3.6
+   },
+   {
+    "zeit": "2026-12-25T15:00:00+01:00",
+    "temperatur": 8,
+    "code": "h",
+    "beschreibung": "Bedeckt, mäßiger Regen",
+    "regenProzent": 75,
+    "niederschlagMm": 2.5
+   },
+   {
+    "zeit": "2026-12-25T18:00:00+01:00",
+    "temperatur": 7,
+    "code": "f",
+    "beschreibung": "Wolkig, mäßiger Regen",
+    "regenProzent": 45,
+    "niederschlagMm": 0.8
+   },
+   {
+    "zeit": "2026-12-25T21:00:00+01:00",
+    "temperatur": 6,
+    "code": "d",
+    "beschreibung": "Stark bewölkt",
+    "regenProzent": 30,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T00:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Bedeckt",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T03:00:00+01:00",
+    "temperatur": 5,
+    "code": "e",
+    "beschreibung": "Bedeckt",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T06:00:00+01:00",
+    "temperatur": 5,
+    "code": "d",
+    "beschreibung": "Stark bewölkt",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T09:00:00+01:00",
+    "temperatur": 4,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T12:00:00+01:00",
+    "temperatur": 6,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T15:00:00+01:00",
+    "temperatur": 7,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T18:00:00+01:00",
+    "temperatur": 6,
+    "code": "a",
+    "beschreibung": "Wolkenlos",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-26T21:00:00+01:00",
+    "temperatur": 5,
+    "code": "a",
+    "beschreibung": "Wolkenlos",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T00:00:00+01:00",
+    "temperatur": 4,
+    "code": "a",
+    "beschreibung": "Wolkenlos",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T03:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Wolkenlos",
+    "regenProzent": 0,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T06:00:00+01:00",
+    "temperatur": 3,
+    "code": "a",
+    "beschreibung": "Wolkenlos",
+    "regenProzent": 5,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T09:00:00+01:00",
+    "temperatur": 3,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 15,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T12:00:00+01:00",
+    "temperatur": 4,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 25,
+    "niederschlagMm": 0
+   },
+   {
+    "zeit": "2026-12-27T15:00:00+01:00",
+    "temperatur": 5,
+    "code": "q",
+    "beschreibung": "Wolkig, Schneeregen",
+    "regenProzent": 25,
+    "niederschlagMm": 1.3
+   },
+   {
+    "zeit": "2026-12-27T18:00:00+01:00",
+    "temperatur": 3,
+    "code": "l",
+    "beschreibung": "Wolkig, leichter Schneefall",
+    "regenProzent": 20,
+    "niederschlagMm": 1.5
+   },
+   {
+    "zeit": "2026-12-27T21:00:00+01:00",
+    "temperatur": 2,
+    "code": "c",
+    "beschreibung": "Wolkig",
+    "regenProzent": 25,
+    "niederschlagMm": 0.4
+   },
+   {
+    "zeit": "2026-12-28T00:00:00+01:00",
+    "temperatur": 1,
+    "code": "b",
+    "beschreibung": "Heiter",
+    "regenProzent": 20,
+    "niederschlagMm": 0
+   }
+  ],
+  "land": {
+   "ausgegeben": "2026-12-23T11:00:00+01:00",
+   "titel": "Sonne und Wolken",
+   "text": "Zunächst scheint die Sonne. Im Tagesverlauf ziehen von Westen her einige dichtere Wolkenfelder durch, am dichtesten sind sie entlang der Grenze zu Nordtirol.",
+   "lage": "Die Höhenströmung dreht auf Nord und in der Höhe werden die Luftmassen wieder feuchter.",
+   "temperaturen": "Die Temperaturen erreichen Höchstwerte von 1° in Sterzing bis 8° in Bozen.",
+   "tendenzTitel": "Samstag sonnig",
+   "tendenz": "Am Christtag bleibt es vor allem in der Nordhälfte Südtirols unbeständig mit Regen und Schneefall. Am ergiebigsten fallen die Niederschläge im Ahrntal aus. Die Schneefallgrenze steigt auf 1300 bis 2000 m. Im Süden zeigt sich mit Nordföhn zeitweise die Sonne.\nAm Stephanstag lockern morgendliche Restwolken auf und im ganzen Land scheint die Sonne.\nIm Laufe des Sonntags ziehen voraussichtlich einige Wolkenfelder durch, dichter sind sie in den nördlichen Landesteilen.\nDer Montag bringt eine Freundliche Mischung aus Sonne und Wolken."
+  },
+  "berge": [
+   {
+    "datum": "2026-12-23",
+    "titel": "Sonne und Wolken",
+    "text": "Im Tagesverlauf ziehen einige Wolkenfelder durch. Am dichtesten sind sie am Alpenhauptkamm und dort sind auch ein paar Schneeflocken möglich.",
+    "temp1000": 3,
+    "temp2000": -3,
+    "temp3000": -8,
+    "temp4000": -14,
+    "nullgrad": 1600,
+    "schneefallgrenze": null,
+    "wind": "schwach aus Nord",
+    "sonnenaufgang": "07:56",
+    "sonnenuntergang": "16:33"
+   },
+   {
+    "datum": "2026-12-24",
+    "titel": "Teils stürmischer Wind",
+    "text": "Auf den Bergen entlang des Hauptkamms schneit es von der Früh weg zeitweise leicht. Am Nachmittag setzt kräftiger Schneefall ein, mit Schwerpunkt in den Zillertaler Alpen. In den südlichen Gebirgsgruppen ist es aufgelockert bewölkt. In der zweiten Tageshälfte ziehen auch dort Schneeschauer durch. Es weht teils stürmischer Nordwestwind.",
+    "temp1000": 5,
+    "temp2000": 0,
+    "temp3000": -7,
+    "temp4000": -12,
+    "nullgrad": 2100,
+    "schneefallgrenze": null,
+    "wind": "stürmisch aus Nordwest",
+    "sonnenaufgang": "07:57",
+    "sonnenuntergang": "16:33"
+   }
+  ],
+  "lawinen": {
+   "hoechste": 3,
+   "stufen": [
+    {
+     "stufe": 2,
+     "von": null,
+     "bis": "waldgrenze"
+    },
+    {
+     "stufe": 3,
+     "von": "waldgrenze",
+     "bis": null
+    }
+   ],
+   "gebiet": "Ortlergruppe",
+   "ueberschrift": "Schwachschichten im Altschnee können weiterhin von einzelnen Wintersportlern leicht ausgelöst werden.",
+   "text": "Lawinen können schon von einzelnen Wintersportlern ausgelöst werden. Die Gefahrenstellen liegen an steilen West-, Nord- und Osthängen oberhalb der Waldgrenze, dies auch an steilen Südhängen oberhalb von rund 2400 m. Lawinen können in bodennahen Schichten anreißen und vor allem in windgeschützten Lagen vereinzelt groß werden. Die Gefahrenstellen sind recht häufig und schwer zu erkennen. Solche Gefahrenstellen nehmen mit der Höhe zu. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin. Fernauslösungen sind möglich.\nZudem sind einzelne Gleitschneelawinen möglich. Dies an steilen Grashängen unterhalb von rund 2400 m in den schneereichen Gebieten.",
+   "probleme": [
+    "Altschnee"
+   ],
+   "gueltigVon": "2026-12-22T17:00:00+01:00",
+   "gueltigBis": "2026-12-23T17:00:00+01:00"
+  }
+ }
+}

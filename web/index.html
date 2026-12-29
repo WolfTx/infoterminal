@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="robots" content="noindex" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>%HAUS_NAME%</title>
+    <link rel="icon" href="/logo/symbol.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/schriften/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Der feste Inhalt steht da, bis das Programm übernimmt, in zu alten Browsern auf Dauer. Er
+         kommt erst nach einer Sekunde: Auf schnellem Netz soll nichts aufblitzen. */
+      body {
+        margin: 0;
+        background: #f6f5f1;
+      }
+      .erst {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 0.75rem 1.125rem;
+        color: #171717;
+        font: 1.0625rem/1.5 system-ui, sans-serif;
+        animation: erst 0.3s 1s backwards;
+      }
+      @keyframes erst {
+        from {
+          opacity: 0;
+        }
+      }
+      .erst p {
+        margin: 1rem 0;
+      }
+      .erst a {
+        display: inline-block;
+        padding: 0.6rem 0;
+        color: #2b4fa3;
+      }
+      /* Die Einheit gibt es ab Safari 16.4 und Chrome 111, dort läuft auch das Programm. */
+      @supports (width: 1rlh) {
+        .zu-alt {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <main class="erst">
+        <img src="/logo/haus.svg" alt="" width="120" height="60" />
+        <p>
+          <strong>%HAUS_NAME%</strong><br />
+          <a href="tel:%HAUS_TELEFON_LINK%">%HAUS_TELEFON%</a><br />
+          <a href="%HAUS_WEB%">%HAUS_WEB_KURZ%</a>
+        </p>
+        <div class="zu-alt">
+          <p lang="de">Ihr Browser ist zu alt für diese Seite. Fragen Sie bitte an der Rezeption, oder rufen Sie uns an.</p>
+          <p lang="it">Il Suo browser è troppo vecchio per questa pagina. Si rivolga alla reception oppure ci telefoni.</p>
+          <p lang="en">Your browser is too old for this page. Please ask at reception or give us a call.</p>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/handy/main.ts"></script>
+  </body>
+</html>

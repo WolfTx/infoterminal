@@ -1,0 +1,75 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Infoterminal
+Upstream-Contact: T-Wolf.it <digitalwerkstatt@t-wolf.it>
+Comment: Woher Fotos, Karten, Touren und Live-Daten stammen, steht auch auf der Seite "Quellen"
+ des Infoterminals.
+
+Files: *
+Copyright: 2026 T-Wolf.it
+License: Alle-Rechte-vorbehalten
+ Weitergabe und Benutzung nur nach Vereinbarung mit T-Wolf.it.
+
+Files: usr/share/infoterminal/dist/oeffentlich/assets/*
+Copyright: 2026 T-Wolf.it und die Urheber der eingebauten Bibliotheken
+License: siehe-Lizenztexte
+ Die Bibliotheken und ihre Lizenzen stehen in
+ /usr/share/infoterminal/dist/oeffentlich/lizenzen.txt.
+
+Files: usr/share/infoterminal/dist/oeffentlich/schriften/*
+ usr/share/infoterminal/dist/oeffentlich/karten/schrift/*
+Copyright: 2020 The Inter Project Authors
+ 2017 The Playfair Display Project Authors
+ 2022 The Noto Project Authors
+License: OFL-1.1
+ Der Lizenztext liegt neben den Schriften.
+
+Files: usr/share/infoterminal/dist/oeffentlich/bilder/*
+Copyright: die Urheber, die bei jedem Bild stehen
+License: je-Bild
+ Urheber, Lizenz und Fundstelle jedes Bilds stehen unter "bilder" in
+ /usr/share/infoterminal/dist/oeffentlich/inhalte/de.json.
+
+Files: usr/share/infoterminal/geraet/beispielbilder/*
+Copyright: 2021 Whgler (sommer: Zufrittsee 2021a.jpg, 2021c.jpg, 2021d.jpg)
+ Syrio (winter: Lago di Valle invernale 01.jpg, 03.jpg)
+Comment: Von Wikimedia Commons, zugeschnitten und verkleinert
+License: CC-BY-SA-4.0
+ https://creativecommons.org/licenses/by-sa/4.0/deed.de
+
+Files: usr/share/infoterminal/dist/oeffentlich/karten/region.pmtiles
+ usr/share/infoterminal/dist/oeffentlich/karten/punkte.json
+Copyright: OpenStreetMap contributors
+Comment: Aufbereitet von Protomaps, https://protomaps.com
+License: ODbL-1.0
+
+Files: usr/share/infoterminal/dist/oeffentlich/karten/gelaende.pmtiles
+ usr/share/infoterminal/dist/oeffentlich/karten/hoehenlinien.pmtiles
+Copyright: die in der Lizenz genannten Stellen
+License: Terrain-Tiles
+
+Files: usr/share/infoterminal/dist/oeffentlich/karten/touren/*
+Copyright: OpenStreetMap contributors
+ die in der Lizenz der Terrain Tiles genannten Stellen
+Comment: Standbilder der Karte, gezeichnet aus den Dateien darüber
+License: ODbL-1.0 and Terrain-Tiles
+
+Files: usr/share/infoterminal/dist/oeffentlich/touren/*
+Copyright: OpenStreetMap contributors
+ Autonome Provinz Bozen - Südtirol
+Comment: Die Wege stammen aus dem Wege- und Radnetz des Landes (Open Data Hub Südtirol, CC0 1.0), einzelne
+ Stücke und Touren aus OpenStreetMap; jede GPX-Datei nennt ihre Quellen. Die Höhen stammen aus dem
+ Geländemodell des Landes (CC0 1.0).
+License: ODbL-1.0
+
+License: ODbL-1.0
+ Open Data Commons Open Database License 1.0:
+ https://opendatacommons.org/licenses/odbl/1-0/
+ .
+ Angaben zu OpenStreetMap: https://www.openstreetmap.org/copyright
+
+License: Terrain-Tiles
+ Aus den Terrain Tiles (AWS Open Data), https://registry.opendata.aws/terrain-tiles/:
+ .
+ Europe terrain data produced using Copernicus data and information funded by the European Union
+ - EU-DEM layers; Austria terrain data © offene Daten Österreichs - Digitales Geländemodell (DGM)
+ Österreich; GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.

@@ -1,0 +1,151 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "südtirolmobil",
+   "url": "https://www.suedtirolmobil.info/de"
+  }
+ ],
+ "daten": {
+  "halt": "goldrain",
+  "name": "Bahnhof Goldrain",
+  "abfahrten": [
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Meran Express",
+    "geplant": "2026-12-23T11:50:00+01:00",
+    "erwartet": "2026-12-23T11:50:30+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martell Dorf",
+    "geplant": "2026-12-23T12:08:00+01:00",
+    "erwartet": "2026-12-23T12:08:54+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Mals Express",
+    "geplant": "2026-12-23T12:08:00+01:00",
+    "erwartet": "2026-12-23T12:18:00+01:00",
+    "verspaetung": 10,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Meran Express",
+    "geplant": "2026-12-23T12:20:00+01:00",
+    "erwartet": "2026-12-23T12:21:30+01:00",
+    "verspaetung": 1,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "250",
+    "art": "bahn",
+    "ziel": "Meran",
+    "geplant": "2026-12-23T12:25:00+01:00",
+    "erwartet": "2026-12-23T12:25:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": "1"
+   },
+   {
+    "linie": "250",
+    "art": "bahn",
+    "ziel": "Mals",
+    "geplant": "2026-12-23T12:33:00+01:00",
+    "erwartet": "2026-12-23T12:33:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": "1"
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Mals Express",
+    "geplant": "2026-12-23T12:38:00+01:00",
+    "erwartet": "2026-12-23T12:39:00+01:00",
+    "verspaetung": 1,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Schlanders",
+    "geplant": "2026-12-23T12:49:00+01:00",
+    "erwartet": "2026-12-23T12:49:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Meran Express",
+    "geplant": "2026-12-23T12:50:00+01:00",
+    "erwartet": "2026-12-23T12:50:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Mals Express",
+    "geplant": "2026-12-23T13:08:00+01:00",
+    "erwartet": "2026-12-23T13:08:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "262",
+    "art": "bus",
+    "ziel": "Martell Dorf",
+    "geplant": "2026-12-23T13:20:00+01:00",
+    "erwartet": "2026-12-23T13:20:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": true,
+    "faelltAus": false,
+    "steig": null
+   },
+   {
+    "linie": "B250",
+    "art": "bus",
+    "ziel": "Meran Express",
+    "geplant": "2026-12-23T13:20:00+01:00",
+    "erwartet": "2026-12-23T13:20:00+01:00",
+    "verspaetung": 0,
+    "echtzeit": false,
+    "faelltAus": false,
+    "steig": null
+   }
+  ],
+  "meldungen": [
+   "Züge verkehren zwischen Meran und Mals im Stundentakt – direkt und umsteigefrei."
+  ]
+ }
+}

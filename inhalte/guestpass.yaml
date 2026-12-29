@@ -1,0 +1,484 @@
+# Vinschgau Guest Pass: digitale Gästekarte für Bus, Bahn und Erlebnisse im Vinschgau
+#
+# Schema: web/scripts/content-schema.mjs
+# Zweimal im Jahr pflegen: Für den Winter (ab 1. Dezember) und für den Sommer (ab April) erscheint
+# auf vinschgau.net ein neuer Flyer. Die Extras stehen unter „saisonen“; außerhalb der Daten „von“
+# und „bis“ zeigt das Terminal sie nicht. Der Flyer selbst steht als Link unter „links“ und
+# verschwindet nach dem letzten Angebot („gueltig“): Titel, die drei Adressen und das Datum
+# austauschen, die Adressen auch unter „quellen“.
+
+titel:
+  de: Vinschgau Guest Pass
+  it: Val Venosta Guest Pass
+  en: Vinschgau Guest Pass
+
+# Steht groß voran. „Regionalzug“, weil Fernzüge nicht dabei sind.
+kurz:
+  de: Bus und Regionalzug in ganz Südtirol inklusive
+  it: Autobus e treni regionali inclusi in tutto l’Alto Adige
+  en: Buses and regional trains included throughout South Tyrol
+
+einleitung:
+  de: |-
+    Der Vinschgau Guest Pass ist eine digitale Gästekarte für alle, die in einem teilnehmenden Betrieb übernachten. Damit fahren Sie ohne weitere Fahrkarte. Dazu kommen einige kostenlose Erlebnisse und Ermäßigungen im Vinschgau.
+
+    Der Pass kostet nichts und gilt für die Dauer Ihres Aufenthalts. Ob und wie Sie ihn bekommen, sagt Ihnen die Rezeption.
+  it: |-
+    Il Val Venosta Guest Pass è una carta ospiti digitale per chi pernotta in una struttura aderente. Con il pass viaggia senza acquistare altri biglietti. Sono comprese anche alcune attività gratuite e alcune riduzioni in Val Venosta.
+
+    Il pass è gratuito e vale per tutto il soggiorno. Alla reception Le diranno se e come può riceverlo.
+  en: |-
+    The Vinschgau Guest Pass is a digital guest card for everyone staying with a participating host. It lets you travel without buying a ticket and also includes some free activities and discounts in the Vinschgau valley.
+
+    The pass is free and valid for the length of your stay. Reception can tell you whether you can get one, and how.
+
+gueltigkeit:
+  - symbol: bus
+    titel:
+      de: Busse
+      it: Autobus
+      en: Buses
+    text:
+      de: Stadt-, Regional- und Skibusse sowie der Rufbus (CallBus) von südtirolmobil, in ganz Südtirol. Ab Gand fährt die Linie 262 nach Goldrain und Schlanders.
+      it: Autobus urbani e regionali, skibus e autobus a chiamata (CallBus) di altoadigemobilità, in tutto l’Alto Adige. Dalla fermata Gand parte la linea 262 per Coldrano e Silandro.
+      en: City, regional and ski buses as well as the on-demand CallBus run by südtirolmobil, throughout South Tyrol. From Gand, bus 262 goes to Goldrain and Schlanders.
+    stand: belegt
+
+  - symbol: train-front
+    titel:
+      de: Regionalzüge
+      it: Treni regionali
+      en: Regional trains
+    text:
+      de: Alle Regionalzüge (R, RV, RE) in Südtirol und bis Trient, auch die Vinschger Bahn von Meran nach Mals, dazu Ersatzbusse.
+      it: Tutti i treni regionali (R, RV, RE) in Alto Adige e fino a Trento, compresi la ferrovia della Val Venosta tra Merano e Malles e gli autobus sostitutivi.
+      en: All regional trains (R, RV, RE) in South Tyrol and as far as Trento, including the Vinschgau railway between Merano and Mals, as well as rail replacement buses.
+    stand: belegt
+
+  - symbol: cable-car
+    titel:
+      de: Seilbahnen des Nahverkehrs
+      it: Funivie del trasporto pubblico
+      en: Public transport cable cars
+    text:
+      de: "Rund um Bozen und Meran: Rittner Seilbahn und Rittner Bahn, Mendelbahn sowie die Seilbahnen nach Kohlern, Vöran und Mölten."
+      it: "Nei dintorni di Bolzano e Merano: funivia e trenino del Renon, funicolare della Mendola e le funivie del Colle, di Verano e di Meltina."
+      en: "Around Bolzano and Merano: the Ritten cable car and narrow-gauge railway, the Mendel funicular and the cable cars to Kohlern, Vöran and Mölten."
+    stand: belegt
+
+  - symbol: calendar-days
+    titel:
+      de: Vom Anreise- bis zum Abreisetag
+      it: Dal giorno di arrivo a quello di partenza
+      en: From arrival day to departure day
+    text:
+      de: Der Pass gilt, sobald Sie ihn erhalten haben, und am Abreisetag noch bis 23:59 Uhr. Er ist auf Ihren Namen ausgestellt.
+      it: Il pass vale dal momento in cui lo riceve fino alle 23:59 del giorno di partenza. È nominativo.
+      en: The pass is valid from the moment you receive it until 23:59 on the day you leave. It is issued in your name.
+    stand: belegt
+
+  - symbol: users
+    titel:
+      de: Ab 6 Jahren
+      it: Dai 6 anni
+      en: From the age of 6
+    text:
+      de: Jeder Gast ab 6 Jahren braucht einen eigenen Pass. Jüngere Kinder fahren in Begleitung eines Erwachsenen ohne Pass mit.
+      it: Dai 6 anni in su ogni ospite ha bisogno di un proprio pass. I bambini più piccoli viaggiano senza pass se accompagnati da un adulto.
+      en: Every guest aged 6 or over needs their own pass. Younger children travel without one when accompanied by an adult.
+    stand: belegt
+
+  - symbol: smartphone
+    titel:
+      de: So bekommen Sie ihn
+      it: Come riceverlo
+      en: How to get it
+    text:
+      de: Teilnehmende Betriebe schicken den Pass beim Check-in oder schon davor per E-Mail. Sie können ihn am Handy oder ausgedruckt vorzeigen. Fragen Sie an der Rezeption danach.
+      it: Le strutture aderenti inviano il pass via e-mail al check-in o già prima. Può mostrarlo sul telefono o stampato. Si informi alla reception.
+      en: Participating hosts send the pass by email at check-in or beforehand. You can show it on your phone or as a printout. Please ask at reception.
+    stand: belegt
+
+  - symbol: qr-code
+    titel:
+      de: Vor jeder Fahrt entwerten
+      it: Da convalidare a ogni viaggio
+      en: Validate it for every journey
+    text:
+      de: "Halten Sie den QR-Code zu Beginn jeder Fahrt vor den blauen Entwerter, nicht zu nah: im Bus beim Einsteigen, bei Zug und Seilbahn schon vor dem Einsteigen. Ein „OK“ und ein Ton zeigen, dass es geklappt hat. Beim Umsteigen von Zug zu Zug müssen Sie nicht noch einmal entwerten."
+      it: "All’inizio di ogni viaggio avvicini il codice QR all’obliteratrice blu, ma non troppo: in autobus appena sale, per treni e funivie già prima di salire. Un «OK» e un segnale acustico confermano la convalida. Se passa da un treno all’altro non serve ripeterla."
+      en: "At the start of every journey, hold the QR code in front of the blue validator, not too close: on the bus as you board, for trains and cable cars before boarding. “OK” and a beep confirm it. There is no need to do this again when you change from one train to another."
+    stand: belegt
+
+  - symbol: ban
+    titel:
+      de: Nicht enthalten
+      it: Non compreso
+      en: Not included
+    text:
+      de: Nachtbusse (Nightliner), Fernzüge wie Railjet, Eurocity und Frecciarossa, Taxis, private Shuttles und der Shuttlebus zur Seiser Alm; im Sommer auch die Busse zum Pragser Wildsee und zu den Drei Zinnen. Bergbahnen und Lifte außerhalb des Nahverkehrs sind ebenfalls nicht dabei.
+      it: Autobus notturni (Nightliner), treni a lunga percorrenza come Railjet, Eurocity e Frecciarossa, taxi, navette private e la navetta per l’Alpe di Siusi; d’estate anche gli autobus per il Lago di Braies e le Tre Cime. Non sono compresi nemmeno gli impianti di risalita al di fuori del trasporto pubblico.
+      en: Night buses (Nightliner), long-distance trains such as Railjet, Eurocity and Frecciarossa, taxis, private shuttles and the Seiser Alm shuttle; in summer also the buses to Lake Braies and the Tre Cime. Cable cars and lifts outside the public transport network are not covered either.
+    stand: belegt
+
+  - symbol: percent
+    titel:
+      de: Bergbahnen in Latsch
+      it: Impianti di risalita a Laces
+      en: Lifts in Latsch
+    text:
+      de: "Die Seilbahn nach St. Martin und der Sessellift Tarscher Alm sind nicht im Pass enthalten, mit dem Pass aber günstiger: Erwachsene zahlen für die Seilbahn 1 € und für den Sessellift 5 € weniger (Preise 2026)."
+      it: "La funivia San Martino e la seggiovia Malga di Tarres non sono comprese nel pass, ma con il pass costano meno: gli adulti pagano 1 € in meno per la funivia e 5 € in meno per la seggiovia (prezzi 2026)."
+      en: "The St. Martin cable car and the Tarscher Alm chairlift are not covered by the pass but cost less with it: adults pay €1 less for the cable car and €5 less for the chairlift (2026 prices)."
+    stand: belegt
+
+  - symbol: dog
+    titel:
+      de: Hund und Fahrrad
+      it: Cani e biciclette
+      en: Dogs and bicycles
+    text:
+      de: "Für beide brauchen Sie eine eigene Fahrkarte. Hund: 2,00 € je Fahrt oder 3,50 € für den Tag, mit Leine und Maulkorb; in der Transportbox kostenlos. Fahrrad: 7,50 € für den Tag, im Zug, wenn Platz ist; die meisten Busse nehmen keine Räder mit."
+      it: "Per entrambi serve un biglietto a parte. Cani: 2,00 € a corsa o 3,50 € al giorno, con guinzaglio e museruola; nel trasportino gratis. Biciclette: 7,50 € al giorno, in treno, se c’è posto; la maggior parte degli autobus non le trasporta."
+      en: "Both need their own ticket. Dogs: €2.00 per journey or €3.50 for the day, on a lead and muzzled; free in a carrier. Bicycles: €7.50 for the day, on trains, space permitting; most buses do not carry them."
+    stand: belegt
+
+saisonen:
+  # Angebote, Zeiträume und Wochentage nach dem Flyer „Vinschgau Guest Pass, 01.12.2026 – 31.03.2027“.
+  # Uhrzeiten, Treffpunkte und Anmeldung stehen nicht im Flyer, sondern auf den Angebotsseiten von
+  # vinschgau.net, auf die er verweist (Adressen unter „quellen“). Die einzelnen Termine stehen im
+  # Open Data Hub: tourism.api.opendatahub.com/v1/Event/<Kennung nach „rid-“>, Feld „EventDate“.
+  # Bis 1. April, weil Kutschenfahrt und Schneeschuhwanderungen laut Flyer bis dahin laufen.
+  - titel:
+      de: Winter 2026/27
+      it: Inverno 2026/27
+      en: Winter 2026/27
+    von: "2026-12-01"
+    bis: "2027-04-01"
+    extras:
+      - titel:
+          de: Langlauf-Schnupperkurs
+          it: Corso introduttivo di sci di fondo
+          en: Cross-country skiing taster course
+        text:
+          de: "Einmal kostenlos, ohne Pass 25 €. Im Biathlonzentrum Martell lernen Sie die Grundlagen des Langlaufens. Die Ausrüstung ist nicht dabei, Sie können sie leihen. Treffpunkt: Skiverleih Waldheim; mit dem Bus kommen Sie nicht rechtzeitig hin. Anmeldung bis 17:00 Uhr am Vortag."
+          it: "Una volta gratis; senza pass 25 €. Al centro biathlon di Martello si imparano le basi dello sci di fondo. L’attrezzatura non è compresa, ma si può noleggiare. Ritrovo: noleggio sci Waldheim; in autobus non si arriva in tempo. Iscrizione entro le 17:00 del giorno prima."
+          en: "Free once; €25 without the pass. Learn the basics of cross-country skiing at the Martell biathlon centre. Equipment is not included but can be hired. Meet at the Waldheim ski hire shop; you cannot get there in time by bus. Please register by 17:00 the day before."
+        wann:
+          de: dienstags, 8. Dezember bis 30. März, außer am 9. März, 9:30 bis 11:30 Uhr
+          it: martedì, dall’8 dicembre al 30 marzo, escluso il 9 marzo, dalle 9:30 alle 11:30
+          en: Tuesdays, 8 December to 30 March, except 9 March, 9:30 to 11:30
+        ort: { de: "Waldheim, Hintermartell", it: "Waldheim, alta Val Martello", en: "Waldheim, upper Martell Valley" }
+        kontakt:
+          name: { de: Tourismusverein Latsch-Martell, it: Associazione turistica Laces-Val Martello, en: Latsch-Martell tourist office }
+          telefon: "+39 0473 623109"
+          email: info@latsch.it
+
+      # Termine laut suedtirol.info und Open Data Hub (23.12.2026): 23., 25., 27., 30.12.; 4., 9., 13.,
+      # 27.1.; 3., 7., 10., 12., 17., 20., 24., 27.2.; 3., 5., 27.3.; 1.4., jeweils 10:00 bis 15:00 Uhr
+      - titel:
+          de: Schneeschuhwanderung im Martelltal
+          it: Ciaspolata in Val Martello
+          en: Snowshoe hike in the Martell Valley
+        text:
+          de: "10 € Nachlass beim Schneeschuhverleih. Geführte Wanderung im Nationalpark Stilfserjoch, geeignet ab 14 Jahren. Ein LVS-Gerät für die Lawinensuche ist Pflicht; bei der Leihausrüstung ist es dabei. Treffpunkt: Hotel Waldheim, um 9:30 Uhr, wenn Sie Ausrüstung leihen. Anmeldung bis 17:00 Uhr am Vortag."
+          it: "10 € di sconto sul noleggio delle ciaspole. Escursione guidata nel Parco Nazionale dello Stelvio, adatta dai 14 anni in su. L’ARTVA, l’apparecchio per la ricerca in valanga, è obbligatorio ed è compreso nel noleggio. Ritrovo: Hotel Waldheim, alle 9:30 se noleggia l’attrezzatura. Iscrizione entro le 17:00 del giorno prima."
+          en: "€10 off snowshoe hire. A guided hike in Stelvio National Park, suitable from the age of 14. An avalanche transceiver is compulsory and comes with hired equipment. Meet at Hotel Waldheim; if you are hiring equipment, please come at 9:30. Please register by 17:00 the day before."
+        wann:
+          de: an wechselnden Tagen, oft mittwochs, 23. Dezember bis 1. April, 10:00 bis 15:00 Uhr
+          it: in giorni variabili, spesso di mercoledì, dal 23 dicembre al 1° aprile, dalle 10:00 alle 15:00
+          en: on varying days, often Wednesdays, 23 December to 1 April, 10:00 to 15:00
+        ort: { de: "Hotel Waldheim, Hintermartell", it: "Hotel Waldheim, alta Val Martello", en: "Hotel Waldheim, upper Martell Valley" }
+        kontakt:
+          name: { de: Tourismusverein Latsch-Martell, it: Associazione turistica Laces-Val Martello, en: Latsch-Martell tourist office }
+          telefon: "+39 0473 623109"
+          email: info@latsch.it
+
+      - titel:
+          de: Apfel & Aroma
+          it: Mela & Aroma
+          en: Apple & Aroma
+        text:
+          de: "Einmal kostenlos. Ein Spaziergang durch die Apfelwiesen zum Obermairhof in Latschinig: Sie erfahren etwas über Anbau und Sorten und verkosten verschiedene Äpfel. Auf Deutsch und Italienisch. Treffpunkt: Tourismusbüro Kastelbell. Anmeldung bis 17:00 Uhr am Vortag. Hunde nur auf Anfrage."
+          it: "Una volta gratis. Una passeggiata tra i meleti fino al maso Obermairhof a Lacinigo: si parla di coltivazione e varietà e si assaggiano mele diverse. In tedesco e in italiano. Ritrovo: ufficio turistico di Castelbello. Iscrizione entro le 17:00 del giorno prima. Cani solo su richiesta."
+          en: "Free once. A walk through the apple orchards to the Obermairhof farm in Latschinig, where you learn about growing and varieties and taste different apples. In German and Italian only. Meet at the Kastelbell tourist office. Please register by 17:00 the day before. Dogs on request only."
+        wann:
+          de: donnerstags, 3. Dezember bis 25. März, 10:00 bis 12:00 Uhr
+          it: giovedì, dal 3 dicembre al 25 marzo, dalle 10:00 alle 12:00
+          en: Thursdays, 3 December to 25 March, 10:00 to 12:00
+        ort: { de: "Kastelbell, Staatsstraße 4A", it: "Castelbello, Via Statale 4A", en: "Kastelbell, Staatsstraße 4A" }
+        kontakt:
+          name: { de: Tourismusverein Kastelbell-Tschars, it: Associazione turistica Castelbello-Ciardes, en: Kastelbell-Tschars tourist office }
+          telefon: "+39 0473 624193"
+          email: info@kastelbell-tschars.com
+
+      - titel:
+          de: Besucherzentrum aquaprad
+          it: Centro visite aquaprad
+          en: aquaprad visitor centre
+        text:
+          de: Ein freier Eintritt pro Person. In großen Aquarien sehen Sie heimische Fische und andere Tiere aus Südtirols Bächen, Flüssen und Seen. Zeigen Sie den Pass an der Kasse; eine Anmeldung ist nicht nötig. Letzter Einlass um 17:00 Uhr.
+          it: Un ingresso gratuito a persona. Nei grandi acquari si vedono pesci autoctoni e altri animali dei torrenti, dei fiumi e dei laghi altoatesini. Mostri il pass alla cassa; non serve iscriversi. Ultimo ingresso alle 17:00.
+          en: One free admission per person. Large aquariums show native fish and other animals from South Tyrol’s streams, rivers and lakes. Just show your pass at the ticket desk; there is no need to register. Last admission at 17:00.
+        wann:
+          de: mittwochs, 13. Jänner bis 31. März, 9:30 bis 12:30 und 14:30 bis 17:30 Uhr
+          it: mercoledì, dal 13 gennaio al 31 marzo, dalle 9:30 alle 12:30 e dalle 14:30 alle 17:30
+          en: Wednesdays, 13 January to 31 March, 9:30 to 12:30 and 14:30 to 17:30
+        ort: { de: "Prad am Stilfserjoch, Kreuzweg 4C", it: "Prato allo Stelvio, Via Croce 4C", en: "Prad am Stilfserjoch, Kreuzweg 4C" }
+        kontakt:
+          name: { de: Besucherzentrum aquaprad, it: Centro visite aquaprad, en: aquaprad visitor centre }
+          telefon: "+39 339 3285458"
+          email: info@aquaprad.com
+
+      - titel:
+          de: Klosterführung Allerengelberg
+          it: Visita guidata alla Certosa degli Angeli
+          en: Guided tour of Allerengelberg monastery
+        text:
+          de: "Einmal kostenlos. Rundgang durch das ehemalige Kartäuserkloster in Karthaus, etwa eine Stunde, auf Deutsch und Italienisch. Treffpunkt: Brunnen auf dem Dorfplatz. Anmeldung bis 12:00 Uhr am selben Tag."
+          it: "Una volta gratis. Visita all’ex monastero certosino di Certosa, circa un’ora, in tedesco e in italiano. Ritrovo: fontana sulla piazza del paese. Iscrizione entro le 12:00 dello stesso giorno."
+          en: "Free once. A tour of the former Carthusian monastery in Karthaus, lasting about an hour, in German and Italian. Meet at the fountain in the village square. Please register by 12:00 on the same day."
+        wann:
+          de: montags, 28. Dezember bis 22. März, und nach Ostern am Dienstag, 30. März, jeweils 16:00 Uhr
+          it: lunedì, dal 28 dicembre al 22 marzo, e dopo Pasqua martedì 30 marzo, sempre alle 16:00
+          en: Mondays, 28 December to 22 March, and after Easter on Tuesday, 30 March, always at 16:00
+        ort: { de: "Karthaus, Schnalstal", it: "Certosa, Val Senales", en: "Karthaus, Schnalstal valley" }
+        kontakt:
+          name: { de: Tourismusbüro Schnalstal, it: Ufficio turistico Val Senales, en: Schnalstal tourist office }
+          telefon: "+39 0473 679148"
+          email: info@schnalstal.it
+
+      - titel:
+          de: Kutschenfahrt in Sulden
+          it: Giro in carrozza a Solda
+          en: Horse-drawn carriage ride in Sulden
+        text:
+          de: "Einmal kostenlos. Rund 30 Minuten mit der Pferdekutsche oder dem Pferdeschlitten durch das Hochtal von Sulden. Treffpunkt: Informationsbüro. Anmeldung bis 17:00 Uhr am Vortag."
+          it: "Una volta gratis. Circa 30 minuti in carrozza o in slitta trainata da cavalli nell’alta valle di Solda. Ritrovo: ufficio informazioni. Iscrizione entro le 17:00 del giorno prima."
+          en: "Free once. About 30 minutes by horse-drawn carriage or sleigh through the high valley of Sulden. Meet at the information office. Please register by 17:00 the day before."
+        wann:
+          de: dienstags und donnerstags, 22. Dezember bis 1. April, 15:15 oder 15:45 Uhr
+          it: martedì e giovedì, dal 22 dicembre al 1° aprile, ore 15:15 o 15:45
+          en: Tuesdays and Thursdays, 22 December to 1 April, 15:15 or 15:45
+        ort: { de: "Sulden, Hauptstraße 23", it: "Solda, Via Principale 23", en: "Sulden, Hauptstraße 23" }
+        kontakt:
+          name: { de: Informationsbüro Sulden, it: Ufficio informazioni Solda, en: Sulden information office }
+          telefon: "+39 0473 613015"
+          email: info@ortlergebiet.it
+
+      - titel:
+          de: Schneeschuhwanderung in Sulden
+          it: Ciaspolata a Solda
+          en: Snowshoe hike in Sulden
+        text:
+          de: 5 € Nachlass beim Schneeschuhverleih. Geführte Wanderungen im Nationalpark Stilfserjoch rund um den Ortler. Treffpunkt und Uhrzeit erfahren Sie bei der Anmeldung. Anmeldung bis 17:00 Uhr am Vortag.
+          it: 5 € di sconto sul noleggio delle ciaspole. Escursioni guidate nel Parco Nazionale dello Stelvio, nella zona dell’Ortles. Ritrovo e orario vengono comunicati al momento dell’iscrizione. Iscrizione entro le 17:00 del giorno prima.
+          en: €5 off snowshoe hire. Guided hikes in Stelvio National Park, around the Ortler. You will be told the meeting point and time when you register. Please register by 17:00 the day before.
+        wann:
+          de: dienstags und donnerstags, 22. Dezember bis 1. April
+          it: martedì e giovedì, dal 22 dicembre al 1° aprile
+          en: Tuesdays and Thursdays, 22 December to 1 April
+        ort: { de: Sulden, it: Solda, en: Sulden }
+        kontakt:
+          name: { de: Informationsbüro Sulden, it: Ufficio informazioni Solda, en: Sulden information office }
+          telefon: "+39 0473 613015"
+          email: info@ortlergebiet.it
+
+      - titel:
+          de: Ötzi Glacier Tour
+          it: Ötzi Glacier Tour
+          en: Ötzi Glacier Tour
+        text:
+          de: "Die Skitourenausrüstung (Wert rund 68 €) bekommen Sie kostenlos geliehen. Die geführte Tagestour geht von Kurzras über den Gletscher zur Ötzi-Fundstelle auf 3.210 m: rund 7 Stunden, 600 Höhenmeter Aufstieg. Sie brauchen Kondition und müssen sicher parallel Ski fahren. Den Preis der Tour erfahren Sie im Tourismusbüro. Treffpunkt: an der Bergbahn in Kurzras. Anmeldung bis Montag, 12:00 Uhr."
+          it: "L’attrezzatura da scialpinismo (valore circa 68 €) Le viene prestata gratis. L’escursione guidata di un giorno va da Maso Corto, attraverso il ghiacciaio, al luogo del ritrovamento di Ötzi, a 3.210 m: circa 7 ore, 600 metri di dislivello in salita. Servono allenamento e una buona tecnica a sci paralleli. Per il prezzo dell’escursione si rivolga all’ufficio turistico. Ritrovo: alla funivia di Maso Corto. Iscrizione entro le 12:00 del lunedì."
+          en: "Ski touring equipment (worth about €68) is lent to you free of charge. The guided day tour leads from Kurzras across the glacier to the spot where Ötzi was found, at 3,210 m: about 7 hours, 600 metres of ascent. You need to be fit and a confident parallel skier. Ask the tourist office for the price of the tour. Meet at the cable car in Kurzras. Please register by 12:00 on Monday."
+        wann:
+          de: dienstags, 22. Dezember bis 27. April, 8:30 bis 16:00 Uhr
+          it: martedì, dal 22 dicembre al 27 aprile, dalle 8:30 alle 16:00
+          en: Tuesdays, 22 December to 27 April, 8:30 to 16:00
+        ort: { de: "Kurzras, Schnalstal", it: "Maso Corto, Val Senales", en: "Kurzras, Schnalstal valley" }
+        kontakt:
+          name: { de: Tourismusbüro Schnalstal, it: Ufficio turistico Val Senales, en: Schnalstal tourist office }
+          telefon: "+39 0473 679148"
+          email: info@schnalstal.it
+
+  # Nach dem 1. April läuft aus dem Winterflyer nur die Ötzi Glacier Tour weiter.
+  - titel:
+      de: April 2027
+      it: Aprile 2027
+      en: April 2027
+    von: "2027-04-02"
+    bis: "2027-04-27"
+    extras:
+      - titel:
+          de: Ötzi Glacier Tour
+          it: Ötzi Glacier Tour
+          en: Ötzi Glacier Tour
+        text:
+          de: "Die Skitourenausrüstung (Wert rund 68 €) bekommen Sie kostenlos geliehen. Die geführte Tagestour geht von Kurzras über den Gletscher zur Ötzi-Fundstelle auf 3.210 m: rund 7 Stunden, 600 Höhenmeter Aufstieg. Sie brauchen Kondition und müssen sicher parallel Ski fahren. Den Preis der Tour erfahren Sie im Tourismusbüro. Treffpunkt: an der Bergbahn in Kurzras. Anmeldung bis Montag, 12:00 Uhr."
+          it: "L’attrezzatura da scialpinismo (valore circa 68 €) Le viene prestata gratis. L’escursione guidata di un giorno va da Maso Corto, attraverso il ghiacciaio, al luogo del ritrovamento di Ötzi, a 3.210 m: circa 7 ore, 600 metri di dislivello in salita. Servono allenamento e una buona tecnica a sci paralleli. Per il prezzo dell’escursione si rivolga all’ufficio turistico. Ritrovo: alla funivia di Maso Corto. Iscrizione entro le 12:00 del lunedì."
+          en: "Ski touring equipment (worth about €68) is lent to you free of charge. The guided day tour leads from Kurzras across the glacier to the spot where Ötzi was found, at 3,210 m: about 7 hours, 600 metres of ascent. You need to be fit and a confident parallel skier. Ask the tourist office for the price of the tour. Meet at the cable car in Kurzras. Please register by 12:00 on Monday."
+        wann:
+          de: dienstags, bis 27. April, 8:30 bis 16:00 Uhr
+          it: martedì, fino al 27 aprile, dalle 8:30 alle 16:00
+          en: Tuesdays, until 27 April, 8:30 to 16:00
+        ort: { de: "Kurzras, Schnalstal", it: "Maso Corto, Val Senales", en: "Kurzras, Schnalstal valley" }
+        kontakt:
+          name: { de: Tourismusbüro Schnalstal, it: Ufficio turistico Val Senales, en: Schnalstal tourist office }
+          telefon: "+39 0473 679148"
+          email: info@schnalstal.it
+
+fragen:
+  - frage:
+      de: Kann ich den Pass kaufen?
+      it: Posso acquistare il pass?
+      en: Can I buy the pass?
+    antwort:
+      de: "Nein, es gibt ihn nur bei teilnehmenden Betrieben. Eine Alternative ist die Mobilcard: Sie gilt für Bus, Regionalzug und die Seilbahnen des Nahverkehrs und kostet für 1 Tag 22 €, für 3 Tage 32 € und für 7 Tage 52 €, von 6 bis 13 Jahren die Hälfte. Sie bekommen sie in der App südtirolmobil, an den Fahrkartenautomaten der Bahnhöfe und in Tourismusbüros."
+      it: "No, lo rilasciano solo le strutture aderenti. In alternativa c’è la Mobilcard: vale per autobus, treni regionali e funivie del trasporto pubblico e costa 22 € per 1 giorno, 32 € per 3 giorni e 52 € per 7 giorni, la metà dai 6 ai 13 anni. La trova nell’app altoadigemobilità, alle biglietterie automatiche delle stazioni e negli uffici turistici."
+      en: "No, only participating hosts issue it. One alternative is the Mobilcard: it covers buses, regional trains and the public transport cable cars and costs €22 for 1 day, €32 for 3 days and €52 for 7 days, half price for ages 6 to 13. You can get it in the südtirolmobil app, from ticket machines at railway stations and at tourist offices."
+
+  - frage:
+      de: Ist das die frühere VinschgauCard?
+      it: È la vecchia VinschgauCard?
+      en: Is this the former VinschgauCard?
+    antwort:
+      de: Ja. VinschgauCard und Südtirol Guest Pass Vinschgau sind frühere Namen derselben Gästekarte.
+      it: Sì. VinschgauCard e Alto Adige Guest Pass Val Venosta sono i nomi precedenti della stessa carta ospiti.
+      en: Yes. VinschgauCard and Südtirol Guest Pass Vinschgau are earlier names for the same guest card.
+
+  - frage:
+      de: Muss ich mich für die Erlebnisse anmelden?
+      it: Devo iscrivermi alle attività?
+      en: Do I need to register for the activities?
+    antwort:
+      de: Meistens ja. Bis wann und unter welcher Nummer, steht beim jeweiligen Angebot. Geführt wird auf Deutsch oder Italienisch.
+      it: Di solito sì. Il termine e il numero di telefono sono indicati per ogni proposta. Le guide parlano tedesco o italiano.
+      en: Usually, yes. The deadline and phone number are given with each offer. Guided tours are held in German or Italian.
+
+  - frage:
+      de: Darf ich Ski oder Rodel mitnehmen?
+      it: Posso portare sci o slittino?
+      en: Can I take skis or a toboggan?
+    antwort:
+      de: Ja, in Bus und Zug kostenlos, wenn genug Platz ist. Türen und Sitzplätze müssen frei bleiben.
+      it: Sì, gratis in autobus e in treno, se c’è spazio a sufficienza. Porte e posti a sedere devono restare liberi.
+      en: Yes, free of charge on buses and trains if there is enough room. Doors and seats must be kept clear.
+
+  - frage:
+      de: Gilt der Pass auch jenseits der Grenze?
+      it: Il pass vale anche oltre confine?
+      en: Is the pass valid across the border?
+    antwort:
+      de: Auf einzelnen Linien. Ab Mals fahren Sie mit der Linie 811 bis zur Schweizer Grenze bei Müstair und mit der Linie 273 bis Pfunds in Tirol (Haltestelle Kajetansbrücke). Zeigen Sie dort einfach den Pass vor.
+      it: Su alcune linee. Da Malles può viaggiare con la linea 811 fino al confine svizzero presso Müstair e con la linea 273 fino a Pfunds in Tirolo (fermata Kajetansbrücke). Lì basta mostrare il pass.
+      en: On certain routes. From Mals you can take bus 811 to the Swiss border at Müstair and bus 273 to Pfunds in Tyrol (Kajetansbrücke stop). Simply show your pass there.
+
+  - frage:
+      de: Gibt es noch mehr Ermäßigungen?
+      it: Ci sono altre riduzioni?
+      en: Are there other discounts?
+    antwort:
+      de: Ja. Auf der Webseite des Guest Pass stehen weitere Angebote, im Winter vor allem im Schnalstal, zum Beispiel geführte Schneeschuh- und Skitouren.
+      it: Sì. Sul sito del Guest Pass trova altre proposte, d’inverno soprattutto in Val Senales, per esempio ciaspolate e gite di scialpinismo guidate.
+      en: Yes. The Guest Pass website lists further offers, in winter mainly in the Schnalstal valley, such as guided snowshoe hikes and ski tours.
+
+links:
+  - titel:
+      de: Vinschgau Guest Pass
+      it: Val Venosta Guest Pass
+      en: Vinschgau Guest Pass
+    url:
+      de: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass.html
+      it: https://www.venosta.net/it/informazioni-servizi/val-venosta-guest-pass.html
+      en: https://www.vinschgau.net/en/service-info/vinschgau-guest-pass.html
+  - titel:
+      de: Fahrplanauskunft südtirolmobil
+      it: Orari altoadigemobilità
+      en: südtirolmobil journey planner
+    url: { de: "https://www.suedtirolmobil.info/de", it: "https://www.suedtirolmobil.info/it", en: "https://www.suedtirolmobil.info/en" }
+  # Das letzte Angebot daraus ist die Ötzi Glacier Tour am 27. April.
+  - titel:
+      de: Flyer Winter 2026/27 (PDF)
+      it: Volantino inverno 2026/27 (PDF)
+      en: Winter 2026/27 leaflet (PDF)
+    url:
+      de: https://www.vinschgau.net/media/3795e003-b264-49ab-ae9a-a7fb6eec57c2/vgp-winter-2026-2027-de.pdf
+      it: https://www.venosta.net/media/3bb02a12-5a5d-4961-aa2f-317cd2571f2e/vgp-winter-2026-2027-it.pdf
+      en: https://www.vinschgau.net/media/f45c8672-5b41-484c-9edd-3cd355772025/vgp-winter-2026-2027-en.pdf
+    gueltig: { bis: "2027-04-27" }
+
+bild: vinschger-bahn
+stand: belegt
+quellen:
+  - name: vinschgau.net, Flyer Vinschgau Guest Pass Winter 2026/27 (deutsch)
+    url: https://www.vinschgau.net/media/3795e003-b264-49ab-ae9a-a7fb6eec57c2/vgp-winter-2026-2027-de.pdf
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Flyer Winter 2026/27 (italienisch)
+    url: https://www.venosta.net/media/3bb02a12-5a5d-4961-aa2f-317cd2571f2e/vgp-winter-2026-2027-it.pdf
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Flyer Winter 2026/27 (englisch)
+    url: https://www.vinschgau.net/media/f45c8672-5b41-484c-9edd-3cd355772025/vgp-winter-2026-2027-en.pdf
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Vinschgau Guest Pass
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass.html
+    abgerufen: "2026-12-23"
+  - name: Südtirol Guest Pass, Leistungen und Fragen
+    url: https://guestpass.suedtirol.info/de
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Schnupperkurs Langlaufen
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-26CCDEF0FCE644BB9792ED83570274E4-schnupperkurs-langlaufen-im-biathlonzentrum-martell.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Geführte Schneeschuhwanderung im Martelltal
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-0BB2B28DEA8F4532B5267D655F3F1795-gefuehrte-schneeschuhwanderung-im-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Open Data Hub Südtirol, Termine des Langlaufkurses (die übrigen Angebote ebenso)
+    url: https://tourism.api.opendatahub.com/v1/Event/26CCDEF0FCE644BB9792ED83570274E4
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Termine der Klosterführung
+    url: https://tourism.api.opendatahub.com/v1/Event/BFB34918766B4B908F4A7936BA6D55CC
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: suedtirol.info, Termine der Schneeschuhwanderung im Martelltal
+    url: https://www.suedtirol.info/en/en/experiences-and-events/events-south-tyrol/pdp-event.0BB2B28DEA8F4532B5267D655F3F1795.guided-snowshoe-hiking-tour-in-martelltal-valley.martell-martello
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Apfel & Aroma
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-3CD3660583994586B73CD87EE50FBB8E-apfel-aroma-eine-kulinarische-entdeckungsreise.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Besucherzentrum aquaprad
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-28B164E234DE4943956DD153AA96E415-natur-entdecken-im-besucherzentrum-aquaprad.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Winterführung Kartäuserkloster Allerengelberg
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-BFB34918766B4B908F4A7936BA6D55CC-winterfuehrung-durch-das-ehemalige-kartaeuserkloster-allerengelberg.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Pferdeschlittenfahrt in Sulden
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-347A84D130E04A2DAEF855747C31D884-wintererlebnis-pferdeschlittenfahrt-in-sulden.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Geführte Schneeschuhwanderungen im Nationalpark Stilfserjoch
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-AC6609C823E7461AAC875CD9A17B1643-gefuehrte-schneeschuhwanderungen-im-nationalpark-stilfserjoch.html
+    abgerufen: "2026-12-23"
+  - name: vinschgau.net, Ötzi Glacier Tour
+    url: https://www.vinschgau.net/de/service-info/vinschgau-guest-pass/rid-D1CA28851376449C9D084E616DB5220B-oetzi-glacier-tour-skitour-zur-oetzi-fundstelle.html
+    abgerufen: "2026-12-23"
+  - name: Südtiroler Transportstrukturen AG, südtirolmobil, Fahrplan Linie 262
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Mobilcard
+    url: https://www.suedtirolmobil.info/de/tickets/ticketfinder/mobilcard
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Tiermitnahme
+    url: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung/tiermitnahme
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrradmitnahme
+    url: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung/fahrradmitnahme
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Gepäck und Gegenstände
+    url: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung/gepaeck-und-gegenstaende
+    abgerufen: "2026-12-23"
+  - name: Bergbahnen Latsch, Preise Seilbahn St. Martin 2026
+    url: https://bergbahnen-latsch.com/de/seilbahn-st-martin/preise
+    abgerufen: "2026-12-23"
+  - name: Bergbahnen Latsch, Preise Sessellift Tarscher Alm 2026
+    url: https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/preise
+    abgerufen: "2026-12-23"

@@ -1,0 +1,33 @@
+# Fernsehen: Text neben dem Fernsehbild
+#
+# Schema: web/scripts/content-schema.mjs
+# Für ein echtes Haus stehen hier Name und Sendezeiten des Senders, den es zeigt. Eingeschaltet wird er in der
+# server.ini unter [fernsehen]. Vor Gästen braucht es dafür die schriftliche Erlaubnis des Senders.
+
+titel:
+  de: Fernsehen
+  it: Televisione
+  en: Television
+
+kurz:
+  de: Das Regionalprogramm auf dem großen Bildschirm.
+  it: Il canale regionale sul grande schermo.
+  en: The regional channel on the big screen.
+
+text:
+  de: |-
+    Hier läuft das Regionalprogramm mit Filmen über die Umgebung, Wetter und Veranstaltungstipps. Am Bildschirm in der Empfangshalle können Sie den Ton einschalten; nach einer Weile ohne Berührung wird es von selbst wieder leise.
+
+    Am Handy gibt es das Programm nicht.
+  it: |-
+    Qui va in onda il canale regionale, con filmati sul territorio, meteo e consigli sugli eventi. Sullo schermo nella hall può attivare l’audio; dopo un po’ di tempo senza tocchi si disattiva da solo.
+
+    Sul telefono il canale non è disponibile.
+  en: |-
+    This is the regional channel, with films about the area, the weather and event tips. On the screen in the lobby you can switch on the sound; after a while without a touch it goes quiet again.
+
+    The channel is not available on your phone.
+
+links: []
+
+stand: belegt

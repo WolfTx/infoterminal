@@ -1,0 +1,422 @@
+# Das Haus: Kontakt, Einleitung und die Abschnitte der Seite „Unser Haus“
+#
+# Schema: web/scripts/content-schema.mjs
+#
+# Das „Berghotel Muster“ ist frei erfunden: Name, Anschrift, Personen, Zeiten und Preise. Für ein echtes
+# Haus wird diese Datei als erste ausgetauscht. Der Name unter „kontakt“ gilt überall: im Kopf der Seiten,
+# im Fenstertitel, im Kalendereintrag und auf der Karte.
+#
+# stand: belegt = steht fest
+# stand: offen  = das Haus muss es noch bestätigen; die Frage steht in „intern“
+# Das WLAN-Passwort gehört nie in diese Datei, sie ist öffentlich.
+
+kontakt:
+  name: Berghotel Muster
+  strasse: { de: Musterweg 1, it: Via Esempio 1, en: Musterweg 1 }
+  plz: "39020"
+  ort: { de: Martell, it: Martello, en: Martell }
+  telefon: "+39 0000 000000"
+  email: info@berghotel-muster.example
+  web: https://www.berghotel-muster.example
+  # Kennung für Beherbergungsbetriebe in Italien (CIN)
+  cin: IT000000X0XXXXXXXX
+  # Ortsmitte von Gand, an der Bushaltestelle
+  lat: 46.55573
+  lon: 10.7798
+  hoehe: 1261
+
+einleitung:
+  de: Willkommen im Berghotel Muster, mitten im Martelltal und im Nationalpark Stilfserjoch. Hier finden Sie, was Sie für Ihren Aufenthalt brauchen; bei allen anderen Fragen hilft Ihnen die Rezeption gerne weiter.
+  it: Benvenuti al Berghotel Muster, nel cuore della Val Martello e del Parco Nazionale dello Stelvio. Qui trova ciò che Le serve durante il soggiorno; per ogni altra domanda la reception è a Sua disposizione.
+  en: Welcome to the Berghotel Muster, in the heart of the Martell Valley and Stelvio National Park. Here you will find what you need during your stay; for anything else, reception is happy to help.
+
+abschnitte:
+  - id: fruehstueck
+    symbol: coffee
+    titel:
+      de: Frühstück
+      it: Colazione
+      en: Breakfast
+    kurz:
+      de: Buffet von 7:00 bis 10:30 Uhr, am Wochenende bis 11:00 Uhr.
+      it: Buffet dalle 7:00 alle 10:30, nel fine settimana fino alle 11:00.
+      en: Buffet from 7:00 to 10:30, until 11:00 at weekends.
+    text:
+      de: |-
+        Am Buffet finden Sie Brot aus der Dorfbäckerei, Käse, Speck, Obst, Müsli und Eierspeisen auf Wunsch. Glutenfreies Brot und pflanzliche Milch stehen bereit.
+
+        Sie brechen früh zu einer Tour auf? Sagen Sie am Vorabend an der Rezeption Bescheid, dann richten wir Ihnen ein Frühstückspaket.
+      it: |-
+        Al buffet trova pane del panificio del paese, formaggi, speck, frutta, muesli e uova preparate su richiesta. Ci sono anche pane senza glutine e bevande vegetali.
+
+        Parte presto per un’escursione? Lo dica alla reception la sera prima e Le prepariamo una colazione da portare via.
+      en: |-
+        The buffet has bread from the village bakery, cheese, speck, fruit, muesli and eggs cooked to order. Gluten-free bread and plant-based milk are available too.
+
+        Setting off early on a tour? Let reception know the evening before and we will prepare a packed breakfast.
+    zeiten:
+      - was:
+          de: Montag bis Freitag
+          it: Da lunedì a venerdì
+          en: Monday to Friday
+        wann:
+          de: 7:00 bis 10:30 Uhr
+          it: dalle 7:00 alle 10:30
+          en: 7:00 to 10:30
+      - was:
+          de: Samstag und Sonntag
+          it: Sabato e domenica
+          en: Saturday and Sunday
+        wann:
+          de: 7:00 bis 11:00 Uhr
+          it: dalle 7:00 alle 11:00
+          en: 7:00 to 11:00
+    bild: haus-fruehstueck
+    stand: belegt
+
+  - id: restaurant
+    symbol: utensils
+    titel:
+      de: Restaurant
+      it: Ristorante
+      en: Restaurant
+    kurz:
+      de: Südtiroler Küche, abends ein Menü mit vier Gängen.
+      it: Cucina altoatesina, la sera un menù di quattro portate.
+      en: South Tyrolean cooking, with a four-course menu in the evening.
+    text:
+      de: |-
+        Mittags gibt es eine kleine Karte, abends ein Menü mit vier Gängen. Ein Gang ist immer vegetarisch wählbar.
+
+        Was heute auf den Tisch kommt, steht ab 11:00 Uhr auf der Tafel vor der Stube. Bitte sagen Sie uns, wenn Sie etwas nicht vertragen.
+      it: |-
+        A pranzo c’è una piccola carta, la sera un menù di quattro portate, sempre con un’alternativa vegetariana.
+
+        Il menù del giorno è sulla lavagna davanti alla stube dalle 11:00. Ci segnali per favore eventuali intolleranze.
+      en: |-
+        There is a small menu at lunchtime and a four-course dinner in the evening, always with a vegetarian option.
+
+        Today’s dishes are on the board outside the parlour from 11:00. Please tell us if there is anything you cannot eat.
+    zeiten:
+      - was:
+          de: Mittagessen
+          it: Pranzo
+          en: Lunch
+        wann:
+          de: 12:00 bis 14:00 Uhr
+          it: dalle 12:00 alle 14:00
+          en: 12:00 to 14:00
+      - was:
+          de: Abendessen
+          it: Cena
+          en: Dinner
+        wann:
+          de: 18:30 bis 20:30 Uhr
+          it: dalle 18:30 alle 20:30
+          en: 18:30 to 20:30
+      - was:
+          de: Ruhetag
+          it: Giorno di riposo
+          en: Closed
+        wann:
+          de: Mittwoch
+          it: mercoledì
+          en: Wednesday
+    bild: haus-stube
+    stand: belegt
+
+  - id: anreise-abreise
+    symbol: key-round
+    titel:
+      de: Anreise & Abreise
+      it: Arrivo e partenza
+      en: Arrival & departure
+    kurz:
+      de: Zimmer ab 14:00 Uhr, am Abreisetag bis 10:30 Uhr.
+      it: Camera dalle 14:00; il giorno della partenza da liberare entro le 10:30.
+      en: Rooms are ready from 14:00; please check out by 10:30.
+    text:
+      de: |-
+        Ihre Rechnung begleichen Sie an der Rezeption, bar oder mit Karte. Die Ortstaxe ist nicht im Zimmerpreis enthalten und wird vor Ort bezahlt.
+
+        Sie kommen nach 22:00 Uhr an? Rufen Sie uns bitte an, dann hinterlegen wir den Schlüssel. Ihr Gepäck können Sie vor der Anreise und nach der Abreise bei uns abstellen.
+      it: |-
+        Il conto si salda alla reception, in contanti o con carta. L’imposta di soggiorno non è compresa nel prezzo della camera e si paga in loco.
+
+        Arriva dopo le 22:00? Ci telefoni e Le lasciamo la chiave. Prima dell’arrivo e dopo la partenza può lasciare i bagagli da noi.
+      en: |-
+        Please settle your bill at reception, in cash or by card. The local tourist tax is not included in the room rate and is paid on site.
+
+        Arriving after 22:00? Please call us and we will leave the key for you. You can store your luggage with us before check-in and after check-out.
+    zeiten:
+      - was:
+          de: Zimmer bezugsfertig
+          it: Camera disponibile
+          en: Room ready
+        wann:
+          de: ab 14:00 Uhr
+          it: dalle 14:00
+          en: from 14:00
+      - was:
+          de: Zimmer freigeben
+          it: Camera da liberare
+          en: Check-out
+        wann:
+          de: bis 10:30 Uhr
+          it: entro le 10:30
+          en: by 10:30
+    stand: belegt
+
+  - id: rezeption
+    symbol: concierge-bell
+    titel:
+      de: Rezeption
+      it: Reception
+      en: Reception
+    kurz:
+      de: Täglich von 7:00 bis 22:00 Uhr für Sie da.
+      it: A Sua disposizione ogni giorno dalle 7:00 alle 22:00.
+      en: Here for you every day from 7:00 to 22:00.
+    text:
+      de: |-
+        An der Rezeption hilft man Ihnen bei allem weiter, ob es um Ihr Zimmer geht, um die Rechnung, das WLAN oder einen Ausflug.
+
+        Nachts erreichen Sie uns unter derselben Nummer. Notruf, Arzt und Pannenhilfe finden Sie unter „Verkehr & Panne“.
+      it: |-
+        Alla reception La aiutano per qualsiasi cosa, che si tratti della camera, del conto, del Wi-Fi o di una gita.
+
+        Di notte risponde lo stesso numero. I numeri per le emergenze, il medico e il soccorso stradale si trovano alla voce «Traffico e soccorso».
+      en: |-
+        Reception will help you with everything, whether it is about your room, the bill, the Wi-Fi or a day out.
+
+        At night you can reach us on the same number. Emergency numbers, doctors and breakdown services are listed under “Traffic & breakdown help”.
+    zeiten:
+      - was:
+          de: Täglich
+          it: Tutti i giorni
+          en: Daily
+        wann:
+          de: 7:00 bis 22:00 Uhr
+          it: dalle 7:00 alle 22:00
+          en: 7:00 to 22:00
+    kontakt:
+      name: Berghotel Muster
+      telefon: "+39 0000 000000"
+      email: info@berghotel-muster.example
+    stand: belegt
+
+  - id: wlan
+    symbol: wifi
+    titel:
+      de: WLAN
+      it: Wi-Fi
+      en: Wi-Fi
+    kurz:
+      de: Kostenlos im ganzen Haus.
+      it: Gratuito in tutto l’hotel.
+      en: Free of charge throughout the hotel.
+    text:
+      de: Netzname und Passwort bekommen Sie an der Rezeption.
+      it: Chieda alla reception il nome della rete e la password.
+      en: Please ask at reception for the network name and password.
+    stand: belegt
+
+  - id: morgengymnastik
+    symbol: sunrise
+    titel:
+      de: Morgengymnastik
+      it: Ginnastica del mattino
+      en: Morning exercise
+    kurz:
+      de: Eine halbe Stunde Bewegung vor dem Frühstück.
+      it: Mezz’ora di movimento prima della colazione.
+      en: Half an hour of movement before breakfast.
+    text:
+      de: Leichte Übungen für Rücken und Schultern, bei schönem Wetter auf der Wiese, sonst im Gymnastikraum. Sie brauchen nichts mitzubringen und sich nicht anzumelden.
+      it: Esercizi leggeri per schiena e spalle, con il bel tempo sul prato, altrimenti nella sala ginnastica. Non serve portare nulla né iscriversi.
+      en: Gentle exercises for your back and shoulders, on the meadow in fine weather, otherwise in the exercise room. There is no need to bring anything or to sign up.
+    zeiten:
+      - was:
+          de: Montag, Mittwoch und Freitag
+          it: Lunedì, mercoledì e venerdì
+          en: Monday, Wednesday and Friday
+        wann:
+          de: 7:15 bis 7:45 Uhr
+          it: dalle 7:15 alle 7:45
+          en: 7:15 to 7:45
+    stand: belegt
+
+  - id: skiraum
+    symbol: snowflake
+    titel:
+      de: Ski- und Trockenraum
+      it: Deposito sci e asciugatoio
+      en: Ski and drying room
+    kurz:
+      de: Platz für Ski, Schuhe und nasse Jacken.
+      it: Spazio per sci, scarponi e giacche bagnate.
+      en: Space for skis, boots and wet jackets.
+    text:
+      de: |-
+        Der Raum liegt im Untergeschoss und ist mit Ihrem Zimmerschlüssel offen. Schuhe trocknen dort über Nacht.
+
+        Im Sommer stehen hier Wanderstöcke und Kraxen, die Sie kostenlos ausleihen können.
+      it: |-
+        Il locale si trova nel seminterrato e si apre con la chiave della camera. Gli scarponi si asciugano durante la notte.
+
+        D’estate vi trova bastoncini e zaini porta bimbo, a disposizione gratuitamente.
+      en: |-
+        The room is in the basement and opens with your room key. Boots dry there overnight.
+
+        In summer you will find hiking poles and child carriers here, which you can borrow free of charge.
+    stand: belegt
+
+  - id: gastgeber
+    symbol: users
+    titel:
+      de: Ihre Gastgeber
+      it: Chi La accoglie
+      en: Your hosts
+    kurz:
+      de: Das Berghotel Muster ist ein Familienbetrieb.
+      it: Il Berghotel Muster è un’azienda di famiglia.
+      en: The Berghotel Muster is a family business.
+    text:
+      de: |-
+        Diese Menschen treffen Sie hier:
+
+        - **Anna Muster** leitet das Haus und kennt jeden Weg im Tal.
+        - **Paul Muster** kocht.
+        - **Lena** ist an der Rezeption für Sie da.
+
+        Sprechen Sie uns gerne an, wenn Sie etwas brauchen.
+      it: |-
+        Ecco chi incontra qui:
+
+        - **Anna Muster** dirige l’hotel e conosce ogni sentiero della valle.
+        - **Paul Muster** è in cucina.
+        - **Lena** è a Sua disposizione alla reception.
+
+        Se ha bisogno di qualcosa, si rivolga pure a noi.
+      en: |-
+        These are the people you will meet here:
+
+        - **Anna Muster** runs the hotel and knows every path in the valley.
+        - **Paul Muster** does the cooking.
+        - **Lena** is there for you at reception.
+
+        If you need anything, please just ask.
+    stand: belegt
+
+  - id: parken
+    symbol: square-parking
+    titel:
+      de: Parken
+      it: Parcheggio
+      en: Parking
+    kurz:
+      de: Stellplätze vor dem Haus, zwei mit Ladestation.
+      it: Posti auto davanti all’hotel, due con stazione di ricarica.
+      en: Parking spaces in front of the hotel, two with charging points.
+    text:
+      de: |-
+        Parken ist für Hausgäste kostenlos. Zum Laden fragen Sie bitte an der Rezeption nach der Karte.
+
+        Bei Ausflügen gilt die Regel des Nationalparks: Parken Sie nur auf ausgewiesenen Parkplätzen, nie auf Wiesen oder am Straßenrand. Viele Ziele erreichen Sie auch ohne Auto; die nächsten Abfahrten stehen unter „Fahrpläne & Bahnen“.
+      it: |-
+        Il parcheggio è gratuito per gli ospiti. Per la ricarica chieda la tessera alla reception.
+
+        Durante le gite vale la regola del Parco Nazionale: parcheggi solo nelle aree segnalate, mai sui prati o a bordo strada. Molte mete si raggiungono anche senza auto; le prossime partenze sono alla voce «Orari e funivie».
+      en: |-
+        Parking is free for hotel guests. For charging, please ask for the card at reception.
+
+        On days out, the National Park rule applies: park only in signed car parks, never on meadows or at the roadside. You can reach many places without a car; the next departures are listed under “Buses, trains & lifts”.
+    stand: offen
+    intern: >-
+      Beispiel für eine offene Frage: Was kostet das Laden? Solche Notizen sehen Gäste nicht; `npm run inhalte:offen`
+      listet sie auf.
+
+  - id: hunde
+    symbol: dog
+    titel:
+      de: Mit Hund
+      it: Con il cane
+      en: With your dog
+    kurz:
+      de: Hunde sind willkommen, 12 € pro Hund und Tag.
+      it: I cani sono benvenuti, 12 € al giorno per cane.
+      en: Dogs are welcome, €12 per dog per day.
+    text:
+      de: |-
+        Decke und Napf stehen im Zimmer bereit. In der kleinen Stube darf Ihr Hund beim Essen dabei sein.
+
+        Im Nationalpark gehört der Hund immer an die Leine. Nehmen Sie für den Notfall auch einen Maulkorb mit.
+      it: |-
+        In camera trova coperta e ciotola. Nella stube piccola il cane può restare con Lei durante i pasti.
+
+        Nel Parco Nazionale il cane va tenuto sempre al guinzaglio. Porti con sé anche una museruola, per ogni evenienza.
+      en: |-
+        You will find a blanket and bowl in your room. In the small parlour your dog may stay with you at mealtimes.
+
+        In the National Park, dogs must be kept on a lead at all times. Please also carry a muzzle in case you need it.
+    stand: belegt
+
+  - id: nationalpark
+    symbol: mountain
+    titel:
+      de: Nationalpark Stilfserjoch
+      it: Parco Nazionale dello Stelvio
+      en: Stelvio National Park
+    kurz:
+      de: Das ganze Martelltal gehört zum Schutzgebiet. Diese Regeln gelten überall.
+      it: Tutta la Val Martello fa parte dell’area protetta. Queste regole valgono ovunque.
+      en: The whole Martell Valley is part of the protected area. These rules apply everywhere.
+    text:
+      de: |-
+        Das Martelltal liegt vollständig im Nationalpark Stilfserjoch. Er wurde 1935 gegründet, umfasst 130.734 Hektar und reicht bis auf den Gipfel des Ortlers (3.905 m).
+
+        So schützen Sie Tiere und Pflanzen:
+
+        - Bleiben Sie auf den ausgewiesenen Wegen und schließen Sie Gatter hinter sich.
+        - Führen Sie Ihren Hund an der Leine.
+        - Lassen Sie Blumen, Beeren und Pilze stehen.
+        - Machen Sie kein Feuer und nehmen Sie Ihren Abfall wieder mit.
+        - Lassen Sie die Drohne zu Hause; im ganzen Park gilt Flugverbot.
+
+        Vom Leben der Bergbauern erzählt das Besucherzentrum culturamartell im Tal.
+      it: |-
+        La Val Martello si trova interamente nel Parco Nazionale dello Stelvio. Il parco è stato istituito nel 1935, si estende su 130.734 ettari e arriva fino alla cima dell’Ortles (3.905 m).
+
+        Come proteggere animali e piante:
+
+        - Resti sui sentieri segnalati e richiuda i cancelli dei pascoli.
+        - Tenga il cane al guinzaglio.
+        - Non raccolga fiori, bacche o funghi.
+        - Non accenda fuochi e riporti con sé i rifiuti.
+        - Lasci a casa il drone; in tutto il parco vige il divieto di volo.
+
+        Il centro visite culturamartell, in valle, racconta la vita dei contadini di montagna.
+      en: |-
+        The Martell Valley lies entirely within Stelvio National Park. Founded in 1935, the park covers 130,734 hectares and rises to the summit of the Ortler (3,905 m).
+
+        How to protect its animals and plants:
+
+        - Stay on the signed paths and close gates behind you.
+        - Keep your dog on a lead.
+        - Leave flowers, berries and mushrooms where they are.
+        - Do not light fires, and take your litter home with you.
+        - Leave your drone at home; drones are banned throughout the park.
+
+        The culturamartell visitor centre in the valley tells the story of the mountain farmers.
+    bild: nationalpark
+    stand: belegt
+    quellen:
+      - name: Nationalpark Stilfserjoch, Daten und Fakten
+        url: https://www.nationalpark-stelvio.it/de/der-nationalpark/daten-fakten-des-nationalparks.html
+        abgerufen: "2026-12-23"
+      - name: Nationalpark Stilfserjoch, Naturschutz
+        url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+        abgerufen: "2026-12-23"
+      - name: Nationalpark Stilfserjoch, culturamartell
+        url: https://www.nationalpark-stelvio.it/de/erleben/besucherzentren-des-nationalparks/culturamartell.html
+        abgerufen: "2026-12-23"

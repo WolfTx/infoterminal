@@ -1,0 +1,157 @@
+# Wandertour: Südtiroler Erdbeer-Weg als Runde ab Gand
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 36 und 22 aus dem Wanderwegenetz des Landes, dazwischen und ab Gand Gehwege aus OpenStreetMap
+
+id: erdbeerweg
+art: wandern
+typ: wanderung
+reihe: 40
+
+titel:
+  de: Südtiroler Erdbeer-Weg
+  it: Sentiero altoatesino delle fragole
+  en: South Tyrol Strawberry Trail
+kurz:
+  de: Rundweg ab der Haustür, an der Plima entlang und zu den Erdbeerfeldern der Bergbauern.
+  it: Giro ad anello dall’hotel, lungo il rio Plima e tra i campi di fragole dei masi.
+  en: A loop from the front door, along the Plima and past the mountain farms’ strawberry fields.
+text:
+  de: |-
+    Von der Ortsmitte in Gand gehen Sie auf dem Gehweg talauswärts und biegen nach etwa 300 Metern zum Uferweg Nr. 36 ab. Er folgt der Plima bis zum Freizeitzentrum Trattla, wo auch das Besucherzentrum culturamartell steht. Neben der Landesstraße geht es weiter nach Bad Salt und kurz danach über die Brücke. Auf der anderen Talseite führt Weg Nr. 22 durch Wald und an Erdbeerfeldern und Höfen vorbei nach Gand zurück.
+
+    Das Martelltal gilt als höchstgelegenes Erdbeeranbaugebiet Europas. Tafeln am Weg erklären Geschichte, Botanik und Anbau der Erdbeere. Folgen Sie unterwegs dem Erdbeer-Symbol.
+  it: |-
+    Dal centro di Ganda si segue il marciapiede verso valle e dopo circa 300 metri si svolta sul sentiero n. 36, che costeggia il rio Plima fino al centro ricreativo Trattla, dove si trova anche il centro visite culturamartell. Si prosegue accanto alla strada provinciale fino a Bagni di Salto e poco dopo si attraversa il ponte. Sull’altro versante il sentiero n. 22 riporta a Ganda tra boschi, campi di fragole e masi.
+
+    La Val Martello è considerata la zona di coltivazione di fragole più alta d’Europa. I pannelli lungo il percorso illustrano storia, botanica e coltivazione della fragola. Segua il simbolo della fragola.
+  en: |-
+    From the centre of Gand, follow the pavement down the valley and after about 300 metres turn off onto riverside path 36. It runs beside the Plima to the Trattla leisure centre, which is also home to the culturamartell visitor centre. Continue alongside the main road to Bad Salt and cross the bridge just beyond it. On the other side of the valley, path 22 leads back to Gand through woodland and past strawberry fields and farms.
+
+    The Martell Valley is regarded as Europe’s highest strawberry-growing area. Boards along the trail cover the history, botany and cultivation of the strawberry. Follow the strawberry symbol.
+
+achtung:
+  de: Weg Nr. 22 ist werktags teilweise gesperrt und umgeleitet, am Wochenende frei. Fragen Sie vorher an der Rezeption.
+  it: Nei feriali il sentiero n. 22 è in parte chiuso e deviato, nel fine settimana è libero. Chieda prima alla reception.
+  en: On weekdays path 22 is partly closed, with diversions; at weekends it is open. Please ask at reception first.
+
+schwierigkeit: leicht
+dauerMinuten: 150
+laengeKm: 7.2
+aufstieg: 220
+abstieg: 220
+hoechsterPunkt: 1289
+tiefsterPunkt: 1138
+rundweg: true
+saison:
+  von: 1
+  bis: 12
+  text:
+    de: Ganzjährig
+    it: Tutto l’anno
+    en: All year round
+
+start:
+  name: { de: Gand, it: Ganda, en: Gand }
+  lat: 46.55486
+  lon: 10.78139
+  hoehe: 1270
+  haltestelle:
+    name: { de: "Martell, Gand", it: "Martello, Gand", en: "Martell, Gand" }
+    linien: ["262"]
+    gehminuten: 2
+    halt: gand
+  vomHotel:
+    de: Start vor der Haustür.
+    it: Partenza direttamente dall’hotel.
+    en: Starts at the front door.
+
+wegpunkte:
+  - name: culturamartell, Trattla
+    lat: 46.57109
+    lon: 10.79575
+    hoehe: 1142
+  - name: { de: Bad Salt, it: Bagni di Salto, en: Bad Salt }
+    lat: 46.57309
+    lon: 10.80212
+    hoehe: 1156
+
+wegnummern: ["36", "22"]
+
+einkehr:
+  - name: Café Bar Trattla
+    text:
+      de: Beim Freizeitzentrum, direkt am Weg. Montags Ruhetag.
+      it: Presso il centro ricreativo, direttamente sul percorso. Chiuso il lunedì.
+      en: At the leisure centre, right on the trail. Closed on Mondays.
+    kontakt:
+      telefon: "+39 334 3022002"
+      email: bar.trattla@gmail.com
+      adresse: { de: "Trattla 246, Martell", it: "Trattla 246, Martello", en: "Trattla 246, Martell" }
+    lat: 46.57121
+    lon: 10.79448
+  - name: Bistro Martell Mountains
+    text:
+      de: Nahe am Uferweg in Ennewasser. Donnerstags Ruhetag, im Winter nur zeitweise geöffnet.
+      it: Vicino al sentiero lungo il rio, a Transacqua. Chiuso il giovedì, in inverno aperto solo in alcuni periodi.
+      en: Close to the riverside path in Ennewasser. Closed on Thursdays, with limited opening in winter.
+    kontakt:
+      telefon: "+39 331 3005550"
+      email: info@martellmountains.com
+      web: https://www.martellmountains.com
+      adresse: { de: "Ennewasser 156, Martell", it: "Transacqua 156, Martello", en: "Ennewasser 156, Martell" }
+    lat: 46.56261
+    lon: 10.78695
+
+hinweise:
+  - de: "Abkürzen können Sie in Trattla: Dort hält der Bus 262 nach Gand."
+    it: Per accorciare il giro, a Trattla può prendere l’autobus 262 fino alla fermata Gand.
+    en: To cut the walk short, you can catch bus 262 from Trattla back to Gand.
+  - de: Der Weg führt an Höfen vorbei und über private Grundstücke. Bitte bleiben Sie auf dem Weg, pflücken Sie keine Beeren und führen Sie Ihren Hund an der Leine.
+    it: Il sentiero passa accanto ai masi e su terreni privati. La preghiamo di restare sul percorso, di non raccogliere le fragole e di tenere il cane al guinzaglio.
+    en: The trail passes farms and crosses private land. Please keep to the path, do not pick the berries and keep your dog on a lead.
+  - de: Der Weg ist das ganze Jahr begehbar, im Winter kann er verschneit oder vereist sein.
+    it: Il sentiero è percorribile tutto l’anno; in inverno può essere innevato o ghiacciato.
+    en: The trail can be walked all year round; in winter it may be snowy or icy.
+
+bild: martell-dorf
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 36 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12165449
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 22 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12163781
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Verbindungsstücke, Gehwege, Lage der Betriebe)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Südtiroler Erdbeer-Weg
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/themenwanderungen/121146533-suedtiroler-erdbeer-weg.html
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Südtiroler Erdbeer-Weg, Variante
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/themenwanderungen/121146480-suedtiroler-erdbeer-weg-variante.html
+    abgerufen: "2026-12-23"
+  - name: suedtirol.info, Südtiroler Erdbeer-Weg Variante (Teilsperre von Weg 22 an Werktagen)
+    url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoie6e052a14cae5f8a33555404153be0a7.suedtiroler-erdbeer-weg-variante.martell
+    abgerufen: "2026-12-23"
+  - name: Associazione turistica Laces-Val Martello, Sentiero altoatesino delle fragole (Tafeln)
+    url: https://www.venosta.net/it/laces-val-martello/vacanze-in-montagna/camminate-escursioni/escursioni-a-tema/121146533-sentiero-altoatesino-delle-fragole.html
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Wanderführer 2020 (Verlauf, private Grundstücke, ganzjährig begehbar)
+    url: https://www.vinschgau.net/media/90ead3db-c190-4bc9-a9bb-cb9826f59370/wanderfuehrer.pdf
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Betriebe und Ruhetage)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"

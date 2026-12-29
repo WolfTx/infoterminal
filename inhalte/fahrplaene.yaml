@@ -1,0 +1,421 @@
+# Fahrpläne & Bahnen: Haltestellen für die Live-Abfahrten, letzte Busse, Hinweise zu Bus und Bahn,
+# Seilbahn St. Martin und Sessellift Tarscher Alm
+#
+# Schema: web/scripts/content-schema.mjs
+#
+# Wann nachsehen?
+# - Jänner 2027: neue Preisliste der Seilbahn St. Martin?
+# - 20.03.2027: Bis dahin gelten die Fahrpläne 250 (Zug) und B250 (Ersatzbus). Danach verschwinden die
+#   Hinweise und Links dazu von selbst („gueltig“), ebenso Meran unter „letzteBusse“; neue eintragen.
+# - April 2027: Zeiten und Preise des Sessellifts Tarscher Alm für die neue Saison. „Geschlossen“ steht
+#   dort bis 5. Mai und verschwindet dann von selbst.
+# - 15.05., 21.06. und 06.09.2027: Der Bus nach Hintermartell fährt wieder täglich, vom 21. Juni bis
+#   5. September mit zusätzlichen Fahrten. Hinweis und „letzteBusse“ wechseln an diesen Tagen von selbst;
+#   nur nachsehen, ob der Fahrplan vom 13.12.2026 dann noch gilt.
+# - 07.11.2027: Danach fährt der Bus nach Hintermartell nur noch an Wochenenden und Feiertagen; Hinweis
+#   und „letzteBusse“ für den Winter eintragen.
+# - Dezember 2027: Fahrplanwechsel, Linie 262 neu prüfen (letzte Busse, Wintertage nach Hintermartell).
+#
+# Haltestellen und Hinweise haben im Schema kein Feld für Quellen. Belege, abgerufen am 23.12.2026:
+# - Linie 262, ab 13.12.2026: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+# - Zug 250, 13.12.2026 bis 20.03.2027: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+# - Ersatzbus B250, 13.12.2026 bis 20.03.2027: https://www.suedtirolmobil.info/fileadmin/pdf/2027/B250_20261213.pdf
+# - Vinschger Bahn seit 13.12.2026: https://www.suedtirolmobil.info/de/news/sperren/faq-vinschgau
+#   Dort steht an einer älteren Stelle noch, der Ersatzverkehr ende am 13.12.2026. Der Fahrplan der
+#   B250 und die Fahrplanauskunft zeigen, dass er weiterfährt.
+# - Verbindungen, Haltestellen und Steige: Fahrplanauskunft der STA (efa.sta.bz.it), geprüft für
+#   Werktage, Samstag, Sonntag, 24. und 25.12.
+# - Fahrkarten: https://www.suedtirolmobil.info/de/tickets/ticketing-system-und-fahrschein-entwertung
+# - Auskunft: https://www.suedtirolmobil.info/de/service-und-kontakt (Mo bis Sa 6:30 bis 20:00,
+#   So und Feiertag 8:00 bis 20:00; die Seite „Fahrpläne“ nennt 6:00 bzw. 7:30 als Beginn)
+# - Lage der Haltestelle Gand: OpenStreetMap (ODbL)
+#
+# Talauswärts an der Hauptstraße liegt die Haltestelle Gstattlegg, it:22021:133. Dort halten alle Busse der Linie 262 von und nach Goldrain, aber nicht die Busse von
+# Martell Dorf nach Hintermartell.
+
+haltestellen:
+  - id: gand
+    name: Martell, Gand
+    efa: it:22021:3398
+    art: bus
+    titel:
+      de: Martell, Gand
+      it: Martello, Gand
+      en: Martell, Gand
+    weg:
+      de: "Gleich vor dem Haus, an der Straße nach Martell Dorf neben der Feuerwehr. Die Busse nach Goldrain und nach Hintermartell halten am selben Steig; achten Sie auf das Ziel am Bus. Alle Busse talauswärts halten in Goldrain, nur der nach Latsch nicht am Bahnhof."
+      it: "Proprio davanti all’hotel, lungo la strada per Martello Paese, accanto alla caserma dei vigili del fuoco. Gli autobus per Coldrano e quelli per l’alta valle fermano nello stesso punto: controlli la destinazione indicata sull’autobus. Tutti gli autobus verso valle fermano a Coldrano; solo quello per Laces non passa dalla stazione."
+      en: "Right outside the hotel, on the road to Martell village next to the fire station. Buses to Goldrain and to the upper valley stop at the same place, so check the destination on the bus. All buses down the valley stop in Goldrain; only the one to Latsch does not call at the station."
+
+  - id: goldrain
+    name: Goldrain, Bahnhof
+    efa: it:22021:123
+    art: bahn
+    titel:
+      de: Goldrain, Bahnhof
+      it: Coldrano, Stazione
+      en: Goldrain, Bahnhof
+    weg:
+      de: Ab Gand fahren Sie 18 Minuten mit der Linie 262. Der Bus hält am Bahnhof; dort fahren die Züge nach Meran und Mals ab. Zurück nach Gand kommen Sie mit jedem Bus nach Martell Dorf.
+      it: Dalla fermata Gand sono 18 minuti con la linea 262. L’autobus ferma alla stazione, da dove partono i treni per Merano e Malles. Per tornare alla fermata Gand va bene qualsiasi autobus per Martello Paese.
+      en: Bus 262 takes 18 minutes from Gand. It stops at the station, where trains leave for Merano and Mals. To get back to Gand, take any bus to Martell Dorf.
+
+  - id: latsch
+    name: Latsch, Bahnhof
+    efa: it:22021:144
+    art: bahn
+    titel:
+      de: Latsch, Bahnhof
+      it: Laces, Stazione
+      en: Latsch, Bahnhof
+    weg:
+      de: Mit der Linie 262 nach Goldrain, dann eine Station mit dem Zug Richtung Meran. Vom Bahnhof sind es rund 500 Meter zur Talstation der Seilbahn St. Martin.
+      it: Con la linea 262 fino a Coldrano, poi una fermata in treno in direzione Merano. Dalla stazione ferroviaria alla stazione a valle della funivia San Martino ci sono circa 500 metri.
+      en: Take bus 262 to Goldrain, then the train towards Merano for one stop. From the station it is about 500 metres to the valley station of the St. Martin cable car.
+
+# Tafel „Letzter Bus zurück“: Abfahrt der letzten Verbindung nach Gand, „werktags“ von Montag bis
+# Samstag, „sonntags“ auch an Feiertagen. Was hier steht, steht nicht noch einmal in den Hinweisen.
+letzteBusse:
+  - ort: { de: Goldrain, it: Coldrano, en: Goldrain }
+    werktags: "20:08"
+    sonntags: "18:08"
+
+  # Der nächste B250 um 19:23 bzw. 17:23 Uhr kommt in Goldrain in der Minute an, in der der letzte Bus abfährt.
+  - gueltig: { bis: "2027-03-20" }
+    ort: { de: Meran, it: Merano, en: Merano }
+    dazu: { de: "Ersatzbus B250, in Goldrain umsteigen", it: "autobus B250, cambio a Coldrano", en: "B250 replacement bus, change in Goldrain" }
+    werktags: "18:53"
+    sonntags: "16:53"
+
+  # An welchen Tagen, steht in den Hinweisen unter „Nach Hintermartell“.
+  - gueltig: { bis: "2027-05-14" }
+    ort: { de: Biathlonzentrum, it: Centro biathlon, en: Biathlon centre }
+    dazu: { de: fährt nicht jeden Tag, it: non circola tutti i giorni, en: does not run every day }
+    werktags: "16:15"
+    sonntags: "16:15"
+  - gueltig: { bis: "2027-05-14" }
+    ort: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    dazu: { de: fährt nicht jeden Tag, it: non circola tutti i giorni, en: does not run every day }
+    werktags: "16:00"
+    sonntags: "16:00"
+  - gueltig: { von: "2027-05-15", bis: "2027-06-20" }
+    ort: { de: Biathlonzentrum, it: Centro biathlon, en: Biathlon centre }
+    werktags: "16:15"
+    sonntags: "16:15"
+  - gueltig: { von: "2027-05-15", bis: "2027-06-20" }
+    ort: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    werktags: "16:00"
+    sonntags: "16:00"
+  - gueltig: { von: "2027-06-21", bis: "2027-09-05" }
+    ort: { de: Biathlonzentrum, it: Centro biathlon, en: Biathlon centre }
+    werktags: "17:55"
+    sonntags: "17:55"
+  - gueltig: { von: "2027-06-21", bis: "2027-09-05" }
+    ort: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    werktags: "17:40"
+    sonntags: "17:40"
+  - gueltig: { von: "2027-09-06", bis: "2027-11-07" }
+    ort: { de: Biathlonzentrum, it: Centro biathlon, en: Biathlon centre }
+    werktags: "16:15"
+    sonntags: "16:15"
+  - gueltig: { von: "2027-09-06", bis: "2027-11-07" }
+    ort: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    werktags: "16:00"
+    sonntags: "16:00"
+
+hinweise:
+  - titel: { de: Nach Goldrain und Schlanders, it: Per Coldrano e Silandro, en: To Goldrain and Schlanders }
+    text:
+      de: "Ab Gand mit der Linie 262: Montag bis Samstag etwa stündlich bis 20:31 Uhr, an Sonn- und Feiertagen seltener, von 8:31 bis 18:31 Uhr. Bis Schlanders fahren nur einige Busse."
+      it: "Dalla fermata Gand con la linea 262: dal lunedì al sabato circa ogni ora fino alle 20:31, la domenica e nei festivi meno spesso, dalle 8:31 alle 18:31. Solo alcune corse proseguono fino a Silandro."
+      en: "From Gand by bus 262: about once an hour until 20:31 from Monday to Saturday, less often on Sundays and public holidays, from 8:31 to 18:31. Only some buses continue to Schlanders."
+
+  - gueltig: { bis: "2027-05-14" }
+    titel: { de: Nach Hintermartell, it: Verso l’alta valle, en: To the upper valley }
+    text:
+      de: Ab Gand um 9:35, 10:42, 13:44 und 15:16 Uhr zum Biathlonzentrum, zum Zufrittsee und zur Enzianhütte. Der Bus fährt bis 14. Mai nur samstags, sonntags und an Feiertagen, dazu täglich vom 24. Dezember bis 6. Jänner, vom 6. bis 14. Februar und vom 25. bis 30. März.
+      it: Dalla fermata Gand alle 9:35, 10:42, 13:44 e 15:16 per il centro biathlon, il Lago di Gioveretto e il Rifugio Genziana. Fino al 14 maggio l’autobus circola solo il sabato, la domenica e nei festivi, e inoltre ogni giorno dal 24 dicembre al 6 gennaio, dal 6 al 14 febbraio e dal 25 al 30 marzo.
+      en: From Gand at 9:35, 10:42, 13:44 and 15:16 to the biathlon centre, the Zufrittsee reservoir and the Enzianhütte. Until 14 May, the bus runs only on Saturdays, Sundays and public holidays, plus daily from 24 December to 6 January, 6 to 14 February and 25 to 30 March.
+
+  - gueltig: { von: "2027-05-15", bis: "2027-06-20" }
+    titel: { de: Nach Hintermartell, it: Verso l’alta valle, en: To the upper valley }
+    text:
+      de: Jeden Tag ab Gand um 9:35, 10:42, 13:44 und 15:16 Uhr zum Biathlonzentrum, zum Zufrittsee und zur Enzianhütte.
+      it: Ogni giorno dalla fermata Gand alle 9:35, 10:42, 13:44 e 15:16 per il centro biathlon, il Lago di Gioveretto e il Rifugio Genziana.
+      en: Every day from Gand at 9:35, 10:42, 13:44 and 15:16 to the biathlon centre, the Zufrittsee reservoir and the Enzianhütte.
+
+  - gueltig: { von: "2027-06-21", bis: "2027-09-05" }
+    titel: { de: Nach Hintermartell, it: Verso l’alta valle, en: To the upper valley }
+    text:
+      de: Jeden Tag ab Gand um 8:35, 9:35, 9:42, 10:42, 10:49, 11:49, 13:44, 14:32, 15:16, 15:57 und 17:06 Uhr zum Biathlonzentrum, zum Zufrittsee und zur Enzianhütte.
+      it: Ogni giorno dalla fermata Gand alle 8:35, 9:35, 9:42, 10:42, 10:49, 11:49, 13:44, 14:32, 15:16, 15:57 e 17:06 per il centro biathlon, il Lago di Gioveretto e il Rifugio Genziana.
+      en: Every day from Gand at 8:35, 9:35, 9:42, 10:42, 10:49, 11:49, 13:44, 14:32, 15:16, 15:57 and 17:06 to the biathlon centre, the Zufrittsee reservoir and the Enzianhütte.
+
+  - gueltig: { von: "2027-09-06", bis: "2027-11-07" }
+    titel: { de: Nach Hintermartell, it: Verso l’alta valle, en: To the upper valley }
+    text:
+      de: Bis 7. November jeden Tag ab Gand um 9:35, 10:42, 13:44 und 15:16 Uhr zum Biathlonzentrum, zum Zufrittsee und zur Enzianhütte.
+      it: Fino al 7 novembre ogni giorno dalla fermata Gand alle 9:35, 10:42, 13:44 e 15:16 per il centro biathlon, il Lago di Gioveretto e il Rifugio Genziana.
+      en: Until 7 November, every day from Gand at 9:35, 10:42, 13:44 and 15:16 to the biathlon centre, the Zufrittsee reservoir and the Enzianhütte.
+
+  - gueltig: { bis: "2027-03-20" }
+    titel: { de: Weiter nach Meran und Mals, it: Proseguire per Merano e Malles, en: On to Merano and Mals }
+    text:
+      de: Ab Goldrain fahren die Züge jede Stunde, der Ersatzbus B250 jede halbe Stunde, abends stündlich. Der B250 passt meist besser zur Linie 262, nimmt aber keine Fahrräder mit. In Latsch hält er nicht am Bahnhof, sondern bei der Pfarrkirche.
+      it: Da Coldrano i treni partono ogni ora, l’autobus sostitutivo B250 ogni mezz’ora, la sera ogni ora. Di solito il B250 ha coincidenze migliori con la linea 262, ma non trasporta biciclette. A Laces non ferma alla stazione, ma presso la chiesa parrocchiale.
+      en: From Goldrain, trains run every hour and the B250 replacement bus every half hour (hourly in the evening). The B250 usually connects better with bus 262 but does not carry bicycles. In Latsch it stops by the parish church, not at the station.
+
+  - gueltig: { bis: "2027-03-20" }
+    titel: { de: Vinschger Bahn, it: Ferrovia della Val Venosta, en: Vinschgau railway }
+    text:
+      de: Die Züge fahren seit dem 13. Dezember 2026 wieder durchgehend zwischen Meran und Mals. In Meran klappt der Anschluss Richtung Bozen nicht immer; planen Sie dort etwas Zeit ein.
+      it: Dal 13 dicembre 2026 i treni viaggiano di nuovo senza cambi tra Merano e Malles. A Merano la coincidenza per Bolzano non è sempre garantita; calcoli un po’ di margine.
+      en: Since 13 December 2026, trains have again been running between Merano and Mals without a change. Connections in Merano towards Bolzano are not always guaranteed, so allow some extra time.
+
+  - titel: { de: Fahrkarten, it: Biglietti, en: Tickets }
+    text:
+      de: Beim Busfahrer, auch mit Kredit- oder Debitkarte, oder in der App südtirolmobil. Halten Sie Fahrkarte oder Guest Pass zu Beginn jeder Fahrt vor den blauen Entwerter, beim Zug schon am Bahnhof. Fahrkarten aus der App entwerten Sie in der App.
+      it: Dall’autista, anche con carta di credito o di debito, o nell’app altoadigemobilità. All’inizio di ogni viaggio avvicini il biglietto o il Guest Pass all’obliteratrice blu, per il treno già in stazione. I biglietti dell’app si convalidano nell’app.
+      en: From the bus driver, who also accepts credit and debit cards, or in the südtirolmobil app. Hold your ticket or Guest Pass up to the blue validator at the start of every journey; for trains, do this at the station before boarding. App tickets are validated in the app.
+
+  - titel: { de: Auskunft, it: Informazioni, en: Information }
+    text:
+      de: "Bus und Bahn: +39 0471 220880, dann Taste 1, täglich bis 20:00 Uhr."
+      it: "Autobus e treni: +39 0471 220880, poi tasto 1, ogni giorno fino alle 20:00."
+      en: "Buses and trains: +39 0471 220880, then press 1, daily until 20:00."
+
+# Bei „zeiten“ sind „von“ und „bis“ der Zeitraum, in dem der Fahrplan gilt (JJJJ-MM-TT). Unter
+# „fenster“ steht von der ersten bis zur letzten Fahrt, mit einer Pause also zweimal; daraus wird die
+# Aussage, ob die Bahn gerade fährt. Eine leere Liste heißt geschlossen. Der Text nennt die einzelnen
+# Fahrten. Bei „preise“ stehen zwei Beträge für einfach / hin und zurück.
+#
+# „odh“ ist die Kennung des Eintrags im Open Data Hub (CC0, Lizenzgeber lts.it):
+#   https://tourism.api.opendatahub.com/v1/ODHActivityPoi/<odh>, Feld „IsOpen“ (true/false).
+# Abruf am 23.12.2026: St. Martin true, Tarscher Alm false. Das Feld beschreibt die Saison, nicht den
+# laufenden Betrieb: Auch in der Mittagspause stand St. Martin auf true, und beide Einträge wurden
+# zuletzt am 02.11.2026 geändert. Nur „false“ zählt deshalb: Dann steht „Geschlossen“ da, was auch
+# immer der Fahrplan sagt.
+bahnen:
+  - id: st-martin
+    odh: smgpoi5e2cdb1f3438e8861894c7c5619b56ae
+    titel:
+      de: Seilbahn St. Martin im Kofel
+      it: Funivia San Martino
+      en: St. Martin im Kofel cable car
+    text:
+      de: |-
+        Von Latsch fahren Sie in 8 Minuten auf den Sonnenberg, 1.100 Höhenmeter hinauf nach St. Martin im Kofel. Das Bergdorf mit seinen Höfen liegt auf 1.740 m. Oben beginnen Höhenwege mit Blick über den Vinschgau und auf die Ortlergruppe.
+
+        Die Talstation ist rund 500 Meter vom Bahnhof Latsch entfernt. Im Guest Pass ist die Fahrt nicht enthalten, sie kostet damit aber 1 € weniger. Kinder unter 6 Jahren fahren frei. Die Preise stammen aus der Preisliste 2026.
+      it: |-
+        Da Laces la funivia sale in 8 minuti sul Monte Sole: 1.100 metri di dislivello fino a San Martino, un paesino di montagna con i suoi masi, a 1.740 m. Da lì partono sentieri in quota con vista sulla Val Venosta e sul gruppo dell’Ortles.
+
+        La stazione a valle dista circa 500 metri dalla stazione ferroviaria di Laces. La corsa non è compresa nel Guest Pass, ma con il pass costa 1 € in meno. I bambini sotto i 6 anni viaggiano gratis. I prezzi sono quelli del listino 2026.
+      en: |-
+        From Latsch, the cable car takes 8 minutes to climb 1,100 metres up the Sonnenberg to St. Martin im Kofel, a village of mountain farms at 1,740 m. High-level trails start there, with views across the Vinschgau valley and of the Ortler Range.
+
+        The valley station is about 500 metres from Latsch railway station. The ride is not covered by the Guest Pass, but costs €1 less with it. Children under 6 travel free. Prices are from the 2026 price list.
+    saison:
+      de: Ganzjährig
+      it: Tutto l’anno
+      en: All year round
+    zeiten:
+      # Offen: Die Webseite des Betreibers nennt im Winter auch Fahrten um 12:00 und 17:30 Uhr, die
+      # Preisliste 2026 (PDF vom 14.01.2026) führt beide nicht. Beim Betreiber nachfragen; an den
+      # Fenstern ändert die Antwort nichts.
+      - von: "2026-11-01"
+        bis: "2027-03-31"
+        fenster: [{ von: "7:00", bis: "12:30" }, { von: "14:00", bis: "18:00" }]
+        text:
+          de: "7:00, 7:30, 8:30, 9:30, 10:30, 11:30 und 12:30 Uhr, dann 14:00, 15:00, 16:00, 17:00 und 18:00 Uhr. Fahrräder den ganzen Tag, außer zu Ostern."
+          it: "Alle 7:00, 7:30, 8:30, 9:30, 10:30, 11:30 e 12:30, poi alle 14:00, 15:00, 16:00, 17:00 e 18:00. Biciclette tutto il giorno, escluso il periodo di Pasqua."
+          en: "At 7:00, 7:30, 8:30, 9:30, 10:30, 11:30 and 12:30, then at 14:00, 15:00, 16:00, 17:00 and 18:00. Bicycles all day, except at Easter."
+      - von: "2027-04-01"
+        bis: "2027-10-31"
+        fenster: [{ von: "7:00", bis: "12:30" }, { von: "14:00", bis: "18:30" }]
+        text:
+          de: Alle 30 Minuten von 7:00 bis 12:30 Uhr und von 14:00 bis 18:30 Uhr. Fahrräder nur von 7:00 bis 9:00 Uhr und von 15:00 bis 18:00 Uhr.
+          it: Ogni 30 minuti dalle 7:00 alle 12:30 e dalle 14:00 alle 18:30. Biciclette solo dalle 7:00 alle 9:00 e dalle 15:00 alle 18:00.
+          en: Every 30 minutes from 7:00 to 12:30 and from 14:00 to 18:30. Bicycles only from 7:00 to 9:00 and from 15:00 to 18:00.
+    preise:
+      - was:
+          de: Erwachsene, einfach / hin und zurück
+          it: Adulti, sola andata / andata e ritorno
+          en: Adults, one way / return
+        preis: { de: "12,50 € / 16,00 €", it: "12,50 € / 16,00 €", en: "€12.50 / €16.00" }
+      - was:
+          de: Kinder von 6 bis 14 Jahren
+          it: Bambini dai 6 ai 14 anni
+          en: Children aged 6 to 14
+        preis: { de: "7,00 € / 8,00 €", it: "7,00 € / 8,00 €", en: "€7.00 / €8.00" }
+      - was:
+          de: Erwachsene mit Guest Pass
+          it: Adulti con Guest Pass
+          en: Adults with a Guest Pass
+        preis: { de: "11,50 € / 15,00 €", it: "11,50 € / 15,00 €", en: "€11.50 / €15.00" }
+      - was:
+          de: Kinder mit Guest Pass
+          it: Bambini con Guest Pass
+          en: Children with a Guest Pass
+        preis: { de: "6,00 € / 7,00 €", it: "6,00 € / 7,00 €", en: "€6.00 / €7.00" }
+      - was:
+          de: Familien ab 3 Personen, je Erwachsener
+          it: Famiglie di almeno 3 persone, per adulto
+          en: Families of 3 or more, per adult
+        preis: { de: "10,50 € / 13,50 €", it: "10,50 € / 13,50 €", en: "€10.50 / €13.50" }
+      - was:
+          de: Familien ab 3 Personen, je Kind
+          it: Famiglie di almeno 3 persone, per bambino
+          en: Families of 3 or more, per child
+        preis: { de: "5,50 € / 6,50 €", it: "5,50 € / 6,50 €", en: "€5.50 / €6.50" }
+      - was:
+          de: Hund, nur mit Maulkorb
+          it: Cane, solo con museruola
+          en: Dog, muzzle required
+        preis: { de: "6,50 € / 7,50 €", it: "6,50 € / 7,50 €", en: "€6.50 / €7.50" }
+      - was:
+          de: Fahrrad, Bergfahrt / Talfahrt
+          it: Bicicletta, salita / discesa
+          en: Bicycle, uphill / downhill
+        preis: { de: "7,50 € / 4,00 €", it: "7,50 € / 4,00 €", en: "€7.50 / €4.00" }
+    kontakt:
+      name: { de: Bergbahnen Latsch, it: Impianti di risalita Laces, en: Bergbahnen Latsch }
+      telefon: "+39 0473 623109"
+      email: info@bergbahnen-latsch.com
+      web: { de: "https://bergbahnen-latsch.com/de/", it: "https://bergbahnen-latsch.com/it/", en: "https://bergbahnen-latsch.com/en/" }
+      adresse: { de: "Hauptplatz 14, 39021 Latsch", it: "Piazza Principale 14, 39021 Laces", en: "Hauptplatz 14, 39021 Latsch" }
+    lat: 46.6211
+    lon: 10.8665
+    bild: seilbahn-st-martin
+    stand: belegt
+    quellen:
+      - name: Bergbahnen Latsch, Betriebszeiten Seilbahn St. Martin
+        url: https://bergbahnen-latsch.com/de/seilbahn-st-martin/betriebszeiten
+        abgerufen: "2026-12-23"
+      - name: Bergbahnen Latsch, Preise Seilbahn St. Martin 2026
+        url: https://bergbahnen-latsch.com/de/seilbahn-st-martin/preise
+        abgerufen: "2026-12-23"
+      - name: Bergbahnen Latsch, Preisliste 2026 (PDF)
+        url: https://bergbahnen-latsch.com/upload/tinymce/website/4-PL_26_Seilbahn.pdf
+        abgerufen: "2026-12-23"
+      - name: Open Data Hub Südtirol, Seilbahn St. Martin
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi5e2cdb1f3438e8861894c7c5619b56ae
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+      - name: OpenStreetMap, Fußweg vom Bahnhof Latsch
+        url: https://www.openstreetmap.org/copyright
+        abgerufen: "2026-12-23"
+        lizenz: ODbL
+
+  - id: tarscher-alm
+    odh: smgpoi9c6d7b88aac1b6639a63d7e07e0f0052
+    titel:
+      de: Sessellift Tarscher Alm
+      it: Seggiovia Malga di Tarres
+      en: Tarscher Alm chairlift
+    text:
+      de: |-
+        Der Zweiersessellift fährt bei Latsch in 18 Minuten von 1.180 auf 1.940 m hinauf, ins Wandergebiet der Tarscher und der Latscher Alm. Für Mountainbiker gibt es Tageskarten.
+
+        Wann der Lift 2027 fährt, erfahren Sie bei den Bergbahnen Latsch. In der Saison 2026 fuhr er vom 9. Mai bis 18. Oktober ab 9:00 Uhr. Die letzte Fahrt war um 16:45 Uhr, vom 8. Juni bis 6. September um 17:45 Uhr. Von 12:30 bis 14:00 Uhr war Pause, außer am Wochenende und an Feiertagen. Bei schlechtem Wetter bleibt er geschlossen. Kinder unter 6 Jahren fahren frei.
+      it: |-
+        La seggiovia biposto sale in 18 minuti da 1.180 a 1.940 m, sopra Laces, nella zona escursionistica della Malga di Tarres e della Malga di Laces. Per chi va in mountain bike ci sono biglietti giornalieri.
+
+        Per gli orari del 2027 si informi presso gli Impianti di risalita Laces. Nella stagione 2026 era aperta dal 9 maggio al 18 ottobre dalle 9:00. L’ultima corsa era alle 16:45, dall’8 giugno al 6 settembre alle 17:45. Dalle 12:30 alle 14:00 c’era una pausa, tranne nei fine settimana e nei festivi. Con il maltempo resta chiusa. I bambini sotto i 6 anni viaggiano gratis.
+      en: |-
+        Near Latsch, the two-seater chairlift takes 18 minutes to climb from 1,180 to 1,940 m, into the hiking area around the Tarscher Alm and Latscher Alm. Day passes are available for mountain bikers.
+
+        For the 2027 times, please ask Bergbahnen Latsch, the lift operator. In the 2026 season the lift ran from 9 May to 18 October, starting at 9:00. The last ride was at 16:45, or at 17:45 from 8 June to 6 September. There was a break from 12:30 to 14:00, except at weekends and on public holidays. It stays closed in bad weather. Children under 6 travel free.
+    saison:
+      de: Nur im Sommer
+      it: Solo d’estate
+      en: Summer only
+    zeiten:
+      - von: "2026-10-19"
+        bis: "2027-05-05"
+        fenster: []
+        text: { de: Geschlossen, it: Chiusa, en: Closed }
+    preise:
+      - was:
+          de: Erwachsene, einfach / hin und zurück (Saison 2026)
+          it: Adulti, sola andata / andata e ritorno (stagione 2026)
+          en: Adults, one way / return (2026 season)
+        preis: { de: "17,00 € / 21,00 €", it: "17,00 € / 21,00 €", en: "€17.00 / €21.00" }
+      - was:
+          de: Jugendliche von 14 bis 18 Jahren
+          it: Ragazzi dai 14 ai 18 anni
+          en: Young people aged 14 to 18
+        preis: { de: "13,00 € / 16,00 €", it: "13,00 € / 16,00 €", en: "€13.00 / €16.00" }
+      - was:
+          de: Kinder von 6 bis 14 Jahren
+          it: Bambini dai 6 ai 14 anni
+          en: Children aged 6 to 14
+        preis: { de: "9,00 € / 11,00 €", it: "9,00 € / 11,00 €", en: "€9.00 / €11.00" }
+      - was:
+          de: Erwachsene mit Vinschgau Guest Pass
+          it: Adulti con Val Venosta Guest Pass
+          en: Adults with a Vinschgau Guest Pass
+        preis: { de: "12,00 € / 16,00 €", it: "12,00 € / 16,00 €", en: "€12.00 / €16.00" }
+      - was:
+          de: Jugendliche mit Vinschgau Guest Pass
+          it: Ragazzi con Val Venosta Guest Pass
+          en: Young people with a Vinschgau Guest Pass
+        preis: { de: "9,00 € / 12,00 €", it: "9,00 € / 12,00 €", en: "€9.00 / €12.00" }
+      - was:
+          de: Kinder mit Vinschgau Guest Pass
+          it: Bambini con Val Venosta Guest Pass
+          en: Children with a Vinschgau Guest Pass
+        preis: { de: "6,00 € / 8,00 €", it: "6,00 € / 8,00 €", en: "€6.00 / €8.00" }
+    kontakt:
+      name: { de: Bergbahnen Latsch, it: Impianti di risalita Laces, en: Bergbahnen Latsch }
+      telefon: "+39 0473 623109"
+      email: info@bergbahnen-latsch.com
+      web: { de: "https://bergbahnen-latsch.com/de/", it: "https://bergbahnen-latsch.com/it/", en: "https://bergbahnen-latsch.com/en/" }
+      adresse: { de: "Hauptplatz 14, 39021 Latsch", it: "Piazza Principale 14, 39021 Laces", en: "Hauptplatz 14, 39021 Latsch" }
+    lat: 46.5934
+    lon: 10.8926
+    bild: tarscher-alm
+    stand: belegt
+    quellen:
+      - name: Bergbahnen Latsch, Betriebszeiten Sessellift Tarscher Alm
+        url: https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/betriebszeiten
+        abgerufen: "2026-12-23"
+      - name: Bergbahnen Latsch, Preise Sessellift Tarscher Alm, Mai bis Oktober 2026
+        url: https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/preise
+        abgerufen: "2026-12-23"
+      - name: Bergbahnen Latsch, Betriebsstatus
+        url: https://bergbahnen-latsch.com/de/service-info/status
+        abgerufen: "2026-12-23"
+      - name: Open Data Hub Südtirol, Sessellift Tarscher Alm
+        url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi9c6d7b88aac1b6639a63d7e07e0f0052
+        abgerufen: "2026-12-23"
+        lizenz: CC0
+
+links:
+  - titel:
+      de: Fahrplanauskunft südtirolmobil
+      it: Orari altoadigemobilità
+      en: südtirolmobil journey planner
+    url: { de: "https://www.suedtirolmobil.info/de", it: "https://www.suedtirolmobil.info/it", en: "https://www.suedtirolmobil.info/en" }
+  - titel:
+      de: Fahrplan Linie 262 (PDF)
+      it: Orario linea 262 (PDF)
+      en: Bus 262 timetable (PDF)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+  - titel:
+      de: Fahrplan Zug Meran–Mals bis 20. März 2027 (PDF)
+      it: Orario treni Merano–Malles fino al 20 marzo 2027 (PDF)
+      en: Merano–Mals train timetable until 20 March 2027 (PDF)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/250_20261213.pdf
+    gueltig: { bis: "2027-03-20" }
+  - titel:
+      de: Fahrplan Ersatzbus B250 bis 20. März 2027 (PDF)
+      it: Orario autobus sostitutivo B250 fino al 20 marzo 2027 (PDF)
+      en: B250 replacement bus timetable until 20 March 2027 (PDF)
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/B250_20261213.pdf
+    gueltig: { bis: "2027-03-20" }
+  - titel:
+      de: Bergbahnen Latsch
+      it: Impianti di risalita Laces
+      en: Latsch cable car and chairlift
+    url: { de: "https://bergbahnen-latsch.com/de/", it: "https://bergbahnen-latsch.com/it/", en: "https://bergbahnen-latsch.com/en/" }

@@ -1,0 +1,152 @@
+# Radtour: Rennrad auf der Martelltaler Straße, von Goldrain bis ans Talende
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Landesstraße LS/SP 2 aus OpenStreetMap, ab Gand und zurück
+
+id: rennrad-martelltal
+art: rad
+typ: rennrad
+reihe: 120
+
+titel:
+  de: Rennrad auf der Talstraße
+  it: In bici da corsa sulla strada della valle
+  en: Road cycling up the valley
+kurz:
+  de: Von Goldrain 23 km und gut 1.400 Höhenmeter hinauf bis ans Ende des Martelltals.
+  it: Da Coldrano 23 km e oltre 1.400 metri di dislivello fino in fondo alla Val Martello.
+  en: From Goldrain, 23 km and over 1,400 metres of climbing to the head of the Martell Valley.
+text:
+  de: |-
+    Vom Hotel rollen Sie zuerst knapp zehn Kilometer hinunter nach Goldrain. Dort beginnt der eigentliche Anstieg: wieder herauf über Gand, vorbei am Biathlonzentrum und an der Staumauer des Zufrittsees bis zum Parkplatz in Hintermartell auf rund 2.070 Metern.
+
+    Am steilsten sind die Kehren vor der Staumauer und das letzte Stück, beide mit kurzen Rampen um 15 Prozent. Dazwischen wird es mehrmals flach, zum Beispiel am See. Die Straße endet am Parkplatz, zurück geht es auf demselben Weg.
+
+    **Kürzer:** Wer vom Hotel gleich bergauf startet, fährt 26 Kilometer mit rund 830 Höhenmetern.
+  it: |-
+    Dall’hotel si scende dapprima per quasi dieci chilometri fino a Coldrano. Lì comincia la salita vera e propria: si ripassa da Ganda, poi accanto al centro biathlon e alla diga del Lago di Gioveretto, fino al parcheggio in fondo alla valle, a circa 2.070 metri.
+
+    Le parti più ripide sono i tornanti prima della diga e l’ultimo tratto, entrambe con brevi rampe intorno al 15 per cento. In mezzo la strada spiana più volte, ad esempio lungo il lago. Al parcheggio la strada finisce e si torna per la stessa via.
+
+    **Più breve:** partendo in salita direttamente dall’hotel sono 26 chilometri e circa 830 metri di dislivello.
+  en: |-
+    From the hotel you first roll down just under ten kilometres to Goldrain. The climb proper starts there: back up through Gand, past the biathlon centre and the Zufrittsee dam to the car park at the head of the valley, at around 2,070 metres.
+
+    The steepest parts are the hairpins below the dam and the final stretch, both with short ramps of around 15 per cent. In between, the road levels out several times, for example beside the lake. It ends at the car park, so you return the same way.
+
+    **Shorter:** starting uphill straight from the hotel makes it 26 kilometres with about 830 metres of climbing.
+
+schwierigkeit: schwer
+dauerMinuten: 210
+laengeKm: 45.2
+aufstieg: 1470
+abstieg: 1470
+hoechsterPunkt: 2070
+tiefsterPunkt: 660
+rundweg: false
+saison:
+  von: 5
+  bis: 10
+  text:
+    de: Etwa Mai bis Oktober, je nach Schnee
+    it: Da maggio a ottobre circa, a seconda della neve
+    en: Roughly May to October, depending on snow
+
+start:
+  name: { de: Gand, it: Ganda, en: Gand }
+  lat: 46.55486
+  lon: 10.78139
+  hoehe: 1270
+  vomHotel:
+    de: Zur Talstraße sind es nur wenige Meter.
+    it: La strada della valle è a pochi metri.
+    en: The valley road is only a few metres away.
+
+wegpunkte:
+  - name: { de: Goldrain, it: Coldrano, en: Goldrain }
+    lat: 46.61909
+    lon: 10.82488
+    hoehe: 660
+  - name: { de: St. Maria in der Schmelz, it: Santa Maria alla Fonderia, en: St. Maria in der Schmelz }
+    lat: 46.53403
+    lon: 10.75062
+    hoehe: 1540
+  - name: { de: Biathlonzentrum, it: Centro biathlon, en: Biathlon centre }
+    lat: 46.51674
+    lon: 10.72644
+    hoehe: 1720
+  - name: { de: Staumauer Zufrittsee, it: Diga del Lago di Gioveretto, en: Zufrittsee dam }
+    lat: 46.50942
+    lon: 10.72567
+    hoehe: 1850
+  - name: { de: Straßenende Hintermartell, it: Fine della strada, en: End of the road }
+    lat: 46.48617
+    lon: 10.68409
+    hoehe: 2070
+
+wegnummern: []
+
+einkehr:
+  - name: Gasthof Zufritt
+    text:
+      de: An der Straße über dem Zufrittsee, 1,6 km nach der Staumauer. Montags und dienstags Ruhetag (Stand 2026).
+      it: Lungo la strada sopra il Lago di Gioveretto, 1,6 km dopo la diga. Chiuso il lunedì e il martedì (aggiornato al 2026).
+      en: On the road above the Zufrittsee, 1.6 km beyond the dam. Closed on Mondays and Tuesdays (as of 2026).
+    kontakt:
+      telefon: "+39 334 3553688"
+      adresse: { de: "Hintermartell 209, Martell", it: "Alta Valle 209, Martello", en: "Hintermartell 209, Martell" }
+    lat: 46.4994
+    lon: 10.7131
+  - name: { de: Alpengasthof Schönblick, it: Albergo Schönblick, en: Alpengasthof Schönblick }
+    text:
+      de: Kurz vor dem Ende der Straße. Bitte fragen Sie vorher nach, ob geöffnet ist.
+      it: Poco prima della fine della strada. Verifichi prima se è aperto.
+      en: Just before the end of the road. Please check beforehand whether it is open.
+    kontakt:
+      telefon: "+39 0473 744776"
+      email: info@gasthof-schoenblick.it
+      web: https://www.gasthof-schoenblick.it
+      adresse: { de: "Hintermartell 199, Martell", it: "Alta Valle 199, Martello", en: "Hintermartell 199, Martell" }
+    lat: 46.48791
+    lon: 10.6876
+
+hinweise:
+  - de: Nehmen Sie bitte Licht mit. Auf der Strecke liegen drei Tunnel, der längste misst rund 250 Meter.
+    it: Porti le luci per la bici. Lungo il percorso ci sono tre gallerie; la più lunga misura circa 250 metri.
+    en: Please bring lights. There are three tunnels on the route, the longest about 250 metres.
+  - de: Radfahrer berichteten 2026 von Rissen und Spurrillen im Belag. Fahren Sie auf der Abfahrt vorsichtig.
+    it: Nel 2026 alcuni ciclisti hanno segnalato crepe e solchi nell’asfalto. In discesa si raccomanda prudenza.
+    en: In 2026 cyclists reported cracks and ruts in the surface. Please take care on the descent.
+  - de: Am 21. April 2026 endete im Martelltal die zweite Etappe der Tour of the Alps. Es gewann Giulio Pellizzari.
+    it: Il 21 aprile 2026 la seconda tappa del Tour of the Alps si è conclusa in Val Martello. Ha vinto Giulio Pellizzari.
+    en: On 21 April 2026 stage two of the Tour of the Alps finished in the Martell Valley. The winner was Giulio Pellizzari.
+
+komoot: https://www.komoot.com/tour/822458394
+
+bild: stausee
+
+stand: belegt
+quellen:
+  - name: OpenStreetMap-Mitwirkende (Straße, Tunnel, Steigungsschild, Lage der Gasthöfe)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhen)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Climbfinder, Martelltal ab Goldrain
+    url: https://climbfinder.com/en/climbs/martelltal-goldrain-coldrano
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Rennradfahren
+    url: https://www.nationalpark-stelvio.it/de/erleben/radfahren-mountainbiken/rennrad.html
+    abgerufen: "2026-12-23"
+  - name: Tour of the Alps, Etappe 2 vom 21.4.2026
+    url: https://www.tourofthealps.eu/en/news/2026/pellizzari-wins-2026-tour-of-the-alps-stage-2-and-takes-the-green-jersey/
+    abgerufen: "2026-12-23"
+  - name: Tourismusverein Latsch-Martell, Sommerbegleiter 2026 (Gasthöfe, Ruhetage)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: Alpengasthof Schönblick
+    url: https://www.gasthof-schoenblick.it/de
+    abgerufen: "2026-12-23"

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "wlan",
+  "symbol": "wifi",
+  "titel": "Wi-Fi",
+  "textHtml": "<p>Il Wi‑Fi è gratuito.</p>\n<p><strong>Con il telefono:</strong> apra la fotocamera, inquadri il codice QR e tocchi l’avviso che compare.</p>\n<p><strong>Con il computer portatile:</strong> scelga la rete nelle impostazioni Wi‑Fi e inserisca la password, rispettando maiuscole e minuscole.</p>\n<p>Se non funziona, la reception La aiuta volentieri.</p>",
+  "stand": "belegt",
+  "wlan": {
+   "name": "Berghotel Muster-Gast",
+   "passwort": "muster-passwort",
+   "art": "WPA"
+  }
+ }
+]

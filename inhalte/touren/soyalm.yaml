@@ -1,0 +1,131 @@
+# Wandertour: Von der Haltestelle Hölderle auf die Soyalm
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Weg 4 aus dem Wanderwegenetz des Landes, hin und zurück
+
+id: soyalm
+art: wandern
+typ: wanderung
+reihe: 80
+
+titel:
+  de: Auf die Soyalm
+  it: Alla Malga Soy
+  en: Hike to the Soyalm
+kurz:
+  de: Durch den Wald steil hinauf zur Alm auf 2.073 m, zurück auf demselben Weg.
+  it: Salita ripida nel bosco fino alla malga a 2.073 m, ritorno per la stessa via.
+  en: A steep climb through the forest to the hut at 2,073 m, returning the same way.
+text:
+  de: |-
+    Von der Haltestelle Hölderle steigt Weg Nr. 4 durch Nadelwald an und trifft bald auf eine Forststraße. Ein steiles Stück mit wenigen Kehren kostet am meisten Kraft. Danach kommen Sie über eine Holzbrücke und nach einem letzten Anstieg zu den Almwiesen und zur Soyalm. Für den Aufstieg brauchen Sie rund 2 Stunden, hinunter geht es auf demselben Weg.
+  it: |-
+    Dalla fermata Hölderle il sentiero n. 4 sale nel bosco di conifere e incrocia presto una strada forestale. Il tratto più faticoso è una salita ripida con pochi tornanti. Poi si attraversa un ponte di legno e, dopo un’ultima rampa, si arriva ai pascoli e alla Malga Soy. Per la salita calcoli circa due ore; si scende per la stessa via.
+  en: |-
+    From the Hölderle stop, path 4 climbs through conifer forest and soon meets a forest road. The hardest part is a steep stretch with few bends. You then cross a wooden bridge and, after a final climb, reach the meadows and the Soyalm hut. Allow about 2 hours for the ascent; you return the same way.
+
+schwierigkeit: mittel
+dauerMinuten: 210
+laengeKm: 5.2
+aufstieg: 600
+abstieg: 600
+hoechsterPunkt: 2073
+tiefsterPunkt: 1461
+rundweg: false
+saison:
+  von: 6
+  bis: 10
+  text:
+    de: Juni bis Oktober
+    it: Da giugno a ottobre
+    en: June to October
+
+start:
+  name:
+    de: Haltestelle Hölderle
+    it: Fermata Hölderle
+    en: Hölderle bus stop
+  lat: 46.53908
+  lon: 10.76526
+  hoehe: 1462
+  haltestelle:
+    name: Hölderle
+    linien: ["262"]
+    gehminuten: 0
+  parkplatz:
+    de: Wanderparkplatz beim Café Hölderle.
+    it: Parcheggio per escursionisti presso il Café Hölderle.
+    en: Hikers’ car park by Café Hölderle.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in 4 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in 4 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno; l’ultima corsa di ritorno è nel pomeriggio. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes 4 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day, with the last bus back in the afternoon. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Soyalm, it: Malga Soy, en: Soyalm }
+    lat: 46.53481
+    lon: 10.78779
+    hoehe: 2073
+
+wegnummern: ["4"]
+
+einkehr:
+  - name: { de: Soyalm, it: Malga Soy, en: Soyalm }
+    text:
+      de: Das Ziel der Wanderung. Geöffnet etwa von Juni bis Oktober.
+      it: La meta dell’escursione. Aperta all’incirca da giugno a ottobre.
+      en: The destination of the hike. Open roughly from June to October.
+    kontakt:
+      telefon: "+39 338 7951328"
+    lat: 46.53481
+    lon: 10.78779
+  - name: Café Hölderle
+    text:
+      de: Am Ausgangspunkt. Montags Ruhetag.
+      it: Al punto di partenza. Chiuso il lunedì.
+      en: At the start. Closed on Mondays.
+    kontakt:
+      telefon: "+39 0473 744642"
+      adresse: { de: "Hintermartell 17, Martell", it: "Alta Valle 17, Martello", en: "Hintermartell 17, Martell" }
+    lat: 46.53959
+    lon: 10.76628
+
+hinweise:
+  - de: Der Weg ist stellenweise steil. Tragen Sie feste Schuhe und nehmen Sie genug zu trinken mit.
+    it: Il sentiero è a tratti ripido. Indossi scarpe robuste e porti con sé acqua a sufficienza.
+    en: The path is steep in places. Wear sturdy shoes and take enough to drink.
+  - de: Halten Sie Abstand zu Weidetieren, schließen Sie die Gatter und führen Sie Hunde an der Leine.
+    it: Mantenga la distanza dagli animali al pascolo, richiuda i cancelli e tenga i cani al guinzaglio.
+    en: Keep your distance from grazing animals, close gates behind you and keep dogs on a lead.
+
+bild: soyalm
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 4 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12167335
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestelle, Parkplatz)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Zur Soy Alm
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/wandern-im-martelltal/121146982-zur-soy-alm.html
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Soyalm vom Gasthof Hölderle
+    url: https://www.almenrausch.at/touren/detail/soyalm-2072-m-vom-gasthof-hoelderle/
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Höhe, Öffnung, Ruhetag)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

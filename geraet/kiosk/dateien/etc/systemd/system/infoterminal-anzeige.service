@@ -1,0 +1,46 @@
+[Unit]
+Description=Info-Terminal: Anzeige
+# Bewusst nur eine Reihenfolge: Steht der Server auf dem Webspace, gibt es den hier nicht.
+After=infoterminal-server.service systemd-logind.service dbus.socket getty@tty1.service plymouth-quit.service
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=0
+
+[Service]
+User=kiosk
+WorkingDirectory=~
+PAMName=infoterminal-anzeige
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+# Alles, was das Gerät meldet, steht unter einem Namen: journalctl -t infoterminal
+SyslogIdentifier=infoterminal
+UtmpIdentifier=tty1
+UtmpMode=user
+
+# Der Browser bekommt aus den Einstellungen nur, was er braucht: Kennwörter bleiben draußen.
+RuntimeDirectory=infoterminal-anzeige
+RuntimeDirectoryMode=0750
+ExecStartPre=+/usr/bin/infoterminal anzeige --vorbereiten
+Environment=INFOTERMINAL_KONFIG=/run/infoterminal-anzeige
+Environment=INFOTERMINAL_DATEN=/home/kiosk/infoterminal
+# Mauszeiger ohne Bild, denn viele Touchrahmen melden sich auch als Maus.
+Environment=XCURSOR_PATH=/run/infoterminal-anzeige/zeiger
+# Auch ohne angesteckten Touchrahmen soll ein Bild kommen.
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+Environment=LIBSEAT_BACKEND=logind
+
+# Cage zeigt genau ein Programm im Vollbild und endet mit ihm. Ohne -s schaltet es auf keine
+# andere Konsole um.
+ExecStart=/usr/bin/cage -d -- /usr/bin/setpriv --pdeathsig TERM -- /usr/bin/infoterminal anzeige
+# Von innen nach außen beenden: Verlöre der Browser zuerst sein Fenster, sähe das wie ein Absturz
+# aus. TTYVHangup darf deshalb nicht dazu: Es träfe Cage schon vor diesem Befehl.
+ExecStop=+/usr/bin/setpriv --reuid=kiosk --regid=kiosk --init-groups -- /usr/bin/infoterminal stopp
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

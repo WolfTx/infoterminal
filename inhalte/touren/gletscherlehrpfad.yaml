@@ -1,0 +1,188 @@
+# Wandertour: Gletscherlehrpfad vom Talschluss zur Marteller Hütte
+#
+# Schema: web/scripts/content-schema.mjs
+# Linie: Wege 151, 103, 150, 31A, 37 und 40 aus dem Wanderwegenetz des Landes
+
+id: gletscherlehrpfad
+art: wandern
+typ: bergtour
+reihe: 90
+
+titel:
+  de: Gletscherlehrpfad
+  it: Sentiero glaciologico
+  en: Glacier Trail
+kurz:
+  de: Neun Etappen zur Geschichte der Gletscher, mit Einkehr in der Marteller Hütte.
+  it: Nove tappe dedicate alla storia dei ghiacciai, con sosta al Rifugio Martello.
+  en: A nine-stage trail on the history of the glaciers, with a stop at the Marteller Hütte.
+text:
+  de: |-
+    Der Rundweg ist in neun Etappen gegliedert. An den Rastpunkten erklären Tafeln, wie das Eis das Tal geformt hat.
+
+    Von der Enzianhütte gehen Sie zur Zufallhütte und weiter zur alten Staumauer von 1893, die das Tal vor ausbrechendem Gletscherwasser schützen sollte. Danach kommt das schwierigste Stück: Neben einem Wasserfall überwindet Weg Nr. 37 eine felsige Stufe von rund 200 Höhenmetern. Oben gehen Sie durch die Moränen des Hohenferners und erreichen die Marteller Hütte. Über Weg Nr. 103 kommen Sie zurück zur Staumauer und am Rand der Plimaschlucht hinunter zum Ausgangspunkt.
+  it: |-
+    Il percorso ad anello è diviso in nove tappe. Nei punti di sosta i pannelli spiegano come il ghiaccio abbia modellato la valle.
+
+    Dal Rifugio Genziana si raggiunge il Rifugio Nino Corsi e poi la vecchia diga del 1893, costruita per proteggere la valle dalle piene glaciali. Segue il tratto più difficile: accanto a una cascata il sentiero n. 37 supera un gradino roccioso di circa 200 metri di dislivello. In alto si cammina tra le morene della Vedretta Alta e si arriva al Rifugio Martello. Il sentiero n. 103 riporta alla diga; da lì si scende lungo il bordo della gola del Plima al punto di partenza.
+  en: |-
+    This loop is divided into nine stages. Boards at the rest points explain how ice shaped the valley.
+
+    From the Enzianhütte you walk to the Zufallhütte and on to the old dam of 1893, built to protect the valley from glacial floods. Then comes the hardest part: beside a waterfall, path 37 climbs a rocky step about 200 metres high. At the top you walk among the moraines of the Hohenferner glacier and reach the Marteller Hütte. Path 103 leads back to the dam, and from there you descend along the edge of the Plima Gorge to the start.
+
+schwierigkeit: mittel
+dauerMinuten: 270
+laengeKm: 9.3
+aufstieg: 580
+abstieg: 580
+hoechsterPunkt: 2618
+tiefsterPunkt: 2050
+rundweg: true
+saison:
+  von: 7
+  bis: 9
+  text:
+    de: Juli bis September
+    it: Da luglio a settembre
+    en: July to September
+
+start:
+  name:
+    de: Haltestelle Enzianhütte
+    it: Fermata Rifugio Genziana
+    en: Enzianhütte bus stop
+  lat: 46.48822
+  lon: 10.68743
+  hoehe: 2048
+  haltestelle:
+    name: { de: Enzianhütte, it: Rifugio Genziana, en: Enzianhütte }
+    linien: ["262"]
+    gehminuten: 0
+  parkplatz:
+    de: Parkplatz Hintermartell am Ende der Straße, gebührenpflichtig.
+    it: Parcheggio in fondo alla valle, alla fine della strada, a pagamento.
+    en: Hintermartell car park at the end of the road; a charge applies.
+  vomHotel:
+    de: Mit der Linie 262 ab der Haltestelle Gand in rund 30 Minuten. Von Mitte Mai bis Anfang November fährt der Bus täglich so weit ins Tal; der letzte Bus zurück fährt am Nachmittag. Die Abfahrten stehen unter „Fahrpläne & Bahnen“.
+    it: Con la linea 262 dalla fermata Gand in circa 30 minuti. Da metà maggio a inizio novembre l’autobus arriva fin qui ogni giorno; l’ultima corsa di ritorno è nel pomeriggio. Gli orari sono alla voce «Orari e funivie».
+    en: Bus 262 takes about 30 minutes from the Gand stop. From mid-May to early November it runs this far up the valley every day, with the last bus back in the afternoon. Departure times are listed under “Buses, trains & lifts”.
+
+wegpunkte:
+  - name: { de: Zufallhütte, it: Rifugio Nino Corsi, en: Zufallhütte }
+    lat: 46.48152
+    lon: 10.67918
+    hoehe: 2264
+  - name: { de: Alte Staumauer, it: Vecchia diga, en: Old dam }
+    lat: 46.4761
+    lon: 10.6773
+    hoehe: 2315
+  - name: { de: Marteller Hütte, it: Rifugio Martello, en: Marteller Hütte }
+    lat: 46.46964
+    lon: 10.67306
+    hoehe: 2610
+
+wegnummern: ["151", "103", "150", "31A", "37", "40"]
+
+einkehr:
+  - name: { de: Marteller Hütte, it: Rifugio Martello, en: Marteller Hütte }
+    text:
+      de: Im höchsten Teil des Rundwegs. Geöffnet etwa von Mitte Juni bis Anfang Oktober.
+      it: Nella parte più alta del giro. Aperto all’incirca da metà giugno a inizio ottobre.
+      en: On the highest part of the loop. Open roughly from mid-June to early October.
+    kontakt:
+      telefon: "+39 335 5687235"
+      email: martellerhuette@gmail.com
+      web: { de: "https://www.martellerhuette.com", it: "https://www.martellerhuette.com/it/", en: "https://www.martellerhuette.com/en/" }
+    lat: 46.46964
+    lon: 10.67306
+  - name: { de: Zufallhütte, it: Rifugio Nino Corsi, en: Zufallhütte }
+    text:
+      de: Am Rundweg. Geöffnet etwa von Mitte Juni bis Oktober.
+      it: Lungo il percorso. Aperto all’incirca da metà giugno a ottobre.
+      en: On the loop. Open roughly from mid-June to October.
+    kontakt:
+      telefon: "+39 335 6306603"
+      email: info@zufallhuette.com
+      web: { de: "https://zufallhuette.com", it: "https://zufallhuette.com/index-it", en: "https://zufallhuette.com/index-en" }
+      adresse: { de: "Hintermartell 197, Martell", it: "Alta Valle 197, Martello", en: "Hintermartell 197, Martell" }
+    lat: 46.48152
+    lon: 10.67918
+  - name: { de: Alpengasthof Schönblick, it: Albergo Schönblick, en: Alpengasthof Schönblick }
+    text:
+      de: Am Ausgangspunkt. Bitte fragen Sie vorher nach, ob geöffnet ist.
+      it: Al punto di partenza. Verifichi prima se è aperto.
+      en: At the start. Please check beforehand whether it is open.
+    kontakt:
+      telefon: "+39 0473 744776"
+      email: info@gasthof-schoenblick.it
+      web: https://www.gasthof-schoenblick.it
+      adresse: { de: "Hintermartell 199, Martell", it: "Alta Valle 199, Martello", en: "Hintermartell 199, Martell" }
+    lat: 46.48791
+    lon: 10.6876
+
+hinweise:
+  - de: Die Felsstufe auf Weg Nr. 37 verlangt Trittsicherheit und feste Bergschuhe.
+    it: Il gradino roccioso sul sentiero n. 37 richiede passo sicuro e scarponi da montagna.
+    en: The rocky step on path 37 calls for sure-footedness and proper mountain boots.
+  - de: Oben können bis in den Sommer Schneefelder liegen, im Herbst kann die Felsstufe vereist sein. Fragen Sie vorher in der Marteller Hütte nach.
+    it: In quota possono restare nevai anche a estate iniziata; in autunno il gradino roccioso può essere ghiacciato. Si informi prima presso il Rifugio Martello.
+    en: Snowfields can linger up there into the summer, and in autumn the rocky step can be icy. Check with the Marteller Hütte beforehand.
+  - de: Planen Sie für die Tafeln und die Einkehr zusätzlich Zeit ein. Nehmen Sie deshalb einen der ersten Busse.
+    it: "Per i pannelli e la sosta al rifugio calcoli del tempo in più: prenda quindi uno dei primi autobus."
+    en: Allow extra time for the boards and a stop at the hut, and take one of the first buses of the day.
+  - de: Auf 2.600 m schlägt das Wetter schnell um. Sehen Sie vorher unter „Wetter & Webcam“ nach.
+    it: A 2.600 m il tempo cambia in fretta. Prima di partire consulti la voce «Meteo e webcam».
+    en: At 2,600 m the weather changes quickly. Check “Weather & webcam” before you go.
+  - de: Im Nationalpark Stilfserjoch gehören Hunde an die Leine.
+    it: Nel Parco Nazionale dello Stelvio i cani vanno tenuti al guinzaglio.
+    en: Dogs must be kept on a lead in Stelvio National Park.
+
+komoot: https://www.komoot.com/tour/822481772
+
+bild: gletscherblick
+
+stand: belegt
+quellen:
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 37 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12166991
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Open Data Hub Südtirol, Autonome Provinz Bozen, Wanderweg 103 (Linie)
+    url: https://tourism.api.opendatahub.com/v1/SpatialData/urn:civis.geoserver:hikingtrails:routes-hikingtrails.12163187
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: OpenStreetMap-Mitwirkende (Haltestelle, Parkplatz, Hütten)
+    url: https://www.openstreetmap.org/copyright
+    abgerufen: "2026-12-23"
+    lizenz: ODbL
+  - name: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m (Höhenangaben, Höhen in der GPX-Datei)
+    url: https://data.civis.bz.it/it/dataset/modello-digitale-del-terreno-dtm-25m
+    abgerufen: "2026-12-23"
+    lizenz: CC0
+  - name: Tourismusverein Latsch-Martell, Gletscherlehrpfad Martelltal
+    url: https://www.vinschgau.net/de/latsch-martelltal/aktivurlaub/wandern-bergtouren/themenwanderungen/121145617-gletscherlehrpfad-martelltal.html
+    abgerufen: "2026-12-23"
+  - name: Faltblatt Gletscherlehrpfad (Marteller Hütte)
+    url: https://www.martellerhuette.com/wp-content/uploads/2016/01/Gletscherpfad_dt.pdf
+    abgerufen: "2026-12-23"
+  - name: almenrausch.at, Gletscherlehrpfad Martelltal (Gehzeit, Schwierigkeit, Verlauf)
+    url: https://www.almenrausch.at/touren/detail/gletscherlehrpfad-martelltal/
+    abgerufen: "2026-12-23"
+  - name: renaiolo.ch, Tourenbericht vom 13.10.2026 (Marteller Hütte geschlossen, Felsstufe vereist)
+    url: https://renaiolo.ch/2026/10/13/
+    abgerufen: "2026-12-23"
+  - name: Marteller Hütte, Sommer
+    url: https://www.martellerhuette.com/sommer/
+    abgerufen: "2026-12-23"
+  - name: Zufallhütte
+    url: https://zufallhuette.com
+    abgerufen: "2026-12-23"
+  - name: Vinschgau, Sommerbegleiter 2026 (Hütten)
+    url: https://www.vinschgau.net/media/69c2219d-72f7-4420-aaf0-7f8dcec2bdb4/sommerbegleiter-2026-onlinedatei.pdf
+    abgerufen: "2026-12-23"
+  - name: südtirolmobil, Fahrplan der Linie 262 ab 13.12.2026
+    url: https://www.suedtirolmobil.info/fileadmin/pdf/2027/262_20261213.pdf
+    abgerufen: "2026-12-23"
+  - name: Nationalpark Stilfserjoch, Verhaltensregeln (Hunde, Gatter, Abstand zu Tieren)
+    url: https://www.nationalpark-stelvio.it/de/der-nationalpark/naturschutz.html
+    abgerufen: "2026-12-23"

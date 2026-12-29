@@ -1,0 +1,165 @@
+{
+ "stand": "2026-12-23T11:45:00+01:00",
+ "veraltet": false,
+ "quellen": [
+  {
+   "name": "foto-webcam.eu",
+   "url": "https://www.foto-webcam.eu",
+   "lizenz": "© foto-webcam.eu"
+  }
+ ],
+ "daten": [
+  {
+   "id": "langenferner",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/langenferner-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/langenferner-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/langenferner-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "trafoi",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/trafoi-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/trafoi-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/trafoi-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "tisenjoch",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "chavalatsch",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/chavalatsch-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/chavalatsch-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/chavalatsch-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "weissbrunnferner",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "meran",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/meran-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/meran-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/meran-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "gantkofel",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/gantkofel-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/gantkofel-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/gantkofel-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "rittnerhorn",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/rittnerhorn-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/rittnerhorn-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/rittnerhorn-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  }
+ ]
+}
