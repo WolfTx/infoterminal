@@ -8,8 +8,8 @@ A TV with a touch frame shows what guests want to know on holiday: weather, webc
 breakfast times. A QR code takes any page along on the phone, with no app and no sign-up. A project by
 [T-Wolf.it](https://t-wolf.it/en/), the digital studio from Naturns in South Tyrol, Italy.
 
-**[See it live: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/en/)**, ideally once on your phone and once in the
-[view for the big screen](https://infoterminal.t-wolf.it/terminal#/en).
+**[See it live: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/terminal#/en)**, ideally on a laptop. Scan a QR
+code there to see the same page the way your guests get it on their phones.
 
 [![Start page on the TV](docs/bilder/start.jpg)](https://infoterminal.t-wolf.it/terminal#/en)
 
@@ -78,7 +78,7 @@ switched off by default and needs the station's written permission.
 
 ### Try it
 
-The quickest way is [infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/en/). To run it on your
+The quickest way is [infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/terminal#/en). To run it on your
 own computer, you need Linux, Node 22, PHP 8.1 with `curl` and `mbstring`, Python 3.11 and Chromium, each or newer.
 
 ```
@@ -87,8 +87,8 @@ werkzeuge/bauen.sh                    # builds everything into dist/, npm fetche
 ./infoterminal stopp                  # stops everything
 ```
 
-The phone pages are then at `http://localhost:8085/`, the view for the big screen at
-`http://localhost:8085/terminal`. If something is missing, `./infoterminal diagnose` tells you.
+The view for the big screen is then at `http://localhost:8085/`, a phone page for example at
+`http://localhost:8085/en/wandern`. If something is missing, `./infoterminal diagnose` tells you.
 
 ### Tests
 

@@ -16,6 +16,8 @@ class Router {
   route = $state.raw<Route>(parseRoute(location.pathname, preferred()));
   /** Der Gast hat die Seite schon gewechselt. Beim ersten Laden kümmert sich der Browser um den Fokus. */
   moved = false;
+  /** Mit dieser Adresse kam der Gast. Gleich danach steht darin nur noch die Seite mit ihrer Sprache. */
+  readonly entry = new URL(location.href);
   /** kam über den QR-Code am Terminal */
   readonly scanned: boolean;
 

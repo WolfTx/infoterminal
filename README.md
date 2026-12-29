@@ -9,10 +9,10 @@ Ein Fernseher mit Touchrahmen zeigt, was Gäste im Urlaub wissen wollen: Wetter,
 Veranstaltungen, Frühstückszeiten. Jede Seite lässt sich per QR-Code aufs Handy mitnehmen, ohne App und ohne
 Anmeldung. Ein Projekt von [T-Wolf.it](https://t-wolf.it), der Digitalwerkstatt aus Naturns in Südtirol.
 
-**[Live ansehen: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it)**, am besten einmal am Handy und einmal in der
-[Ansicht für den großen Bildschirm](https://infoterminal.t-wolf.it/terminal).
+**[Live ansehen: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it)**, am besten am Laptop. Scannst du dort einen
+QR-Code, siehst du dieselbe Seite so, wie deine Gäste sie am Handy bekommen.
 
-[![Startseite am Fernseher](docs/bilder/start.jpg)](https://infoterminal.t-wolf.it/terminal)
+[![Startseite am Fernseher](docs/bilder/start.jpg)](https://infoterminal.t-wolf.it)
 
 > Das **Berghotel Muster** gibt es nicht. Name, Zimmer, Preise und Partner sind erfunden, die Fotos frei
 > verfügbar. Echt sind das Martelltal, die Touren mit ihren Wegen und Höhen und alle Live-Daten.
@@ -87,8 +87,8 @@ werkzeuge/bauen.sh                    # baut alles nach dist/, beim ersten Mal l
 ./infoterminal stopp                  # alles beenden
 ```
 
-Die Handyseiten stehen danach unter `http://localhost:8085/`, die Ansicht für den großen Bildschirm unter
-`http://localhost:8085/terminal`. Fehlt etwas, sagt es `./infoterminal diagnose`.
+Danach steht die Ansicht für den großen Bildschirm unter `http://localhost:8085/`, eine Handyseite zum Beispiel
+unter `http://localhost:8085/de/wandern`. Fehlt etwas, sagt es `./infoterminal diagnose`.
 
 ### Prüfen
 

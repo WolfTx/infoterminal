@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { decide, withinHours, type IdleRules, type Mode } from '../../src/terminal/idle.svelte';
+import { phoneWidth } from '../../src/terminal/phone-view';
 import { rootFontSize, type Screen } from '../../src/terminal/scale';
 
 const noon = new Date('2026-12-23T12:00:00+01:00');
@@ -143,6 +144,15 @@ describe('Maßstab', () => {
   it('lässt hochkant alles mitschrumpfen', () => {
     expect(area(1080, 1920, 65)).toEqual([68, 120]);
     expect(area(1080, 1920, 15.6)).toEqual([68, 120]);
+  });
+
+  it('bekommt am Handy so viel Platz wie auf einem Fernseher, der Browser verkleinert dann alles', () => {
+    expect(phoneWidth({ width: 390, height: 844 }, true)).toBe(1080);
+    expect(phoneWidth({ width: 390, height: 844 }, false)).toBe(2337); // iPhones nennen auch quer die Maße von hochkant
+    expect(phoneWidth({ width: 844, height: 390 }, false)).toBe(2337);
+    expect(phoneWidth({ width: 768, height: 1024 }, true)).toBeNull();
+    expect(phoneWidth({ width: 1366, height: 768 }, false)).toBeNull();
+    expect(phoneWidth({ width: 0, height: 0 }, true)).toBeNull();
   });
 
   it('nimmt eine feste Vorgabe, aber nur soweit die Seiten dafür gemacht sind', () => {

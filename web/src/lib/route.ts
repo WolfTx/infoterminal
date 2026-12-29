@@ -53,6 +53,15 @@ export function buildPath({ lang, topic, id }: Route): string {
   return `/${lang}${topic ? `/${topic}` : ''}${topic && id ? `/${encodeURIComponent(id)}` : ''}`;
 }
 
+/**
+ * Kommt mit diesem Pfad jemand zur Vordertür herein? Ohne Pfad auf jedem Gerät, mit bloßer Sprache nur in
+ * breiten Fenstern: Am Handy ist /de die Liste aller Themen.
+ */
+export function isEntrance(path: string, wide: boolean): boolean {
+  const [lang, ...rest] = path.split('/').filter(Boolean);
+  return lang === undefined || (wide && rest.length === 0 && LANGS.includes(lang as Lang));
+}
+
 /** Übergeordnete Seite, falls es keinen Verlauf gibt */
 export function parentRoute(route: Route): Route {
   if (route.id) return { ...route, id: null };

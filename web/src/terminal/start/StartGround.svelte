@@ -118,8 +118,7 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    /* So hoch wie das Logo von T-Wolf.it samt seinem Freiraum */
-    height: 7.3rem;
+    height: var(--fuss);
     padding: 0 var(--rand);
     font-size: var(--text-klein);
   }
@@ -172,7 +171,7 @@
     }
     /* Nebeneinander reicht die Breite nicht. */
     footer {
-      grid-template: 'sprachen macher' 7.3rem 'mehr mehr' 3rem / auto 1fr;
+      grid-template: 'sprachen macher' var(--fuss) 'mehr mehr' 3rem / auto 1fr;
       height: auto;
     }
     footer > :global(.sprachen) {

@@ -112,6 +112,7 @@ Dieselben Pfade gelten am Terminal und auf dem Handy, in allen Sprachen:
 
 Am Terminal steht der Pfad hinter dem Rautezeichen: `/terminal#/de/wandern/zufrittsee`. Davor gibt der
 Starter mit, was nur er weiß (`terminal/device.ts`): die Bilddiagonale (`?zoll=65`) und im Kiosk `kiosk=1`.
+In der Vorführung führt die Adresse ohne Pfad zum Terminal ([Handy: Rahmen](seiten.md#handy-rahmen-start-und-schlechtes-netz)).
 QR-Codes tragen die Handy-Adresse mit dem Zusatz `?q` (Zeichen für „kam über den QR-Code“). Ist die Seite
 verschlossen, steht der Zugangscode in der Adresse des Terminals (`?zugang=…`) und kommt in jeden QR-Code
 ([Zugangsschutz](../server/LIESMICH.md#zugangsschutz)).

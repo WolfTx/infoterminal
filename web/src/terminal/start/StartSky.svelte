@@ -17,8 +17,11 @@
 
 <style>
   .himmel {
+    /* Höhe zwischen Kopfzeile und Boden. In kleinen Fenstern bleibt davon weniger (--fuss), dann wird das Bild
+       schmaler: Es ist immer 16:9 und soll nicht hinter die Bergkette reichen. */
+    --platz: calc(100cqh - var(--kopf) - var(--boden-start));
     display: grid;
-    grid-template-columns: 47.5rem minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: min(47.5rem, (var(--platz) - 1.25rem) * 16 / 9) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
       'bild wetter abfahrten'
@@ -101,6 +104,11 @@
         'wetter abfahrten'
         'heute heute';
       row-gap: 1.75rem;
+    }
+    /* Auf breiten Tablets blieben sonst Wetter und Termine ohne Platz. Zusammen brauchen sie rund 31rem. */
+    .bild {
+      justify-self: center;
+      width: min(100%, (var(--platz) - 31rem) * 16 / 9);
     }
   }
 </style>

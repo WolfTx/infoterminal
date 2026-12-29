@@ -799,6 +799,39 @@ const tests = {
     assert.equal(await early.getByRole('link').count(), 2);
   },
 
+  'Vorführung: Die Adresse ohne Pfad öffnet am Handy den großen Bildschirm, ganz im Bild. QR-Codes und das echte Haus bleiben bei den Handyseiten': async (start) => {
+    const shown = async (path, demo) => {
+      const overrides = { '/api/konfiguration': { ...open24, demo }, '/api/terminal-inhalte': [] };
+      const page = await start(path, { size: 'handy', overrides });
+      return { page, where: await page.evaluate(() => location.pathname + location.hash) };
+    };
+    const { page, where } = await shown('/', true);
+    assert.equal(where, '/terminal#/de');
+    assert.equal(await page.evaluate(() => document.documentElement.clientWidth), 1080);
+    const logo = await page.locator('footer').getByAltText('T-Wolf.it').boundingBox();
+    const ground = await page.evaluate(() => ({ breite: document.documentElement.clientWidth, hoehe: document.documentElement.clientHeight }));
+    assert.ok(logo.x > 0 && logo.x + logo.width < ground.breite && logo.y + logo.height < ground.hoehe, 'Das Logo ist angeschnitten');
+    assert.equal((await shown('/de', true)).where, '/de');
+    assert.equal((await shown('/de/wetter?q', true)).where, '/de/wetter');
+    assert.equal((await shown('/', false)).where, '/de');
+  },
+
+  'Startseite in niedrigen Fenstern: Das Bild endet über der Bergkette, das Logo steht frei': async (start) => {
+    const page = await start('/de');
+    for (const [width, height] of [[1366, 641], [1280, 585], [1440, 789], [820, 1180], [768, 954], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(500);
+      const { bild, boden, logo, kachel } = await page.evaluate(() => {
+        const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
+        return { bild: box('.himmel .bild'), boden: box('.boden'), logo: box('footer img[alt="T-Wolf.it"]'), kachel: box('.kacheln') };
+      });
+      const size = `${width} × ${height}`;
+      assert.ok(bild.bottom <= boden.top + 1, `${size}: Das Bild reicht ${Math.round(bild.bottom - boden.top)} Pixel in den Boden`);
+      const free = logo.height * 0.84;
+      assert.ok(logo.top - kachel.bottom >= free && height - logo.bottom >= free && width - logo.right >= free, `${size}: Um das Logo ist zu wenig frei`);
+    }
+  },
+
   'Handy, Seitenwechsel: Titel, Fokus und Rollposition stimmen, die Inhalte kommen nur einmal': async (start) => {
     const fetched = [];
     const page = await start('/de/wandern', { size: 'handy', before: (page) => page.on('request', (request) => request.url().includes('/inhalte/') && fetched.push(request.url())) });

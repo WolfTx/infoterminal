@@ -21,8 +21,8 @@ Jeder Text braucht Deutsch, Italienisch und Englisch, sonst bricht der Bau ab. W
 sind und welche Regeln gelten, steht in [inhalte/LIESMICH.md](../inhalte/LIESMICH.md). Was das Haus noch
 bestätigen muss, bekommt `stand: offen`; `npm --prefix web run inhalte:offen` listet es auf.
 
-**In der `server.ini` gehört `demo = nein`,** sobald das Haus echt ist. Sonst steht auf den Handyseiten, das Hotel
-sei erfunden.
+**In der `server.ini` gehört `demo = nein`,** sobald das Haus echt ist. Sonst öffnet die Adresse ohne Pfad auch am
+Handy die Ansicht für den großen Bildschirm, und auf den Handyseiten steht, das Hotel sei erfunden.
 
 **Impressum und Datenschutz** gehören zum Betreiber der Seiten. Der Text im Repo ist der von T-Wolf.it für
 diese Vorführung und gilt für niemanden sonst.

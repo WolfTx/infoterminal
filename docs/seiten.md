@@ -119,9 +119,9 @@ weit über dem Haus; ohne die Höhe passte der Wert nicht zur Vorhersage darunte
 steht da die Temperatur aus der Vorhersage, dann ohne Ort.
 
 Auf dem Boden zehn Kacheln und die Fußzeile mit Fernsehen, Impressum, Datenschutz und Quellen, rechts
-„Powered by“ mit dem Logo von T-Wolf.it. Dessen Freiraum bestimmt die Höhe der Fußzeile. Die
-Sprachwahl gibt es zweimal: oben, wo man sie sucht, und in der Fußzeile, wo man sie auch vom Rollstuhl
-aus erreicht.
+„Powered by“ mit dem Logo von T-Wolf.it. Dessen Freiraum bestimmt die Höhe der Fußzeile, auch in kleinen
+Fenstern; dort wird dafür das Bild oben etwas kleiner. Die Sprachwahl gibt es zweimal: oben, wo man sie sucht,
+und in der Fußzeile, wo man sie auch vom Rollstuhl aus erreicht.
 
 Die Zeile auf einer Kachel verspricht nichts, was die Seite dahinter nicht hält. Darum rechnet
 `terminal/start/lines.ts` mit denselben Funktionen wie die Seiten:
@@ -378,6 +378,11 @@ verwendeten Programme (`/lizenzen.txt`, vom Bau erzeugt).
 
 In der Vorführung (`demo = ja`) steht ganz oben ein Streifen, der sagt, dass es das Hotel nicht gibt. In breiten
 Fenstern führt er auch zur Ansicht für den großen Bildschirm.
+
+Die Adresse ohne Pfad öffnet in der Vorführung auf jedem Gerät gleich die Ansicht für den großen Bildschirm, in
+breiten Fenstern auch `/de`, `/it` und `/en` (`handy/big-screen.ts`). Am Handy erscheint sie als Ganzes verkleinert
+und lässt sich mit zwei Fingern vergrößern (`terminal/phone-view.ts`). Alle anderen Adressen, also die aus den
+QR-Codes, bleiben Handyseiten. Im echten Haus (`demo = nein`) gehört auch die Startadresse den Handys.
 
 Oben Logo und Sprachen, unten Kontakt, Impressum, Datenschutz und Quellen. Die Startseite zeigt Datum,
 Temperatur (wie am Terminal mit Ort, Höhe und Uhrzeit der Messung), den Hinweis des Hauses und darunter alle

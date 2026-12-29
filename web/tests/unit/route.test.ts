@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPath, parentRoute, parseRoute } from '../../src/lib/route';
+import { buildPath, isEntrance, parentRoute, parseRoute } from '../../src/lib/route';
 import { inSeason } from '../../src/lib/season';
 import { wifiPayload } from '../../src/lib/qr';
 
@@ -20,6 +20,14 @@ describe('Adressen', () => {
 
   it('baut dieselbe Adresse wieder zusammen', () => {
     for (const path of ['/de', '/it/zimmer/12', '/en/veranstaltungen/2026-12-24']) expect(buildPath(parseRoute(path))).toBe(path);
+  });
+
+  it('erkennt, wer zur Vordertür hereinkommt', () => {
+    expect(isEntrance('/', false)).toBe(true);
+    expect(isEntrance('/', true)).toBe(true);
+    expect(['/de', '/it/'].map((path) => isEntrance(path, true))).toEqual([true, true]);
+    expect(['/de', '/it/'].map((path) => isEntrance(path, false))).toEqual([false, false]);
+    expect(['/de/wandern', '/en/zimmer/12', '/fr'].map((path) => isEntrance(path, true))).toEqual([false, false, false]);
   });
 
   it('kennt die übergeordnete Seite', () => {

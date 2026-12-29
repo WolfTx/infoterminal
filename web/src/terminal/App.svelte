@@ -177,7 +177,10 @@
     --leiste: 7.75rem;
     --boden-leiste: calc(var(--kette) + var(--leiste));
     --boden-auswahl: calc(var(--kette) + var(--leiste) + 11.5rem);
-    --boden-start: 30.6rem;
+    /* Fußzeile der Startseite: so hoch wie das Logo von T-Wolf.it samt seinem Freiraum. Das wird nie schmaler als
+       200 Pixel, in kleinen Fenstern wächst der Boden deshalb mit. */
+    --fuss: max(7.3rem, 117px);
+    --boden-start: calc(23.3rem + var(--fuss));
   }
   /* Kleines Gerät, quer (z. B. 10 Zoll) */
   @container seite (width < 92rem) and (orientation: landscape) {
@@ -187,12 +190,12 @@
       --kette-start: 2.25rem;
       --leiste: 5.5rem;
       --boden-auswahl: calc(var(--kette) + var(--leiste) + 8.5rem);
-      --boden-start: 23.75rem;
+      --boden-start: calc(16.45rem + var(--fuss));
     }
   }
   @container seite (orientation: portrait) {
     .rahmen {
-      --boden-start: 45rem;
+      --boden-start: calc(37.7rem + var(--fuss));
     }
     .zweizeilig {
       --leiste: 13rem;

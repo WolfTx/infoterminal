@@ -1,7 +1,7 @@
 <script lang="ts">
   import { language } from '../../lib/language.svelte';
 
-  /** Nur in der Vorführung. Am Notebook führt der Streifen auch zur Ansicht für den großen Bildschirm. */
+  /** Nur in der Vorführung. In breiten Fenstern führt der Streifen auch zur Ansicht für den großen Bildschirm. */
   const T = {
     de: { text: 'Vorführung: Das Hotel ist erfunden. Das Tal, die Touren und die Live-Daten sind echt.', gross: 'Ansicht am großen Bildschirm' },
     it: { text: 'Dimostrazione: l’hotel è inventato. La valle, gli itinerari e i dati in tempo reale sono veri.', gross: 'La versione per il grande schermo' },
@@ -24,7 +24,7 @@
     font-size: var(--text-klein);
     line-height: 1.4;
   }
-  /* Am Handy passt die Ansicht für 65 Zoll nicht, dort führt kein Weg hin. */
+  /* Am Handy soll der Streifen schmal bleiben. Dort öffnet die Adresse ohne Pfad die große Ansicht. */
   a {
     display: none;
   }

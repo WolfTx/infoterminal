@@ -8,8 +8,14 @@ class Settings {
   demo = $state(false);
   /** Läuft am Bildschirm im Haus ein Fernsehsender? Sonst fehlt das Thema in der Liste. */
   television = $state(false);
+  #asked: Promise<void> | undefined;
 
-  async load(): Promise<void> {
+  /** Fragt den Server nur einmal, auch wenn schon der Start die Antwort gebraucht hat. */
+  load(): Promise<void> {
+    return (this.#asked ??= this.#ask());
+  }
+
+  async #ask(): Promise<void> {
     try {
       const config = await fetchJson<TerminalConfig>('/api/konfiguration', { cache: 'no-store' });
       marks.show = config.markierungen;
