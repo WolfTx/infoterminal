@@ -9,7 +9,10 @@ Ein Fernseher mit Touchrahmen zeigt, was Gäste im Urlaub wissen wollen: Wetter,
 Veranstaltungen, Frühstückszeiten. Jede Seite lässt sich per QR-Code aufs Handy mitnehmen, ohne App und ohne
 Anmeldung. Ein Projekt von [T-Wolf.it](https://t-wolf.it), der Digitalwerkstatt aus Naturns in Südtirol.
 
-![Startseite am Fernseher](docs/bilder/start.jpg)
+**[Live ansehen: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it)**, am besten einmal am Handy und einmal in der
+[Ansicht für den großen Bildschirm](https://infoterminal.t-wolf.it/terminal).
+
+[![Startseite am Fernseher](docs/bilder/start.jpg)](https://infoterminal.t-wolf.it/terminal)
 
 > Das **Berghotel Muster** gibt es nicht. Name, Zimmer, Preise und Partner sind erfunden, die Fotos frei
 > verfügbar. Echt sind das Martelltal, die Touren mit ihren Wegen und Höhen und alle Live-Daten.
@@ -74,7 +77,8 @@ ist von Haus aus abgeschaltet und braucht die schriftliche Erlaubnis des Senders
 
 ### Ausprobieren
 
-Gebraucht werden Linux, Node 22, PHP 8.1 mit `curl` und `mbstring`, Python 3.11 und Chromium, jeweils oder
+Ohne Einrichten geht es unter [infoterminal.t-wolf.it](https://infoterminal.t-wolf.it). Auf dem eigenen
+Rechner werden Linux, Node 22, PHP 8.1 mit `curl` und `mbstring`, Python 3.11 und Chromium gebraucht, jeweils oder
 neuer.
 
 ```

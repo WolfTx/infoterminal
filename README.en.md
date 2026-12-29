@@ -8,7 +8,10 @@ A TV with a touch frame shows what guests want to know on holiday: weather, webc
 breakfast times. A QR code takes any page along on the phone, with no app and no sign-up. A project by
 [T-Wolf.it](https://t-wolf.it/en/), the digital studio from Naturns in South Tyrol, Italy.
 
-![Start page on the TV](docs/bilder/start.jpg)
+**[See it live: infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/en/)**, ideally once on your phone and once in the
+[view for the big screen](https://infoterminal.t-wolf.it/terminal#/en).
+
+[![Start page on the TV](docs/bilder/start.jpg)](https://infoterminal.t-wolf.it/terminal#/en)
 
 > The **Berghotel Muster** does not exist. Its name, rooms, prices and partners are made up, and the photos are
 > freely licensed. The Martell Valley, the tours with their routes and elevations, and all live data are real.
@@ -75,7 +78,8 @@ switched off by default and needs the station's written permission.
 
 ### Try it
 
-You need Linux, Node 22, PHP 8.1 with `curl` and `mbstring`, Python 3.11 and Chromium, each or newer.
+The quickest way is [infoterminal.t-wolf.it](https://infoterminal.t-wolf.it/en/). To run it on your
+own computer, you need Linux, Node 22, PHP 8.1 with `curl` and `mbstring`, Python 3.11 and Chromium, each or newer.
 
 ```
 werkzeuge/bauen.sh                    # builds everything into dist/, npm fetches the packages the first time
