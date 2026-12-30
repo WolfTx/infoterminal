@@ -5,10 +5,12 @@
   import { language } from '../../lib/language.svelte';
   import { useLive } from '../../lib/live.svelte';
   import OpenMark from '../../lib/OpenMark.svelte';
+  import { cameraRadius } from '../../lib/radius.svelte';
   import { safe } from '../../lib/safe';
   import Safe from '../../lib/Safe.svelte';
   import { TOPIC_INFO } from '../../lib/topics';
   import ExternalLinks from '../ui/ExternalLinks.svelte';
+  import RadiusChoice from '../ui/RadiusChoice.svelte';
   import type { OffeneWebcam, Webcam, Wetter } from '../../lib/types';
   import AvalancheDanger from '../../lib/weather/AvalancheDanger.svelte';
   import AvalancheFacts from '../../lib/weather/AvalancheFacts.svelte';
@@ -25,7 +27,7 @@
   import StateReport from '../../lib/weather/StateReport.svelte';
   import PictureFilm from '../../lib/weather/PictureFilm.svelte';
   import WebcamView from '../../lib/weather/WebcamView.svelte';
-  import { PLACE_SOURCE, placesFrom, placeUrl, standpoint, takenAt } from '../../lib/webcam';
+  import { PLACE_SOURCE, placesFrom, placeUrl, standpoint, takenAt, type Place } from '../../lib/webcam';
   import Stand from '../../lib/Stand.svelte';
   import Section from '../ui/Section.svelte';
   import Title from '../ui/Title.svelte';
@@ -33,9 +35,9 @@
   let { id }: { id: string | null } = $props();
 
   const T = {
-    de: { heute: 'Heute', morgen: 'Morgen', berge: 'Wetter in den Bergen', lawinen: 'Lawinengefahr', land: 'Wetter in Südtirol', links: 'Mehr dazu', orte: 'Webcams in Südtirol', bild: 'Bild', keinWetter: 'Das Wetter lässt sich gerade nicht abrufen. Die Seiten der Wetterdienste finden Sie weiter unten.', keinBild: 'Im Moment gibt es kein Bild.' },
-    it: { heute: 'Oggi', morgen: 'Domani', berge: 'Meteo in montagna', lawinen: 'Pericolo valanghe', land: 'Meteo in Alto Adige', links: 'Per saperne di più', orte: 'Webcam in Alto Adige', bild: 'Immagine', keinWetter: 'Al momento il meteo non è disponibile. Più in basso trova i siti dei servizi meteo.', keinBild: 'Al momento non c’è nessuna immagine.' },
-    en: { heute: 'Today', morgen: 'Tomorrow', berge: 'Mountain weather', lawinen: 'Avalanche danger', land: 'Weather in South Tyrol', links: 'More information', orte: 'Webcams in South Tyrol', bild: 'Picture', keinWetter: 'Weather information is not available right now. You will find links to the weather services further down.', keinBild: 'There is no picture at the moment.' },
+    de: { heute: 'Heute', morgen: 'Morgen', berge: 'Wetter in den Bergen', lawinen: 'Lawinengefahr', land: 'Wetter in Südtirol', links: 'Mehr dazu', orte: 'Webcams in der Umgebung', bild: 'Bild', keinWetter: 'Das Wetter lässt sich gerade nicht abrufen. Die Seiten der Wetterdienste finden Sie weiter unten.', keinBild: 'Im Moment gibt es kein Bild.' },
+    it: { heute: 'Oggi', morgen: 'Domani', berge: 'Meteo in montagna', lawinen: 'Pericolo valanghe', land: 'Meteo in Alto Adige', links: 'Per saperne di più', orte: 'Webcam nei dintorni', bild: 'Immagine', keinWetter: 'Al momento il meteo non è disponibile. Più in basso trova i siti dei servizi meteo.', keinBild: 'Al momento non c’è nessuna immagine.' },
+    en: { heute: 'Today', morgen: 'Tomorrow', berge: 'Mountain weather', lawinen: 'Avalanche danger', land: 'Weather in South Tyrol', links: 'More information', orte: 'Webcams nearby', bild: 'Picture', keinWetter: 'Weather information is not available right now. You will find links to the weather services further down.', keinBild: 'There is no picture at the moment.' },
   };
   const t = $derived(T[language.current]);
   const texts = $derived(content.current!.wetter);
@@ -57,7 +59,8 @@
   let chosen = $state.raw<Frame | null>(null);
   const frames = $derived(safe([], () => (camera.data ? framesOf(camera.data) : [])));
 
-  const places = $derived(safe([], () => placesFrom(texts.kameras, others.data, clock.now)));
+  const anywhere = $derived(safe([], () => placesFrom(texts.kameras, others.data, clock.now)));
+  const places = $derived(cameraRadius.within(anywhere));
   /** Ohne Wahl gilt der Ort aus der Adresse, sonst der erste. */
   let picked = $state<string>();
   const position = $derived(Math.max(0, places.findIndex((one) => one.id === (picked ?? id))));
@@ -83,7 +86,7 @@
       <WebcamView webcam={camera.data} {frames} bind:chosen />
       {#if !camera.data.beispiel}<Stand source={camera} />{/if}
     </Section>
-  {:else if !camera.loading && !others.loading && places.length === 0}
+  {:else if !camera.loading && !others.loading && anywhere.length === 0}
     <Section title={texts.webcam.titel}>
       <OpenMark stand={texts.webcam.stand} />
       <p>{t.keinBild}</p>
@@ -92,22 +95,27 @@
 {/snippet}
 
 {#snippet elsewhere()}
-  {#if place}
+  {#if anywhere.length > 0}
     <Section title={t.orte}>
-      <PictureFilm
-        url={place.picture.mittel.url} preview={place.picture.klein.url} alt={place.text} href={placeUrl(place)} format={place.picture.mittel.breite / place.picture.mittel.hoehe}
-        film={places.map((one) => ({ key: one.id, url: one.picture.klein.url, label: one.name }))} filmLabel={t.orte} shown={position}
-        onchoose={(next) => (picked = places[next]?.id)}
-      >
-        {#snippet caption()}<b>{takenAt(place.picture.aufgenommen, clock.now, language.current)}</b>{/snippet}
+      <div class="umkreis"><RadiusChoice radius={cameraRadius} /></div>
+      {#if place}{@render spot(place)}{:else}<p>{t.keinBild}</p>{/if}
+    </Section>
+  {/if}
+{/snippet}
+
+{#snippet spot(place: Place)}
+  <PictureFilm
+    url={place.picture.mittel.url} preview={place.picture.klein.url} alt={place.text} href={placeUrl(place)} format={place.picture.mittel.breite / place.picture.mittel.hoehe}
+    film={places.map((one) => ({ key: one.id, url: one.picture.klein.url, label: one.name }))} filmLabel={t.orte} shown={position}
+    onchoose={(next) => (picked = places[next]?.id)}
+  >
+    {#snippet caption()}<b>{takenAt(place.picture.aufgenommen, clock.now, language.current)}</b>{/snippet}
       </PictureFilm>
       <h3 class="ort">{place.name}</h3>
       <p>{place.text}</p>
       <p>{standpoint(place, language.current)}</p>
       <p class="herkunft">{t.bild}: <a href={placeUrl(place)} target="_blank" rel="noopener">{PLACE_SOURCE}</a></p>
       <Stand source={others} />
-    </Section>
-  {/if}
 {/snippet}
 
 {#snippet mountains()}
@@ -161,6 +169,9 @@
 <Section title={t.links}><ExternalLinks links={texts.links} /></Section>
 
 <style>
+  .umkreis {
+    margin-bottom: 1.25rem;
+  }
   .verlauf {
     margin: 1.75rem 0;
   }

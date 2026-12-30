@@ -5,7 +5,7 @@ import type { Termin, Veranstaltung } from '../../src/lib/types';
 const now = new Date('2026-12-23T12:15:00+01:00');
 const date = (datum: string, von: string | null = null, bis: string | null = null, bisDatum: string | null = null): Termin => ({ datum, von, bis, bisDatum });
 const event = (id: string, ...termine: Termin[]): Veranstaltung => ({
-  id, herkunft: 'region', titel: id, kurz: null, absaetze: [], termine, termineBis: null, reihe: null, ort: null, gemeinde: null, treffpunkt: null, lat: null, lon: null, anmeldung: null, preis: null, web: null, veranstalter: null, textSprache: 'de',
+  id, herkunft: 'region', titel: id, kurz: null, absaetze: [], termine, termineBis: null, reihe: null, ort: null, gemeinde: null, treffpunkt: null, lat: null, lon: null, entfernung: null, anmeldung: null, preis: null, web: null, veranstalter: null, textSprache: 'de',
 });
 
 describe('Veranstaltungen', () => {

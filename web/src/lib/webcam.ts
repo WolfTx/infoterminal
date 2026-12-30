@@ -47,11 +47,12 @@ const DIRECTIONS: Record<Lang, Record<Kamera['blick'], string>> = {
   en: { N: 'north', NO: 'north-east', O: 'east', SO: 'south-east', S: 'south', SW: 'south-west', W: 'west', NW: 'north-west' },
 };
 
-/** „Kamera auf 3.300 m, Blick nach Süden“ */
-export function standpoint({ hoehe, blick }: Kamera, lang: Lang): string {
+/** „14 km Luftlinie, Kamera auf 3.300 m, Blick nach Süden“ */
+export function standpoint({ entfernung, hoehe, blick }: Kamera, lang: Lang): string {
+  const away = `${entfernung}\u00a0km`;
   const height = `${number(hoehe, lang)}\u00a0m`;
   const direction = DIRECTIONS[lang][blick];
-  return { de: `Kamera auf ${height}, Blick nach ${direction}`, it: `Webcam a ${height}, vista verso ${direction}`, en: `Camera at ${height}, facing ${direction}` }[lang];
+  return { de: `${away} Luftlinie, Kamera auf ${height}, Blick nach ${direction}`, it: `${away} in linea d’aria, webcam a ${height}, vista verso ${direction}`, en: `${away} as the crow flies, camera at ${height}, facing ${direction}` }[lang];
 }
 
 /** So verlangt es der Anbieter: am Bildschirm als Text, am Handy als Link zur Kamera */

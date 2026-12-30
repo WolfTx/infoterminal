@@ -138,7 +138,8 @@ mischen; ohne Angabe läuft es das ganze Jahr. In jedem Monat sollen es mindeste
 **Neue Webcam der Umgebung:** in `wetter.yaml` unter `kameras`. `id` ist der Name der Kamera in der Adresse bei
 foto-webcam.eu (`www.foto-webcam.eu/webcam/meran/` → `meran`). Andere Anbieter gehen nur mit deren Erlaubnis und
 eigenem Code. Keine Kamera, die im Bild oder im Namen für ein anderes Hotel wirbt. `text` sagt, was man sieht;
-`hoehe` und `blick` nennt die Seite der Kamera.
+`hoehe` und `blick` nennt die Seite der Kamera, `lat` und `lon` die Karte dort; daraus rechnet der Bau die Entfernung.
+Weiter als 100 km weg erscheint keine.
 
 ## Wann nachsehen
 

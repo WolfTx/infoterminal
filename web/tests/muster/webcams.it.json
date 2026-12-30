@@ -29,6 +29,25 @@
    }
   },
   {
+   "id": "weissbrunnferner",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
    "id": "trafoi",
    "aufgenommen": "2026-12-23T11:30:00+01:00",
    "klein": {
@@ -43,25 +62,6 @@
    },
    "gross": {
     "url": "/api/webcams/bild/trafoi-20261223T1030Z-gross.jpg",
-    "breite": 1920,
-    "hoehe": 1080
-   }
-  },
-  {
-   "id": "tisenjoch",
-   "aufgenommen": "2026-12-23T11:30:00+01:00",
-   "klein": {
-    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-klein.jpg",
-    "breite": 400,
-    "hoehe": 225
-   },
-   "mittel": {
-    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-mittel.jpg",
-    "breite": 816,
-    "hoehe": 459
-   },
-   "gross": {
-    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-gross.jpg",
     "breite": 1920,
     "hoehe": 1080
    }
@@ -86,20 +86,39 @@
    }
   },
   {
-   "id": "weissbrunnferner",
+   "id": "tisenjoch",
    "aufgenommen": "2026-12-23T11:30:00+01:00",
    "klein": {
-    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-klein.jpg",
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-klein.jpg",
     "breite": 400,
     "hoehe": 225
    },
    "mittel": {
-    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-mittel.jpg",
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-mittel.jpg",
     "breite": 816,
     "hoehe": 459
    },
    "gross": {
-    "url": "/api/webcams/bild/weissbrunnferner-20261223T1030Z-gross.jpg",
+    "url": "/api/webcams/bild/tisenjoch-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "hintereisferner1",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/hintereisferner1-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/hintereisferner1-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/hintereisferner1-20261223T1030Z-gross.jpg",
     "breite": 1920,
     "hoehe": 1080
    }
@@ -124,6 +143,25 @@
    }
   },
   {
+   "id": "hochmuth",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/hochmuth-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/hochmuth-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/hochmuth-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
    "id": "gantkofel",
    "aufgenommen": "2026-12-23T11:30:00+01:00",
    "klein": {
@@ -143,6 +181,44 @@
    }
   },
   {
+   "id": "braunschweigerhuette",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/braunschweigerhuette-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/braunschweigerhuette-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/braunschweigerhuette-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "ritten",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/ritten-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/ritten-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/ritten-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
    "id": "rittnerhorn",
    "aufgenommen": "2026-12-23T11:30:00+01:00",
    "klein": {
@@ -157,6 +233,405 @@
    },
    "gross": {
     "url": "/api/webcams/bild/rittnerhorn-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "gummer",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/gummer-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/gummer-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/gummer-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "becherhaus",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/becherhaus-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/becherhaus-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/becherhaus-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "ridnaun",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/ridnaun-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/ridnaun-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/ridnaun-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "wannenkogel",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/wannenkogel-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/wannenkogel-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/wannenkogel-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "jamtalferner",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/jamtalferner-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/jamtalferner-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/jamtalferner-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "sulzkogel",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/sulzkogel-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/sulzkogel-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/sulzkogel-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "bremerhuette",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/bremerhuette-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/bremerhuette-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/bremerhuette-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "zallinger",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/zallinger-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/zallinger-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/zallinger-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "luesen",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/luesen-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/luesen-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/luesen-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "trins",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/trins-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/trins-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/trins-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "st-anton",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/st-anton-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/st-anton-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/st-anton-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "stuben",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/stuben-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/stuben-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/stuben-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "lech",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/lech-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/lech-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/lech-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "schruns",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/schruns-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/schruns-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/schruns-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "schlegeis",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/schlegeis-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/schlegeis-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/schlegeis-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "malcesine",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/malcesine-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/malcesine-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/malcesine-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "seefeld",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/seefeld-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/seefeld-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/seefeld-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "kronplatz",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/kronplatz-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/kronplatz-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/kronplatz-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "bruneck",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/bruneck-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/bruneck-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/bruneck-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "berlinerhuette",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/berlinerhuette-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/berlinerhuette-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/berlinerhuette-20261223T1030Z-gross.jpg",
+    "breite": 1920,
+    "hoehe": 1080
+   }
+  },
+  {
+   "id": "innsbruck",
+   "aufgenommen": "2026-12-23T11:30:00+01:00",
+   "klein": {
+    "url": "/api/webcams/bild/innsbruck-20261223T1030Z-klein.jpg",
+    "breite": 400,
+    "hoehe": 225
+   },
+   "mittel": {
+    "url": "/api/webcams/bild/innsbruck-20261223T1030Z-mittel.jpg",
+    "breite": 816,
+    "hoehe": 459
+   },
+   "gross": {
+    "url": "/api/webcams/bild/innsbruck-20261223T1030Z-gross.jpg",
     "breite": 1920,
     "hoehe": 1080
    }

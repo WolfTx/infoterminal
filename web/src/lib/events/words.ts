@@ -6,18 +6,18 @@ import { hasBegun, isOngoing, lastDay } from './agenda';
 /** Sätze, die am Terminal und auf dem Handy gleich lauten */
 export const SHARED = {
   de: {
-    laufend: 'Läuft in diesen Tagen', spaeter: 'Später', mehr: 'Mehr dazu', veranstalter: 'Veranstalter',
-    leer: 'In den nächsten Tagen ist nichts eingetragen.', weg: 'Die Veranstaltungen lassen sich gerade nicht abrufen.',
+    begonnen: 'Hat schon begonnen', laufend: 'Läuft in diesen Tagen', spaeter: 'Später', mehr: 'Mehr dazu', veranstalter: 'Veranstalter',
+    leer: 'In den nächsten Tagen ist nichts eingetragen.', leerNah: (km: number) => `Im Umkreis von ${km}\u00a0km ist in den nächsten Tagen nichts eingetragen.`, weg: 'Die Veranstaltungen lassen sich gerade nicht abrufen.',
     nurHaus: 'Die Termine der Region lassen sich gerade nicht abrufen, hier stehen nur unsere eigenen.', rezeption: 'Bitte fragen Sie an der Rezeption, was im Tal los ist.',
   },
   it: {
-    laufend: 'In corso in questi giorni', spaeter: 'Più avanti', mehr: 'Per saperne di più', veranstalter: 'Organizzatore',
-    leer: 'Per i prossimi giorni non c’è nulla in calendario.', weg: 'Al momento il calendario degli eventi non è disponibile.',
+    begonnen: 'Già iniziati', laufend: 'In corso in questi giorni', spaeter: 'Più avanti', mehr: 'Per saperne di più', veranstalter: 'Organizzatore',
+    leer: 'Per i prossimi giorni non c’è nulla in calendario.', leerNah: (km: number) => `Per i prossimi giorni non c’è nulla in calendario entro ${km}\u00a0km.`, weg: 'Al momento il calendario degli eventi non è disponibile.',
     nurHaus: 'Al momento il calendario della zona non è disponibile: qui trova solo i nostri appuntamenti.', rezeption: 'Chieda alla reception quali eventi ci sono in valle.',
   },
   en: {
-    laufend: 'Ongoing events', spaeter: 'Later on', mehr: 'Find out more', veranstalter: 'Organiser',
-    leer: 'Nothing is listed for the next few days.', weg: 'The events calendar is not available right now.',
+    begonnen: 'Already under way', laufend: 'Ongoing events', spaeter: 'Later on', mehr: 'Find out more', veranstalter: 'Organiser',
+    leer: 'Nothing is listed for the next few days.', leerNah: (km: number) => `Nothing is listed within ${km}\u00a0km for the next few days.`, weg: 'The events calendar is not available right now.',
     nurHaus: 'The region’s events are not available right now, so only our own are listed here.', rezeption: 'Please ask at reception what is on in the valley.',
   },
 };

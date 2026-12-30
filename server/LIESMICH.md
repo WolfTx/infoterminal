@@ -474,6 +474,11 @@ stimmen Tests und Bildschirmtests nicht.
   April schon: In diesen Monaten rechnet auch die Oberfläche mit Schnee. Vor dem ersten und nach dem
   letzten Bericht des Winters steht deshalb eine Störung auf der Statusseite, die keine ist; der Satz
   dabei sagt das.
+- **Umkreis der Veranstaltungen:** Zwei Listen werden zusammengelegt: das ganze Programm des Tourismusvereins
+  Latsch-Martell und alles in 40 km Umkreis (`RADIUS` in `RegionEvents`), das in den nächsten 30 Tagen läuft.
+  Gefragt wird nur nach den nötigen Feldern (`fields`), das hält die Antworten klein. `entfernung` nennt ganze Kilometer
+  Luftlinie vom Haus (Lage aus `inhalte/haus.yaml`), `null` heißt unbekannt oder im Haus. Einschränken tut erst
+  die Oberfläche.
 - **Veranstaltungen (Open Data Hub):** Die offenen Daten sind gekürzt. Beschreibung, Preis und
   Treffpunkt fehlen fast immer; sie erscheinen von selbst, sobald sie freigegeben sind. `web` ist die
   Seite zu genau dieser Veranstaltung, `veranstalter.web` die allgemeine Adresse des Veranstalters.

@@ -201,6 +201,8 @@ ist, etwa das Fernsehbild oder die Flaggen der Startseite, gibt es unten noch ei
 - **Schrift:** Inter für Information, Playfair Display für Überschriften. Fließtext 1.5rem,
   nie unter 1.125rem. Inter ist auf lateinische Schrift beschnitten (106 statt 351 KB, das Handy
   lädt so ein Drittel weniger); Playfair bleibt ganz, weil seine Lizenz den Namen schützt.
+  WLAN-Name und Passwort stehen in Source Code Pro (`--schrift-genau`), unverändert aus dem npm-Paket
+  `@fontsource/source-code-pro`.
   Neue Fassung von Inter, mit `pyftsubset` aus den fontTools:
 
   ```

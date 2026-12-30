@@ -27,16 +27,21 @@ export const shrink =
     });
   };
 
-/** Läuft der Rahmen über, fallen diese Teile der Reihe nach weg, bis der Rest passt. Sonst stünde da etwas Abgeschnittenes. */
+/**
+ * Läuft der Rahmen über, fallen diese Teile der Reihe nach weg, bis der Rest passt. Sonst stünde da etwas
+ * Abgeschnittenes. Ist der Rest allein noch zu lang, bekommt der Rahmen die Klasse „klein“.
+ */
 export const drop =
   (parts: string[], _text: string): Attachment<HTMLElement> =>
   (node) => {
     const found = parts.map((part) => node.querySelector<HTMLElement>(part)).filter((part) => part !== null);
     return measured(node, () => {
+      node.classList.remove('klein');
       for (const part of found) part.hidden = false;
       for (const part of found) {
         if (!overflows(node)) return;
         part.hidden = true;
       }
+      node.classList.toggle('klein', overflows(node));
     });
   };

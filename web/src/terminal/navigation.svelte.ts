@@ -1,4 +1,5 @@
 import { language } from '../lib/language.svelte';
+import { resetRadius } from '../lib/radius.svelte';
 import { buildPath, parentRoute, parseRoute, type Route, type Topic } from '../lib/route';
 import type { Lang } from '../lib/types';
 
@@ -36,6 +37,11 @@ class Navigation {
     this.#open({ lang: language.current, topic, id });
   }
 
+  /** Dieselbe Seite wieder von oben, z. B. wenn ein anderer Umkreis die Liste ändert */
+  restart(): void {
+    this.#open({ ...this.route }, 0);
+  }
+
   /** Dorthin, wo der Gast zuletzt war, auch an die Stelle im Text oder in der Liste */
   back(): void {
     const last = this.#trail.pop();
@@ -54,6 +60,7 @@ class Navigation {
   /** Grundstellung für den nächsten Gast */
   reset(): void {
     this.#trail = [];
+    resetRadius();
     this.#open(HOME);
   }
 

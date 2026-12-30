@@ -23,6 +23,8 @@ QR-Code, siehst du dieselbe Seite so, wie deine Gäste sie am Handy bekommen.
   und Bahn, Gästekarte, Verkehr, Haus, Zimmer, Partner, auf Wunsch auch Fernsehen.
 - **Immer aktuell:** Wetter, Lawinenlage, Abfahrten, Bergbahnen, Verkehrsmeldungen und Veranstaltungen kommen
   live aus den öffentlichen Quellen des Landes.
+- **Die ganze Umgebung:** Veranstaltungen bis 40 km und 34 Webcams bis 100 km Entfernung. Wem das zu viel ist,
+  der schränkt den Umkreis selbst ein.
 - **15 geprüfte Touren** mit Karte, Höhenprofil, Einkehr, Anfahrt mit dem Bus und GPX-Datei. Im Winter sagt die
   Seite dazu, wenn eine Tour wegen Lawinengefahr heute nichts ist.
 - **Drei Sprachen:** Deutsch, Italienisch und Englisch, umschaltbar mit einem Tippen.

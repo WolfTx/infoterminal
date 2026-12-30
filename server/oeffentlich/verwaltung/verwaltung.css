@@ -11,6 +11,13 @@
 }
 
 @font-face {
+  font-family: 'Source Code Pro';
+  src: url('/schriften/source-code-pro-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Playfair Display';
   src: url('/schriften/playfair-display.woff2') format('woff2');
   font-weight: 400 900;
@@ -612,7 +619,8 @@ textarea {
 
 dd.genau,
 input.genau {
-  font-feature-settings: 'ss02';
+  font-family: 'Source Code Pro', ui-monospace, monospace;
+  font-weight: 600;
 }
 
 .zugang {

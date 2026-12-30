@@ -3,7 +3,7 @@
   import Contact from '../../lib/Contact.svelte';
   import { content } from '../../lib/content.svelte';
   import type { Occurrence } from '../../lib/events';
-  import { agenda, findOccurrence, isBusy, isLater, LATER, occurrenceId, wasBusy } from '../../lib/events/agenda';
+  import { agenda, findOccurrence, isBusy, isLater, LATER, occurrenceId, splitBegun, wasBusy } from '../../lib/events/agenda';
   import DaySheet from '../../lib/events/DaySheet.svelte';
   import EventBody from '../../lib/events/EventBody.svelte';
   import EventLine from '../../lib/events/EventLine.svelte';
@@ -17,12 +17,14 @@
   import { language } from '../../lib/language.svelte';
   import { useLive } from '../../lib/live.svelte';
   import { host } from '../../lib/host';
+  import { eventRadius } from '../../lib/radius.svelte';
   import { TOPIC_INFO } from '../../lib/topics';
   import type { Veranstaltung } from '../../lib/types';
   import { navigation } from '../navigation.svelte';
   import { shell } from '../shell.svelte';
   import Card from '../ui/Card.svelte';
   import Page from '../ui/Page.svelte';
+  import RadiusChoice from '../ui/RadiusChoice.svelte';
   import ScrollArea from '../ui/ScrollArea.svelte';
   import Stand from '../../lib/Stand.svelte';
   import Strip from '../ui/Strip.svelte';
@@ -33,15 +35,15 @@
   const T = {
     de: {
       tage: 'Die nächsten Tage', termine: 'Weitere Termine zur Auswahl', anzahl: (n: number) => (n === 1 ? '1 Termin' : `${n} Termine`),
-      weitere: (n: number) => (n === 1 ? '1 weiterer' : `${n} weitere`), einzeln: 'Einzelheiten', nichts: 'nichts eingetragen', nichtsMehr: 'nichts mehr eingetragen',
+      weitere: (n: number) => (n === 1 ? '1 weiterer' : `${n} weitere`), einzeln: 'Einzelheiten', angebote: 'Angebote', nichts: 'nichts eingetragen', nichtsMehr: 'nichts mehr eingetragen',
     },
     it: {
       tage: 'I prossimi giorni', termine: 'Altri eventi da scegliere', anzahl: (n: number) => (n === 1 ? '1 evento' : `${n} eventi`),
-      weitere: (n: number) => (n === 1 ? 'un altro' : `altri ${n}`), einzeln: 'Dettagli', nichts: 'niente in calendario', nichtsMehr: 'nient’altro in calendario',
+      weitere: (n: number) => (n === 1 ? 'un altro' : `altri ${n}`), einzeln: 'Dettagli', angebote: 'Proposte', nichts: 'niente in calendario', nichtsMehr: 'nient’altro in calendario',
     },
     en: {
       tage: 'The next few days', termine: 'Other events to choose from', anzahl: (n: number) => (n === 1 ? '1 event' : `${n} events`),
-      weitere: (n: number) => `${n} more`, einzeln: 'Details', nichts: 'nothing listed', nichtsMehr: 'nothing more listed',
+      weitere: (n: number) => `${n} more`, einzeln: 'Details', angebote: 'Offers', nichts: 'nothing listed', nichtsMehr: 'nothing more listed',
     },
   };
   const lang = $derived(language.current);
@@ -51,16 +53,19 @@
   const today = $derived(isoDay(clock.now));
   /** Ohne Stand fehlen die Termine der Region, zu sehen sind nur die des Hauses. */
   const complete = $derived(events.live?.stand != null);
-  const plan = $derived(agenda(events.data ?? [], clock.now, complete));
+  /** im gewählten Umkreis; ein geöffneter Termin bleibt offen, auch wenn er weiter weg ist */
+  const listed = $derived(eventRadius.within(events.data ?? []));
+  const plan = $derived(agenda(listed, clock.now, complete));
   const open = $derived(id ? findOccurrence(events.data ?? [], id, clock.now) : null);
   const day = $derived(plan.calendar.find((d) => d.day === id) ?? plan.calendar.find(isBusy));
   const later = $derived(plan.later.length > 0 && (isLater(id, clock.now) || !day));
 
-  const over = $derived(wasBusy(events.data ?? [], clock.now));
+  const over = $derived(wasBusy(listed, clock.now));
+  const empty = $derived(eventRadius.narrowed ? t.leerNah(eventRadius.value) : t.leer);
   /** Satz über der Liste: warum sie nicht mit heute beginnt oder nicht vollständig ist */
   const note = $derived.by(() => {
     if (!complete) return t.nurHaus;
-    if (!plan.calendar.some(isBusy)) return `${t.leer} ${t.rezeption}`;
+    if (!plan.calendar.some(isBusy)) return eventRadius.narrowed ? empty : `${empty} ${t.rezeption}`;
     return id === null && day?.day !== today ? nothingToday(over, lang) : '';
   });
 
@@ -71,8 +76,8 @@
 
   /** Geführtes mit dem Guest Pass steht nicht im Kalender der Region, oder nur ohne Anmeldung und Ausrüstung. */
   const offers = $derived(open?.item.event.herkunft !== 'haus' && runningSeasons(content.current!.guestpass.saisonen, clock.now).length > 0);
-  /** Auf kleinen Geräten ist neben dem Blättern nur für eine Schaltfläche Platz, und die Liste selbst ist in Reichweite. */
-  const details = $derived(!open && (later || (day !== undefined && isBusy(day))) && !(offers && shell.narrow));
+  /** Auf kleinen Geräten ist neben Umkreis und Blättern kein Platz mehr, und die Liste selbst ist in Reichweite. */
+  const details = $derived(!open && (later || (day !== undefined && isBusy(day))) && !shell.narrow);
 
   /** die gezeigte Liste, solange kein Termin geöffnet ist */
   let program = $state<HTMLElement>();
@@ -82,6 +87,9 @@
     const top = (element: HTMLElement) => element.getBoundingClientRect().top;
     rows[topmost(rows.map(top), top(program!))]?.click();
   }
+
+  /** Eine Karte mehr, als ohne Angebote auf den Boden passt: Dann sind alle etwas schmaler. */
+  const CARD = $derived(offers ? '9.55rem' : '10.6rem');
 </script>
 
 {#snippet list(items: Occurrence[], on: string | null)}
@@ -122,22 +130,25 @@
           tag={name}
           title={short}
           line={isBusy(d) ? t.anzahl(d.program.length || d.ongoing.length) : d.day === today && over ? t.nichtsMehr : t.nichts}
-          width="10.6rem"
+          width={CARD}
           current={d.day === chosen}
           disabled={!isBusy(d)}
           onclick={() => navigation.replace('veranstaltungen', d.day)}
         />
       {/each}
       {#if plan.later.length > 0}
-        <Card title={t.spaeter} line={t.weitere(plan.later.length)} width="10.6rem" current={chosen === LATER} onclick={() => navigation.replace('veranstaltungen', LATER)} />
+        <Card title={t.spaeter} line={t.weitere(plan.later.length)} width={CARD} current={chosen === LATER} onclick={() => navigation.replace('veranstaltungen', LATER)} />
       {/if}
+      {#if offers}<Card tag={'Guest\u00a0Pass'} title={t.angebote} width={CARD} onclick={() => navigation.go('guestpass', 'extras')} />{/if}
     </Strip>
   {/if}
 {/snippet}
 
 {#snippet tools()}
   {#if details}<button type="button" class="knopf" onclick={openTopmost}><Icon name="info" />{t.einzeln}</button>{/if}
-  {#if offers}
+  {#if !open}
+    <RadiusChoice radius={eventRadius} onchoose={() => navigation.restart()} />
+  {:else if offers}
     <button type="button" class="knopf" onclick={() => navigation.go('guestpass', 'extras')}>
       <Icon name={TOPIC_INFO.guestpass.icon} /><span class="angebote">{PASS[lang].angebote}</span>
     </button>
@@ -162,7 +173,7 @@
   {/if}
 {/snippet}
 
-<Page strip={events.loading || day || later ? strip : undefined} tools={details || offers ? tools : undefined} crowded={details && offers} {side}>
+<Page strip={events.loading || day || later ? strip : undefined} tools={!open || offers ? tools : undefined} crowded={details} {side}>
   {#if open}
     {const { item, day: on } = $derived(open)}
     <article>
@@ -196,7 +207,13 @@
         {:else if note}
           <p class="leise">{note}</p>
         {/if}
-        {#if day.program.length > 0}{@render list(day.program, day.day)}{/if}
+        <!-- Am Nachmittag stünde sonst eine Seite lang oben, was am Vormittag begonnen hat. -->
+        {const { ahead, begun } = $derived(splitBegun(day, clock.now))}
+        {#if ahead.length > 0}{@render list(ahead, day.day)}{/if}
+        {#if begun.length > 0}
+          {#if ahead.length > 0}<h3>{t.begonnen}</h3>{/if}
+          {@render list(begun, day.day)}
+        {/if}
         {#if day.ongoing.length > 0}
           <h3>{t.laufend}</h3>
           {@render list(day.ongoing, day.day)}
@@ -206,8 +223,8 @@
     </article>
   {:else if !events.loading}
     <div class="leer">
-      <h2>{complete ? t.leer : t.weg}</h2>
-      <p>{t.rezeption}</p>
+      <h2>{complete ? empty : t.weg}</h2>
+      {#if !eventRadius.narrowed}<p>{t.rezeption}</p>{/if}
     </div>
   {/if}
 </Page>

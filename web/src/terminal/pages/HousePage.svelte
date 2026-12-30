@@ -135,8 +135,9 @@
     margin-bottom: 1.25rem;
   }
   /* Null und O, kleines L und großes I sehen in einem Passwort verschieden aus. */
-  .zugang {
-    font-feature-settings: 'ss02';
+  .zugang :global(dd) {
+    font-family: var(--schrift-genau);
+    font-weight: 600;
   }
   .schmal {
     display: none;

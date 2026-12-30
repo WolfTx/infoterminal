@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agenda, findOccurrence, hasMore, isBusy, isLater, isOngoing, lastDay, nextUp, occurrenceId, ongoingIn, wasBusy, type Day } from '../../src/lib/events/agenda';
+import { agenda, findOccurrence, hasMore, isBusy, isLater, isOngoing, lastDay, nextUp, occurrenceId, ongoingIn, splitBegun, wasBusy, type Day } from '../../src/lib/events/agenda';
 import { topmost } from '../../src/lib/events/topmost';
 import { dayTitle, facts, foreignText, fullWhen, isShouting, nothingOn, nothingToday, otherDates, sheetTime, titleLang, when } from '../../src/lib/events/words';
 import { dayToDate, isoDay } from '../../src/lib/format';
@@ -10,7 +10,7 @@ const now = new Date('2026-12-23T12:15:00+01:00');
 const today = '2026-12-23';
 const date = (datum: string, von: string | null = null, bis: string | null = null, bisDatum: string | null = null): Termin => ({ datum, von, bis, bisDatum });
 const event = (id: string, termine: Termin[], more: Partial<Veranstaltung> = {}): Veranstaltung => ({
-  id, herkunft: 'region', titel: id, kurz: null, absaetze: [], termine, termineBis: null, reihe: null, ort: null, gemeinde: null, treffpunkt: null, lat: null, lon: null, anmeldung: null, preis: null, web: null, veranstalter: null, textSprache: 'de', ...more,
+  id, herkunft: 'region', titel: id, kurz: null, absaetze: [], termine, termineBis: null, reihe: null, ort: null, gemeinde: null, treffpunkt: null, lat: null, lon: null, entfernung: null, anmeldung: null, preis: null, web: null, veranstalter: null, textSprache: 'de', ...more,
 });
 /** Einzelne Tage hintereinander, wie die Quelle viele Märkte und Ausstellungen liefert */
 const daily = (from: string, count: number, von: string | null = null, bis: string | null = null) =>
@@ -30,6 +30,17 @@ const twice = event('krippen', [...daily(today, 9), date('2027-01-06', '14:00')]
 const festival = event('dorffest', [date('2026-12-25', '18:00', '23:00', '2026-12-27')]);
 
 describe('Tagesprogramm', () => {
+  it('nennt in kurzen Listen zuerst, wohin man noch rechtzeitig kommt, und davon das Nahe', () => {
+    const begun = event('begonnen', [date(today, '10:00', '13:00')], { entfernung: 2 });
+    const far = event('fern', [date(today, '14:00')], { entfernung: 38 });
+    const near = event('nah', [date(today, '20:00')], { entfernung: 9 });
+    const house = event('haus', [date(today, '21:00')]);
+    const [day] = agenda([begun, far, near, house], now).days;
+    expect(ids(nextUp(day!, now))).toEqual(['nah', 'haus', 'fern', 'begonnen']);
+    const { ahead, begun: over } = splitBegun(day!, now);
+    expect([ids(ahead), ids(over)]).toEqual([['fern', 'nah', 'haus'], ['begonnen']]);
+  });
+
   it('trennt, was über Wochen läuft, vom Programm des Tages', () => {
     const { days } = agenda([market, rink, concert], now);
     expect(ids(days[0]!.program)).toEqual(['konzert']);

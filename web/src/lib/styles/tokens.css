@@ -9,6 +9,14 @@
   font-display: swap;
 }
 
+/* Nur für WLAN-Name und Passwort: Null und O, Eins, kleines L und großes I sind hier nicht zu verwechseln. */
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('/schriften/source-code-pro-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Playfair Display';
   src: url('/schriften/playfair-display.woff2') format('woff2');
@@ -56,6 +64,7 @@
   --wetter-warm: #b9701a;
 
   --schrift-info: 'Inter', system-ui, sans-serif;
+  --schrift-genau: 'Source Code Pro', ui-monospace, monospace;
   --schrift-titel: 'Playfair Display', Georgia, serif;
 
   --radius: 0.5rem;

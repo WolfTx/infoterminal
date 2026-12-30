@@ -87,10 +87,23 @@ export function hasBegun(item: Occurrence, day: string, now: Date): boolean {
   return start !== '' && day === isoDay(now) && start <= time(now, 'de');
 }
 
-/** Für kurze Listen: zuerst, wohin man noch rechtzeitig kommt, dann, was schon begonnen hat oder über Wochen läuft */
-export function nextUp({ day, program, ongoing }: Day, now: Date): Occurrence[] {
+/** Trennt das Programm eines Tages in das, wohin man noch rechtzeitig kommt, und das, was schon begonnen hat. */
+export function splitBegun({ day, program }: Day, now: Date): { ahead: Occurrence[]; begun: Occurrence[] } {
   const begun = program.filter((item) => hasBegun(item, day, now));
-  return [...program.filter((item) => !begun.includes(item)), ...begun, ...ongoing];
+  return { ahead: program.filter((item) => !begun.includes(item)), begun };
+}
+
+/** So nah (Kilometer Luftlinie) heißt es „im Tal und in der Umgebung“; in kurzen Listen geht es vor. */
+const NEARBY = 15;
+
+/**
+ * Für kurze Listen: zuerst, wohin man noch rechtzeitig kommt, dann, was schon begonnen hat oder über Wochen
+ * läuft, jeweils die nähere Umgebung vor dem, was weiter weg ist.
+ */
+export function nextUp(day: Day, now: Date): Occurrence[] {
+  const { ahead, begun } = splitBegun(day, now);
+  const isNear = ({ event }: Occurrence) => (event.entfernung ?? 0) <= NEARBY;
+  return [ahead, begun, day.ongoing].flatMap((part) => [...part.filter(isNear), ...part.filter((item) => !isNear(item))]);
 }
 
 /**

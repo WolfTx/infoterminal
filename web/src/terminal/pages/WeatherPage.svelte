@@ -7,6 +7,7 @@
   import { language } from '../../lib/language.svelte';
   import { useLive } from '../../lib/live.svelte';
   import OpenMark from '../../lib/OpenMark.svelte';
+  import { cameraRadius } from '../../lib/radius.svelte';
   import { safe } from '../../lib/safe';
   import type { OffeneWebcam, Webcam, Wetter } from '../../lib/types';
   import { avalanchesFrom, levelWord } from '../../lib/weather/avalanche';
@@ -29,6 +30,7 @@
   import { shell } from '../shell.svelte';
   import Card from '../ui/Card.svelte';
   import Page from '../ui/Page.svelte';
+  import RadiusChoice from '../ui/RadiusChoice.svelte';
   import ScrollArea from '../ui/ScrollArea.svelte';
   import Stand from '../../lib/Stand.svelte';
   import Strip from '../ui/Strip.svelte';
@@ -41,7 +43,7 @@
       nullgrad: (hoehe: string) => `Nullgrad\u00adgrenze ${hoehe}\u00a0m`,
       stufe: (zahl: number, wort: string) => `Stufe ${zahl}, ${wort}`,
       gefahr: 'Lawinengefahr', bericht: 'Ganzer Bericht', lawinenbericht: 'Lawinenbericht', ohneBericht: 'kein gültiger Bericht', frueher: 'Früher', spaeter: 'Später', voriges: 'Voriges Bild', naechstes: 'Nächstes Bild',
-      kameras: 'Webcams', orte: (n: number) => (n === 1 ? 'Ein Ort in Südtirol' : `${n} Orte in Südtirol`), vorigerOrt: 'Voriger Ort', naechsterOrt: 'Nächster Ort', beispiel: 'Beispielbild', bild: 'Bild',
+      kameras: 'Webcams', orte: (n: number) => (n === 1 ? 'Ein Ort in der Umgebung' : `${n} Orte in der Umgebung`), vorigerOrt: 'Voriger Ort', naechsterOrt: 'Nächster Ort', beispiel: 'Beispielbild', bild: 'Bild',
       keinWetter: 'Das Wetter lässt sich gerade nicht abrufen.', keinBild: 'Im Moment gibt es kein Bild.', rezeption: 'Bitte fragen Sie an der Rezeption.',
     },
     it: {
@@ -49,7 +51,7 @@
       nullgrad: (hoehe: string) => `Zero termico ${hoehe}\u00a0m`,
       stufe: (zahl: number, wort: string) => `Grado ${zahl}, ${wort}`,
       gefahr: 'Pericolo valanghe', bericht: 'Bollettino completo', lawinenbericht: 'Bollettino valanghe', ohneBericht: 'nessun bollettino valido', frueher: 'Prima', spaeter: 'Dopo', voriges: 'Precedente', naechstes: 'Successiva',
-      kameras: 'Webcam', orte: (n: number) => (n === 1 ? 'Un luogo in Alto Adige' : `${n} luoghi in Alto Adige`), vorigerOrt: 'Luogo precedente', naechsterOrt: 'Luogo successivo', beispiel: 'Esempio', bild: 'Immagine',
+      kameras: 'Webcam', orte: (n: number) => (n === 1 ? 'Un luogo nei dintorni' : `${n} luoghi nei dintorni`), vorigerOrt: 'Luogo precedente', naechsterOrt: 'Luogo successivo', beispiel: 'Esempio', bild: 'Immagine',
       keinWetter: 'Al momento il meteo non è disponibile.', keinBild: 'Al momento non c’è nessuna immagine.', rezeption: 'Si rivolga alla reception.',
     },
     en: {
@@ -57,7 +59,7 @@
       nullgrad: (hoehe: string) => `Freezing level ${hoehe}\u00a0m`,
       stufe: (zahl: number, wort: string) => `Level ${zahl}, ${wort}`,
       gefahr: 'Avalanche danger', bericht: 'Full report', lawinenbericht: 'Avalanche report', ohneBericht: 'no valid report', frueher: 'Earlier', spaeter: 'Later', voriges: 'Previous', naechstes: 'Next',
-      kameras: 'Webcams', orte: (n: number) => (n === 1 ? 'One place in South Tyrol' : `${n} places in South Tyrol`), vorigerOrt: 'Previous place', naechsterOrt: 'Next place', beispiel: 'Sample picture', bild: 'Picture',
+      kameras: 'Webcams', orte: (n: number) => (n === 1 ? 'One place nearby' : `${n} places nearby`), vorigerOrt: 'Previous place', naechsterOrt: 'Next place', beispiel: 'Sample picture', bild: 'Picture',
       keinWetter: 'Weather information is not available right now.', keinBild: 'There is no picture at the moment.', rezeption: 'Please ask at reception.',
     },
   };
@@ -96,8 +98,9 @@
    * Alle Orte zur Wahl; null steht für die Kamera des Hauses. Sie kommt zuerst. Solange nur Beispielbilder
    * ihren Platz halten, kommt sie zuletzt: Dann beginnt die Auswahl mit einem Bild von jetzt.
    */
+  const anywhere = $derived(safe([], () => placesFrom(cameras, others.data, clock.now)));
   const places = $derived.by((): (Place | null)[] => {
-    const found = safe([], () => placesFrom(cameras, others.data, clock.now));
+    const found = cameraRadius.within(anywhere);
     return !webcam ? found : webcam.beispiel ? [...found, null] : [null, ...found];
   });
   const position = $derived(Math.max(0, places.findIndex((one) => (id === OWN ? one === null : one?.id === id))));
@@ -107,6 +110,11 @@
     chosen = null;
     navigation.replace('wetter', at === 0 ? 'webcam' : (places[at]?.id ?? OWN));
   };
+  /** Liegt der gezeigte Ort nicht mehr im Umkreis, beginnt die Auswahl von vorn. */
+  const narrowed = () => {
+    if (cameras.some((one) => one.id === id) && !places.some((one) => one?.id === id)) visit(0);
+  };
+  const ownDay = $derived(place === null && frames.length > 1 && !webcam?.beispiel);
   const film = $derived(
     places.map((one) => ({
       key: one?.id ?? OWN,
@@ -149,17 +157,22 @@
 {/snippet}
 
 {#snippet around()}
-  {#if place === null && frames.length > 1 && !webcam?.beispiel}
+  {#if ownDay}
     {@render pictures()}
   {:else}
-    <button type="button" class="knopf" data-schnell onclick={() => visit(position - 1)}><Icon name="chevron-left" />{t.vorigerOrt}</button>
+    <button type="button" class={['knopf', { rund: shell.narrow }]} data-schnell aria-label={t.vorigerOrt} disabled={places.length < 2} onclick={() => visit(position - 1)}>
+      <Icon name="chevron-left" />{#if !shell.narrow}{t.vorigerOrt}{/if}
+    </button>
   {/if}
-  <button type="button" class="knopf" data-schnell onclick={() => visit(position + 1)}>{t.naechsterOrt}<Icon name="chevron-right" /></button>
+  <button type="button" class={['knopf', { rund: shell.narrow }]} data-schnell aria-label={t.naechsterOrt} disabled={places.length < 2} onclick={() => visit(position + 1)}>
+    {#if !shell.narrow}{t.naechsterOrt}{/if}<Icon name="chevron-right" />
+  </button>
+  {#if !ownDay || cameraRadius.narrowed}<RadiusChoice radius={cameraRadius} onchoose={narrowed} />{/if}
 {/snippet}
 
 <Page
-  tools={view === 'berge' && mountainDays.length > 1 ? days : view !== 'webcam' ? undefined : places.length > 1 ? around : frames.length > 1 ? pictures : undefined}
-  crowded={view === 'webcam' && places.length > 1}
+  tools={view === 'berge' && mountainDays.length > 1 ? days : view !== 'webcam' ? undefined : anywhere.length > 0 ? around : frames.length > 1 ? pictures : undefined}
+  crowded={view === 'webcam' && anywhere.length > 0}
 >
   {#if view === 'webcam'}
     {#if place}

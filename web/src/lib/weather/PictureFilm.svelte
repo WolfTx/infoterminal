@@ -159,7 +159,9 @@
     flex: none;
     width: 38%;
   }
+  /* Lange Ortsnamen brauchen auf kleinen Handys fast die ganze Breite. */
   button span {
+    padding-inline: 0.5em;
     font-size: var(--text-klein);
   }
   button[aria-current='true']::after {
@@ -211,12 +213,24 @@
       --sichtbar: 3.5;
     }
   }
-  /* Hochkant ist Platz für alle auf einmal */
+  /* Hochkant stehen vier nebeneinander. Was unten nicht mehr hineinpasst, holt der Finger herauf. */
   @container seite (orientation: portrait) {
+    .rahmen,
+    .webcam {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    figure {
+      flex: none;
+    }
     .film {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      overflow: visible;
+      grid-auto-rows: max-content;
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden auto;
     }
     button {
       width: auto;

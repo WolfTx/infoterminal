@@ -3,7 +3,7 @@
   import Contact from '../../lib/Contact.svelte';
   import { content } from '../../lib/content.svelte';
   import type { Occurrence } from '../../lib/events';
-  import { agenda, findOccurrence, isBusy, isDay, isLater, occurrenceId, ongoingIn, wasBusy } from '../../lib/events/agenda';
+  import { agenda, findOccurrence, isBusy, isDay, isLater, occurrenceId, ongoingIn, splitBegun, wasBusy, type Day } from '../../lib/events/agenda';
   import EventBody from '../../lib/events/EventBody.svelte';
   import EventLine from '../../lib/events/EventLine.svelte';
   import HouseMark from '../../lib/events/HouseMark.svelte';
@@ -14,12 +14,14 @@
   import Icon from '../../lib/icons/Icon.svelte';
   import { language } from '../../lib/language.svelte';
   import { useLive } from '../../lib/live.svelte';
+  import { eventRadius } from '../../lib/radius.svelte';
   import { TOPIC_INFO } from '../../lib/topics';
   import ExternalLinks from '../ui/ExternalLinks.svelte';
   import LinkList from '../ui/LinkList.svelte';
   import type { Veranstaltung } from '../../lib/types';
   import Stand from '../../lib/Stand.svelte';
   import { router } from '../router.svelte';
+  import RadiusChoice from '../ui/RadiusChoice.svelte';
   import Section from '../ui/Section.svelte';
   import Title from '../ui/Title.svelte';
 
@@ -27,9 +29,9 @@
   let { id }: { id: string | null } = $props();
 
   const T = {
-    de: { kalender: 'In den Kalender', vorbei: 'Dieser Termin steht nicht mehr im Programm.', tagVorbei: 'Dieser Tag ist vorbei, hier steht das Programm ab heute.' },
-    it: { kalender: 'Aggiunga al calendario', vorbei: 'Questo evento non è più in programma.', tagVorbei: 'Quel giorno è passato: ecco il programma a partire da oggi.' },
-    en: { kalender: 'Add to calendar', vorbei: 'This event is no longer on the programme.', tagVorbei: 'That day has passed; here is the programme from today.' },
+    de: { kalender: 'In den Kalender', vorbei: 'Dieser Termin steht nicht mehr im Programm.', tagVorbei: 'Dieser Tag ist vorbei, hier steht das Programm ab heute.', alle: (n: number) => `Alle ${n} Termine zeigen` },
+    it: { kalender: 'Aggiunga al calendario', vorbei: 'Questo evento non è più in programma.', tagVorbei: 'Quel giorno è passato: ecco il programma a partire da oggi.', alle: (n: number) => `Mostri tutti i ${n} eventi` },
+    en: { kalender: 'Add to calendar', vorbei: 'This event is no longer on the programme.', tagVorbei: 'That day has passed; here is the programme from today.', alle: (n: number) => `Show all ${n} events` },
   };
   const lang = $derived(language.current);
   const t = $derived({ ...SHARED[lang], ...T[lang] });
@@ -38,7 +40,10 @@
   const today = $derived(isoDay(clock.now));
   /** Ohne Stand fehlen die Termine der Region, zu sehen sind nur die des Hauses. */
   const complete = $derived(events.live?.stand != null);
-  const plan = $derived(agenda(events.data ?? [], clock.now, complete));
+  /** im gewählten Umkreis; ein geöffneter Termin bleibt offen, auch wenn er weiter weg ist */
+  const listed = $derived(eventRadius.within(events.data ?? []));
+  const plan = $derived(agenda(listed, clock.now, complete));
+  const empty = $derived(eventRadius.narrowed ? t.leerNah(eventRadius.value) : t.leer);
   const open = $derived(id ? findOccurrence(events.data ?? [], id, clock.now) : null);
   const ahead = $derived(isLater(id, clock.now));
   const preview = $derived(ahead && plan.later.length > 0);
@@ -53,13 +58,24 @@
   const first = $derived(free.find((day) => day === calendar[0]?.day));
   const rest = $derived(free.filter((day) => day !== first));
 
+  /** Mit vierzig Kilometern Umkreis hat ein Tag oft fünfzig Termine. Wer alle sehen will, tippt darunter. */
+  const FIRST = 8;
+  let opened = $state<string[]>([]);
+
+  /** Heute steht vorne, wohin man noch rechtzeitig kommt. */
+  const inOrder = (day: Day) => {
+    const { ahead: open, begun } = splitBegun(day, clock.now);
+    return [...open, ...begun];
+  };
+
   /** Geführtes mit dem Guest Pass steht nicht im Kalender der Region, oder nur ohne Anmeldung und Ausrüstung. */
   const extras = $derived(runningSeasons(content.current!.guestpass.saisonen, clock.now).length > 0);
 </script>
 
-{#snippet list(items: Occurrence[], on: string | null)}
+{#snippet list(items: Occurrence[], on: string | null, key: string)}
+  {const all = $derived(opened.includes(key) || items.length <= FIRST + 2)}
   <ul>
-    {#each items as item}
+    {#each all ? items : items.slice(0, FIRST) as item}
       <li>
         <a href={router.href('veranstaltungen', occurrenceId(item, on && item.date.datum <= on ? on : item.date.datum))}>
           <EventLine {item} day={on} />
@@ -68,6 +84,7 @@
       </li>
     {/each}
   </ul>
+  {#if !all}<button type="button" class="alle" onclick={() => opened.push(key)}>{t.alle(items.length)}</button>{/if}
 {/snippet}
 
 {#snippet offers()}
@@ -99,26 +116,28 @@
   <div class="stand"><Stand source={events} always /></div>
 {:else}
   <Title title={TOPIC_INFO.veranstaltungen.title[lang]} />
+  {#if (events.data ?? []).some(({ entfernung }) => entfernung !== null)}<div class="umkreis"><RadiusChoice radius={eventRadius} /></div>{/if}
   {#if plan.days.length > 0}
     {#if id !== null && complete && !ahead && start < 0}<p class="satz">{isDay(id) ? t.tagVorbei : t.vorbei}</p>{/if}
     {#if !complete}
       <p class="satz">{t.nurHaus}</p>
     {:else if first && days.length === 0}
-      <p class="satz">{start > 0 ? nothingOn(free, lang) : t.leer} {t.rezeption}</p>
+      <p class="satz">{start > 0 ? nothingOn(free, lang) : empty} {t.rezeption}</p>
     {:else if first}
-      <p class="satz">{first === today ? nothingToday(wasBusy(events.data ?? [], clock.now), lang) : nothingOn([first], lang)}</p>
+      <p class="satz">{first === today ? nothingToday(wasBusy(listed, clock.now), lang) : nothingOn([first], lang)}</p>
     {/if}
-    {#each days as { day, program }, i (day)}
-      {#if program.length > 0}<Section title={dayTitle(day, today, lang)}>{@render list(program, day)}</Section>{/if}
-      {#if i === 0 && ongoing.length > 0}<Section title={t.laufend}>{@render list(ongoing, day)}</Section>{/if}
+    {#each days as entry, i (entry.day)}
+      {const { day, program } = $derived(entry)}
+      {#if program.length > 0}<Section title={dayTitle(day, today, lang)}>{@render list(inOrder(entry), day, day)}</Section>{/if}
+      {#if i === 0 && ongoing.length > 0}<Section title={t.laufend}>{@render list(ongoing, day, 'laufend')}</Section>{/if}
     {/each}
     {#if days.length > 0 && rest.length > 0}<p class="frei">{nothingOn(rest, lang)}</p>{/if}
     {#if !preview}{@render offers()}{/if}
-    {#if plan.later.length > 0}<Section title={t.spaeter}>{@render list(plan.later, null)}</Section>{/if}
+    {#if plan.later.length > 0}<Section title={t.spaeter}>{@render list(plan.later, null, 'spaeter')}</Section>{/if}
     {#if preview}{@render offers()}{/if}
     <div class="stand"><Stand source={events} always /></div>
   {:else if !events.loading}
-    <p class="satz">{complete ? t.leer : t.weg} {t.rezeption}</p>
+    <p class="satz">{complete ? empty : t.weg} {t.rezeption}</p>
     {@render offers()}
   {/if}
 {/if}
@@ -181,6 +200,19 @@
     color: #fff;
     font-weight: 600;
     text-decoration: none;
+  }
+  .umkreis {
+    margin-top: 1.25rem;
+  }
+  .alle {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.75rem;
+    border: 1px solid var(--farbe-akzent);
+    border-radius: var(--radius);
+    color: var(--farbe-akzent);
+    font-weight: 600;
+    text-align: center;
   }
   .satz {
     margin-top: 1rem;

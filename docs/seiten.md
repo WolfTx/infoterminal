@@ -7,7 +7,7 @@ Handy, und welche Bausteine es dafür gibt. Musterseite ist „Unser Haus“:
 ## 1. Regeln für alle Seiten
 
 1. **Oben schauen, unten tippen.** Inhalt steht auf dem Grund-Himmel, Auswahl liegt auf dem
-   grünen Boden (`strip`), Seitenschaltflächen in der Bodenleiste (`tools`). Im Himmel ist
+   dunklen Boden (`strip`), Seitenschaltflächen in der Bodenleiste (`tools`). Im Himmel ist
    nichts antippbar, was es unten nicht auch gibt. Ausnahmen: Karte und Bilder.
 2. **Inhalt ohne Kästen.** Text, Zahlen und Listen stehen frei auf Grund und werden durch
    Abstand und Haarlinien (`1px solid var(--linie)`) gegliedert. Weiß bleibt dem QR-Code und
@@ -17,7 +17,8 @@ Handy, und welche Bausteine es dafür gibt. Musterseite ist „Unser Haus“:
 4. **Größen am Terminal:** Titel der Seite steht im Kopf (macht der Rahmen). Darunter `h2` 2.5rem,
    Text 1.5rem, Nebenangaben 1.1875–1.25rem, nie unter 1.125rem (auf dem Tablet 1rem).
    Große Zahlen Inter mit Gewicht 300–500 und `font-variant-numeric: tabular-nums`.
-   Playfair nur für Überschriften, nie für Zahlen in Tabellen. Der Schnitt von Inter steht in
+   Playfair nur für Überschriften, nie für Zahlen in Tabellen. WLAN-Name und Passwort stehen in
+   Source Code Pro (`--schrift-genau`), damit Null und O nicht zu verwechseln sind. Der Schnitt von Inter steht in
    `terminal/styles.css` fest (`opsz`), damit 4K und Full HD Zeile für Zeile gleich umbrechen.
 5. **Passt ohne Blättern**, wenn es irgend geht: Auf 1920 × 1080 bleiben mit Auswahl
    84 × 36 rem, ohne 84 × 47 rem. Längeres steht in **einer** `ScrollArea` je Seite.
@@ -70,7 +71,7 @@ Benutzen, nicht nachbauen. Eine Änderung hier trifft fast alle Seiten.
 | `terminal/ui/Gallery.svelte`, `handy/ui/PhotoRow.svelte` | mehrere Bilder: am Terminal groß mit Pfeilen, am Handy zum Wischen |
 | `lib/Safe.svelte`, `lib/safe.ts` | fängt Fehler in einem Teil der Seite ab, der Rest läuft weiter; versucht es alle zehn Sekunden wieder, solange steht dort `failed` oder nichts. `safe(…)` dasselbe für einen einzelnen Wert, den die Seite selbst ausrechnet |
 | `terminal/ui/Closing.svelte`, `terminal/start/Tap.svelte` | Hinweis vor dem Rücksprung, auf der Bergkette, wo er nichts verdeckt; steht der Start auf Italienisch oder Englisch, kündigt er Deutsch an. Unsichtbare Schaltfläche über einem Bereich der Startseite |
-| `terminal/fit.ts` | für Texte des Hotels und fremder Quellen, deren Länge niemand kennt: `shrink` nimmt kleinere Schrift, wenn einer nicht in seinen Rahmen passt, und setzt die Klasse `knapp`, wenn auch das nicht reicht; `drop` lässt Teile der Reihe nach ganz weg, statt etwas anzuschneiden, neben einem langen Titel zum Beispiel zuerst die Gemeinde, dann den Ort |
+| `terminal/fit.ts` | für Texte des Hotels und fremder Quellen, deren Länge niemand kennt: `shrink` nimmt kleinere Schrift, wenn einer nicht in seinen Rahmen passt, und setzt die Klasse `knapp`, wenn auch das nicht reicht; `drop` lässt Teile der Reihe nach ganz weg, statt etwas anzuschneiden, neben einem langen Titel zum Beispiel zuerst die Gemeinde, dann den Ort. Ist der Titel allein zu lang, bekommt auch er kleinere Schrift |
 | `terminal/taps.ts` | entscheidet für alle Schaltflächen, welche Berührung wirkt: Ein Doppeltipp zählt einmal, und neben einer aufliegenden Hand, mit leicht verrutschtem Finger oder nach langem Drücken zählt der Tipp trotzdem. Eine Schaltfläche braucht dafür nichts; nur was man absichtlich schnell hintereinander tippt (Lautstärke, Kartenzoom, Pfeile), bekommt `data-schnell`. |
 | `handy/ui/Title.svelte` | Seitentitel, `kicker`, `stand`, `lang`; einmal je Seite, denn er setzt auch den Titel des Fensters und nimmt nach einem Seitenwechsel den Fokus |
 | `handy/ui/DemoNote.svelte` | Streifen ganz oben, nur in der Vorführung |
@@ -81,6 +82,7 @@ Benutzen, nicht nachbauen. Eine Änderung hier trifft fast alle Seiten.
 | `lib/OpenMark.svelte`, `lib/Photo.svelte`, `lib/QrCode.svelte` | Hinweis „zu bestätigen“; Bild nach Kennung; QR-Code |
 | `lib/PictureCredits.svelte`, `lib/photos.ts` | Bildnachweis; Urheber und Lizenz, Bilder für den Ruhezustand nach Jahreszeit |
 | `lib/NumberBadge.svelte`, `lib/host.ts` | Nummer über dem Foto wie auf der Karte; Adresse zum Lesen |
+| `lib/radius.svelte.ts`, `terminal/ui/RadiusChoice.svelte`, `handy/ui/RadiusChoice.svelte` | Umkreis um das Haus für Termine (10 bis 40 km) und Webcams (25 bis 100 km). Ohne Wahl gilt der weiteste. Die Wahl reist im QR-Code mit (`umkreis=20`), und mit dem Zeitlimit beginnt der nächste Gast wieder mit allem |
 | `lib/webcam.ts`, `lib/arrived.svelte.ts` | Schild am Webcam-Bild, Orte der fremden Webcams; das neueste Bild, das wirklich angekommen ist |
 | `lib/weather/PictureFilm.svelte` | ein Bild groß und unbeschnitten, daneben oder darunter eine Auswahl als Filmstreifen: der Tag einer Kamera oder mehrere Orte |
 | `lib/PoweredBy.svelte` | „Powered by“ mit dem Logo von T-Wolf.it samt Freiraum, für dunklen und hellen Grund; am Handy mit Link |
@@ -161,8 +163,8 @@ Bilder anderer Hotels gehören nicht in diese Reihe: Unter dem Logo hielte man s
 
 Vier Karten auf dem Boden, jede mit dem wichtigsten Wert als Zeile: **Heute** („−1°, heiter“),
 **Berge** („Nullgradgrenze 1.900 m“), **Lawinen** („Stufe 3, erheblich“; im Winter ohne
-gültigen Bericht „kein gültiger Bericht“, im Sommer fehlt die Karte), **Webcams** („8 Orte in
-Südtirol“).
+gültigen Bericht „kein gültiger Bericht“, im Sommer fehlt die Karte), **Webcams** („33 Orte
+in der Umgebung“).
 
 - **Heute:** links groß Himmel, Temperatur, Beschreibung, dazu Messwerte der Station (Wind,
   Böen, Feuchte, Schneehöhe; was fehlt, entfällt). Daneben der Verlauf der nächsten
@@ -184,9 +186,10 @@ Südtirol“).
   Höhenlage, Probleme, Text, Gültigkeit. Dazu der Satz aus `wetter.lawinen.text`. Fehlt im Winter
   ein gültiger Bericht, steht genau das da (`lib/weather/NoReport.svelte`), wie bei den Touren:
   Gar nichts zu zeigen läse sich wie Entwarnung.
-- **Webcams:** ein Ort groß, die anderen daneben im Filmstreifen, dazu „Voriger Ort“ und „Nächster Ort“ unten.
+- **Webcams:** ein Ort groß, die anderen daneben im Filmstreifen, dazu unten „Voriger Ort“,
+  „Nächster Ort“ und der Umkreis. Liegt der gezeigte Ort nicht mehr darin, beginnt die Auswahl von vorn.
   Sind es mehr als vier, ist das letzte Vorschaubild angeschnitten: So sieht man, dass der Streifen weitergeht;
-  hochkant stehen alle da. Welche fremden Kameras es gibt, steht unter `kameras` in `inhalte/wetter.yaml`. Jede
+  hochkant stehen vier nebeneinander. Welche fremden Kameras es gibt, steht unter `kameras` in `inhalte/wetter.yaml`. Jede
   hat ihre Adresse, der QR-Code führt also zum selben Ort. Wessen Bild älter als drei Stunden ist, der fehlt.
   Der Anbieter foto-webcam.eu verlangt: das Bild immer ganz und in 16:9, seine Adresse gut lesbar im Bild, am
   Handy ein Link zur Kamera.
@@ -196,7 +199,7 @@ Südtirol“).
   steht „Beispielbild, die Kamera des Hauses folgt“ am Bild. Springt eine fremde Kamera ein (`fremdeQuelle`),
   steht auch das dabei. Gar kein Bild, auch von keinem anderen Ort: ein kurzer Satz, was los ist.
 
-Handy: Heute, Webcam des Hauses mit ihrem Tag, „Webcams in Südtirol“, Berge, Lawinen, Landeswetter
+Handy: Heute, Webcam des Hauses mit ihrem Tag, „Webcams in der Umgebung“ mit dem Umkreis, Berge, Lawinen, Landeswetter
 untereinander, dazu Links aus `wetter.links`.
 
 ### Veranstaltungen: `/veranstaltungen`, `/veranstaltungen/<JJJJ-MM-TT>`, `/veranstaltungen/<id>`
@@ -223,14 +226,20 @@ Gibt es mehr Termine, als der Server einzeln liefert, schließt die Aufzählung 
 zeigt „bis 6. Jänner“. Weicht `textSprache` von der gewählten Sprache ab, steht „Text auf Deutsch“
 dabei, und das Element trägt das passende `lang`.
 
+Gezeigt wird alles in 40 km Umkreis, das sind an vollen Tagen fünfzig Termine und mehr. In der Leiste schränkt der
+Gast auf 10, 20 oder 30 km ein; die Karten der Tage zählen mit. Jede Zeile nennt die Entfernung vom Haus
+(Luftlinie, „· 9 km“). Zur selben Uhrzeit steht das Nähere vorn. Was heute schon begonnen hat, folgt unter
+„Hat schon begonnen“. Startseite und Ruhezustand nennen zuerst, was höchstens 15 km weit weg ist und noch
+bevorsteht.
+
 Was der Guest Pass an Geführtem bietet, steht nicht immer im Kalender der Region, und dort fehlen
-Anmeldung und Ausrüstung. Deshalb führt „Angebote mit Guest Pass“ in der Leiste zu dessen Extras: in der
-Übersicht und bei jedem Termin der Region, nicht bei denen des Hauses und nur, solange es Extras gibt.
-Auf schmalen Bildschirmen ist neben dem Blättern nur für eine Schaltfläche Platz, dort weicht ihr
-„Einzelheiten“; die Liste selbst liegt da in Reichweite. Am Handy steht derselbe Link nach den neun
+Anmeldung und Ausrüstung. Deshalb führt eine Karte am Ende der Tage zu dessen Extras und bei jedem
+Termin der Region die Schaltfläche „Angebote mit Guest Pass“, nicht bei denen des Hauses und nur, solange es Extras gibt.
+Auf schmalen Bildschirmen ist neben Umkreis und Blättern kein Platz mehr, dort fehlt „Einzelheiten“; die Liste selbst liegt da in Reichweite. Am Handy steht derselbe Link nach den neun
 Tagen und auf der Einzelseite nach dem Veranstalter.
 
-Handy: Liste nach Tagen, danach ein Satz, für welche der neun Tage nichts eingetragen ist, dann
+Handy: oben der Umkreis, dann die Liste nach Tagen, von vollen Tagen zuerst acht Termine und darunter „Alle 47
+Termine zeigen“, danach ein Satz, für welche der neun Tage nichts eingetragen ist, dann
 „Später“. Einzelseite mit „In den Kalender“, „Mehr dazu“ (`web`) und Kartenlink, wenn
 es Koordinaten gibt. Die Kalenderdatei kommt vom Server (`/api/kalender`): Safari auf dem iPhone kann
 mit einer im Browser erzeugten Datei nichts anfangen, eine ausgelieferte öffnet gleich den Kalender.

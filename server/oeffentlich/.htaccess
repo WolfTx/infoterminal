@@ -63,7 +63,7 @@ AddType text/javascript .js .mjs
     RewriteRule ^ - [E=ZUGANG:ja,CO=zugang:%1:%{HTTP_HOST}:525600:/:secure:httponly:lax]
     RewriteCond %{DOCUMENT_ROOT}/../zugang -d
     RewriteCond %{ENV:ZUGANG} !=ja
-    RewriteRule !^((api|verwaltung)(/|$)|(logo|schriften)/[a-z-]+\.(svg|woff2)$|zugang\.html$) - [F]
+    RewriteRule !^((api|verwaltung)(/|$)|(logo|schriften)/[a-z0-9-]+\.(svg|woff2)$|zugang\.html$) - [F]
     RewriteCond %{DOCUMENT_ROOT}/../zugang -d
     RewriteCond %{ENV:ZUGANG} !=ja
     RewriteCond %{REQUEST_METHOD} !=POST

@@ -327,6 +327,8 @@ export interface Kamera {
   /** Meter über dem Meer */
   hoehe: number;
   blick: 'N' | 'NO' | 'O' | 'SO' | 'S' | 'SW' | 'W' | 'NW';
+  /** ganze Kilometer Luftlinie vom Haus, aus lat und lon gerechnet */
+  entfernung: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -482,6 +484,8 @@ export interface Veranstaltung {
   treffpunkt: string | null;
   lat: number | null;
   lon: number | null;
+  /** Luftlinie vom Haus in ganzen Kilometern; null bei eigenen Terminen und wo die Quelle keinen Ort kennt */
+  entfernung: number | null;
   anmeldung: string | null;
   preis: string | null;
   /** Seite zu genau diesem Termin; die allgemeine Adresse des Veranstalters steht in dessen Kontakt */

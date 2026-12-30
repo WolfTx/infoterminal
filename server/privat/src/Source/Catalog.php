@@ -51,6 +51,13 @@ final class Catalog
         return $this->content['orte'] ?? [];
     }
 
+    /** Veranstaltungen rund um das Haus */
+    public function events(): RegionEvents
+    {
+        ['lat' => $lat, 'lon' => $lon] = ($this->content['haus'] ?? []) + ['lat' => null, 'lon' => null];
+        return $lat === null || $lon === null ? new RegionEvents() : new RegionEvents($lat, $lon);
+    }
+
     /** @return array<string, Source> nach dem Namen, unter dem die Statusseite sie nennt */
     public function sources(): array
     {
@@ -64,7 +71,7 @@ final class Catalog
         foreach (Request::LANGS as $lang) {
             $sources['Lawinenbericht, ' . self::LANGUAGES[$lang]] = new Avalanches($lang);
         }
-        $sources['Veranstaltungen der Region'] = new RegionEvents();
+        $sources['Veranstaltungen der Region'] = $this->events();
         $sources['Verkehrsmeldungen'] = new Traffic();
         if ($this->lifts() !== []) {
             $sources['Bergbahnen'] = new LiftStatus($this->lifts());

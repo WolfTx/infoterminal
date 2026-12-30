@@ -3,6 +3,7 @@
   import { clock } from '../lib/clock.svelte';
   import { content } from '../lib/content.svelte';
   import { language } from '../lib/language.svelte';
+  import { radiusIsNarrowed } from '../lib/radius.svelte';
   import { marks } from '../lib/marks.svelte';
   import { buildPath } from '../lib/route';
   import Safe from '../lib/Safe.svelte';
@@ -105,7 +106,7 @@
     limit: shell.limit ?? config.current.zeitlimitSekunden,
     rest: config.current.ruhezustandMinuten * 60,
     hours: config.known ? config.current.betriebszeiten : undefined,
-    pristine: navigation.isHome && language.current === 'de',
+    pristine: navigation.isHome && language.current === 'de' && !radiusIsNarrowed(),
     fresh: device.kiosk && !idle.touched,
   });
   idle.resume(rules);
@@ -180,7 +181,7 @@
     /* Fußzeile der Startseite: so hoch wie das Logo von T-Wolf.it samt seinem Freiraum. Das wird nie schmaler als
        200 Pixel, in kleinen Fenstern wächst der Boden deshalb mit. */
     --fuss: max(7.3rem, 117px);
-    --boden-start: calc(23.3rem + var(--fuss));
+    --boden-start: calc(22.8rem + var(--fuss));
   }
   /* Kleines Gerät, quer (z. B. 10 Zoll) */
   @container seite (width < 92rem) and (orientation: landscape) {

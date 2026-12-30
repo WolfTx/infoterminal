@@ -89,7 +89,7 @@ test('Wetter: alle Teile beisammen, vier Quellen, Englisch ohne eigenen Sonderwe
 
 test('Veranstaltungen: eigene Termine zwischen denen der Region, nach dem nächsten Termin', static function () use ($get): void {
     [, $live] = $get('/api/veranstaltungen?sprache=de');
-    same(24, count($live['daten']));
+    same(354, count($live['daten']));
     $next = array_map(static fn (array $event): string => $event['termine'][0]['datum'] . ' ' . ($event['termine'][0]['von'] ?? ''), $live['daten']);
     $sorted = $next;
     sort($sorted);

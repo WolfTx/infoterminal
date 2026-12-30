@@ -1,6 +1,7 @@
 <script lang="ts">
   import { language } from '../../lib/language.svelte';
   import QrCode from '../../lib/QrCode.svelte';
+  import { radiusQuery } from '../../lib/radius.svelte';
   import { buildPath } from '../../lib/route';
   import { config } from '../config.svelte';
   import { device } from '../device';
@@ -27,7 +28,7 @@
 
 {#if config.current.basisAdresse}
   <section aria-label={t.titel}>
-    <div class="code"><QrCode text="{address}?q{access}" label="QR-Code: {readable}" /></div>
+    <div class="code"><QrCode text="{address}?q{radiusQuery(navigation.route.topic)}{access}" label="QR-Code: {readable}" /></div>
     <div class="worte">
       <h2>{t.titel}</h2>
       <p>{t.wie} <b>{#each host!.split(/(?=\.)/) as part, i (i)}<wbr /><span>{part}</span>{/each}</b> {#if device.access}({t.zugang} <b>{device.access}</b>){/if}</p>

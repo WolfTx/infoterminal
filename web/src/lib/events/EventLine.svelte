@@ -22,6 +22,7 @@
   const details = $derived(
     [
       place(event),
+      event.entfernung !== null && event.entfernung > 0 && `${event.entfernung}\u00a0km`,
       isOngoing(item) && hours(item.date, lang),
       day === null && hasMore(item) && SEVERAL[lang],
       foreignText(event, lang),
@@ -86,6 +87,10 @@
     line-clamp: 2;
     overflow: hidden;
     overflow-wrap: anywhere;
+  }
+  .ort {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
   .titel {
     -webkit-line-clamp: 4;

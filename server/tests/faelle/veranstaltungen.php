@@ -33,9 +33,15 @@ $dates = static fn (array ...$entries): array => array_map(
     $events([['EventDate' => $entries]])[0]['termine'] ?? [],
 );
 
+/** Nur der Kalender des Tourismusvereins, 23 Einträge, die man einzeln nachlesen kann. Den Umkreis prüfen eigene Fälle. */
+function valley(RegionEvents $source): array
+{
+    return parsed($source, recording('veranstaltungen-1'));
+}
+
 test('Aufzeichnung: 23 Veranstaltungen, höchstens zwölf Termine, aufsteigend ab heute', static function (): void {
     $source = new RegionEvents();
-    $list = $source->present(parsed($source), 'de', recordedNow(), 12);
+    $list = $source->present(valley($source), 'de', recordedNow(), 12);
     same(23, count($list));
     $byId = array_column($list, null, 'id');
     same(23, count($byId), 'Kennungen sind eindeutig');
@@ -57,7 +63,7 @@ test('Aufzeichnung: 23 Veranstaltungen, höchstens zwölf Termine, aufsteigend a
 
 test('Aufzeichnung: letzter Tag, wenn es mehr als zwölf Termine gibt', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $until = static fn (string $now): array => array_filter(array_column($source->present($data, 'de', moment($now), 12), 'termineBis', 'id'));
     same([
         '0bb2b28d' => '2027-04-01',
@@ -74,7 +80,7 @@ test('Aufzeichnung: letzter Tag, wenn es mehr als zwölf Termine gibt', static f
 
 test('Aufzeichnung: Titel, Ort und Verweis je Sprache', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $find = static fn (string $lang): array => array_column($source->present($data, $lang, recordedNow(), 12), null, 'id')['0bb2b28d'];
     same(['Geführte Schneeschuhwanderung im Martelltal', 'Martell', 'de'], [$find('de')['titel'], $find('de')['gemeinde'], $find('de')['textSprache']]);
     same(['Escursione guidata con le ciaspole nella Val Martello', 'Martello', 'it'], [$find('it')['titel'], $find('it')['gemeinde'], $find('it')['textSprache']]);
@@ -94,7 +100,7 @@ test('Aufzeichnung: Titel, Ort und Verweis je Sprache', static function (): void
 
 test('Aufzeichnung: Adressen in einer Sprache, auf Englisch die deutschen', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $places = static fn (string $lang): array => array_map(
         static fn (array $event): string => implode(', ', array_filter([$event['ort'], $event['gemeinde']])),
         array_column($source->present($data, $lang, recordedNow(), 12), null, 'id'),
@@ -110,7 +116,7 @@ test('Aufzeichnung: Adressen in einer Sprache, auf Englisch die deutschen', stat
 
 test('Aufzeichnung: Wo die Quelle nur den Ortsteil nennt, steht der bekannte Ort, an dem die Koordinaten liegen', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $places = static fn (string $lang, array $known = Site::PLACES): array => array_map(
         static fn (array $event): string => implode(', ', array_filter([$event['ort'], $event['gemeinde']])),
         array_column($source->present($data, $lang, recordedNow(), 12, $known), null, 'id'),
@@ -150,7 +156,7 @@ test('Ort: Steckt die Gemeinde schon darin, steht sie nicht noch einmal da', sta
 
 test('Ort: Ein Stand aus der Zeit, als Ort und Ortsteil ein Feld waren, wird nicht mehr benutzt', static function (): void {
     $source = new RegionEvents();
-    $old = parsed($source);
+    $old = valley($source);
     foreach ($old['veranstaltungen'] as $index => $event) {
         foreach ($event['texte'] as $lang => $texts) {
             $old['veranstaltungen'][$index]['texte'][$lang] = ['ort' => $texts['ort'] ?? $texts['ortsteil']] + array_diff_key($texts, ['ortsteil' => 0]);
@@ -165,14 +171,14 @@ test('Ort: Ein Stand aus der Zeit, als Ort und Ortsteil ein Feld waren, wird nic
 
 test('Aufzeichnung: Auf Englisch heißen die Orte im Titel wie auf den übrigen Seiten', static function (): void {
     $source = new RegionEvents();
-    $titles = array_column($source->present(parsed($source), 'en', recordedNow(), 12), 'titel', 'id');
+    $titles = array_column($source->present(valley($source), 'en', recordedNow(), 12), 'titel', 'id');
     same([], preg_grep('/\b(Laces|Martello|Martelltal|Coldrano|Tarres)\b/', $titles));
     same(['Every Friday weekly market in Latsch', 'Concert from the Goldrain-Morter music group'], [$titles['d64f9a5c'], $titles['41c5ab40']]);
 });
 
 test('Aufzeichnung: Seite zum Termin und Adresse des Veranstalters sind zweierlei', static function (): void {
     $source = new RegionEvents();
-    $list = $source->present(parsed($source), 'it', recordedNow(), 12);
+    $list = $source->present(valley($source), 'it', recordedNow(), 12);
     $pages = array_filter(array_column($list, 'web', 'id'));
     same(8, count($pages));
     foreach ($pages as $id => $url) {
@@ -186,7 +192,7 @@ test('Aufzeichnung: Seite zum Termin und Adresse des Veranstalters sind zweierle
 
 test('Aufzeichnung: Reihen, die jeden Tag am Stück laufen', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $runs = static fn (string $now): array => array_filter(array_column($source->present($data, 'de', moment($now), 12), 'reihe', 'id'));
     // Die übrigen 18 finden an einzelnen Tagen statt.
     same([
@@ -202,7 +208,7 @@ test('Aufzeichnung: Reihen, die jeden Tag am Stück laufen', static function ():
 
 test('Am Abend und am nächsten Tag: heute bleibt bis Mitternacht', static function (): void {
     $source = new RegionEvents();
-    $data = parsed($source);
+    $data = valley($source);
     $first = static fn (string $now): string => array_column($source->present($data, 'de', moment($now), 12), null, 'id')['0bb2b28d']['termine'][0]['datum'];
     same('2026-12-23', $first('2026-12-23T23:59:59+01:00'));
     same('2026-12-25', $first('2026-12-24T00:00:00+01:00'));
@@ -350,13 +356,56 @@ test('Kennungen: acht Zeichen, bei gleichem Anfang mehr, unabhängig von der Rei
     same(1, count($events([$a, $a])), 'derselbe Eintrag auf zwei Seiten');
 });
 
+test('Umkreis: Das Tal fragt der Server ganz ab, die weitere Umgebung für dreißig Tage, beides vom Haus aus gemessen', static function (): void {
+    ['veranstaltungen-1' => $valley, 'umkreis-1' => $around] = (new RegionEvents(46.6, 10.9))->requests(recordedNow());
+    parse_str(parse_url($valley, PHP_URL_QUERY), $asked);
+    same(['tvs522822B051CA11D18F1400A02427D15E', '2026-12-23', '1', false], [$asked['locfilter'], $asked['begindate'], $asked['pagenumber'], isset($asked['enddate'])]);
+    parse_str(parse_url($around, PHP_URL_QUERY), $asked);
+    same(['46.6000', '10.9000', '40000', '2026-12-23', '2027-01-22'], [$asked['latitude'], $asked['longitude'], $asked['radius'], $asked['begindate'], $asked['enddate']]);
+    $built = array_diff(explode(',', $asked['fields']), ['Latitude', 'Longitude']);
+    foreach ($built as $field) {
+        ok(str_contains(file_get_contents(__DIR__ . '/../../privat/src/Source/RegionEvents.php'), "'$field'"), "$field wird verlangt, aber nicht gelesen");
+    }
+});
+
+test('Umkreis: Jede Veranstaltung einmal, mit der Entfernung vom Haus', static function () use ($events): void {
+    $source = new RegionEvents();
+    $list = $source->present(parsed($source), 'de', recordedNow(), 12);
+    same(353, count($list), '23 aus dem Tal und 330 aus dem Umkreis');
+    same(353, count(array_unique(array_column($list, 'id'))));
+    $away = array_column($list, 'entfernung', 'id');
+    ok(max($away) === 40 && min(array_filter($away, is_int(...))) >= 0, 'bis 40 Kilometer');
+    same(3, $away['0bb2b28d'], 'Schneeschuhwanderung im Martelltal');
+    $towns = [];
+    foreach ($list as $event) {
+        $towns[$event['gemeinde'] ?? ''][] = $event['entfernung'];
+    }
+    ok(min($towns['Meran']) >= 28 && max($towns['Meran']) <= 34, 'Meran');
+    ok(min($towns['Schlanders']) >= 5 && max($towns['Schlanders']) <= 12, 'Schlanders');
+
+    $at = static fn (array $item): ?int => $events([$item])[0]['entfernung'];
+    same([0, 11, 8], [$at(['Latitude' => 46.5547, 'Longitude' => 10.7814]), $at(['Latitude' => 46.6547, 'Longitude' => 10.7814]), $at(['Latitude' => 46.5547, 'Longitude' => 10.8814])], 'nach Osten ist ein Grad kürzer');
+    same([null, null], [$at([]), $at(['Latitude' => 0, 'Longitude' => 0])], 'ohne Ort keine Entfernung');
+});
+
+test('Umkreis: Ist nur eine der beiden Listen nicht mehr lesbar, bleibt der letzte Stand', static function (): void {
+    $source = new RegionEvents();
+    $good = recording('veranstaltungen-1');
+    $bad = ['Items' => [['Kennung' => 'A']]];
+    foreach ([['veranstaltungen-1' => $good, 'umkreis-1' => $bad], ['veranstaltungen-1' => $bad, 'umkreis-1' => $good]] as $answers) {
+        throws(UnusableAnswer::class, static fn () => $source->parse($answers, recordedNow()), 'Keine der Veranstaltungen');
+    }
+    same(23, count($source->parse(['veranstaltungen-1' => $good, 'umkreis-1' => ['Items' => []]], recordedNow())['veranstaltungen']), 'eine leere Liste ist kein Fehler');
+});
+
 test('Seiten: alle weiteren werden geholt, mit Obergrenze', static function (): void {
     $source = new RegionEvents();
     $now = recordedNow();
-    same(1, preg_match('/begindate=2026-12-23&pagenumber=1$/', $source->requests($now)['veranstaltungen-1']));
-    same([], $source->followUps(['veranstaltungen-1' => ['TotalPages' => 1]], $now));
-    same(['veranstaltungen-2', 'veranstaltungen-3'], array_keys($source->followUps(['veranstaltungen-1' => ['TotalPages' => 3]], $now)));
-    same(9, count($source->followUps(['veranstaltungen-1' => ['TotalPages' => 5000]], $now)));
+    same([], $source->followUps(['veranstaltungen-1' => ['TotalPages' => 1], 'umkreis-1' => ['TotalPages' => 1]], $now));
+    $more = $source->followUps(['veranstaltungen-1' => ['TotalPages' => 2], 'umkreis-1' => ['TotalPages' => 3]], $now);
+    same(['veranstaltungen-2', 'umkreis-2', 'umkreis-3'], array_keys($more));
+    ok(str_contains($more['umkreis-3'], '&radius=40000&') && str_contains($more['umkreis-3'], '&pagenumber=3&'), $more['umkreis-3']);
+    same(14, count($source->followUps(['veranstaltungen-1' => ['TotalPages' => 5000], 'umkreis-1' => ['TotalPages' => 5000]], $now)));
     throws(UnusableAnswer::class, static fn () => $source->parse(['veranstaltungen-1' => ['Items' => []], 'veranstaltungen-2' => ['Message' => 'x']], $now), 'Liste');
     same(['veranstaltungen' => []], $source->parse(['veranstaltungen-1' => ['Items' => []]], $now), 'keine Veranstaltung ist kein Fehler');
     $over = ['Id' => 'A', 'Detail' => ['de' => ['Title' => 'x']], 'EventDate' => [
@@ -487,7 +536,7 @@ test('Eigene Termine: Texte, Kennung und Form', static function (): void {
     same([[], 'it'], [$show(['text' => null] + $entry, 'it')['absaetze'], $show(['text' => null] + $entry, 'it')['textSprache']]);
 
     $source = new RegionEvents();
-    $region = $source->present(parsed($source), 'de', recordedNow(), 12)[0];
+    $region = $source->present(valley($source), 'de', recordedNow(), 12)[0];
     $keys = array_keys($german);
     $regionKeys = array_keys($region);
     sort($keys);

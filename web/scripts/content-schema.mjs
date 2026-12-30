@@ -368,6 +368,8 @@ export const wetter = z.strictObject({
       text,
       hoehe: z.number().int().positive(),
       blick: z.enum(['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW']),
+      lat: z.number().min(44).max(49),
+      lon: z.number().min(8).max(15),
     }),
   ),
   lawinen: z.strictObject({ text, link: verweis }),

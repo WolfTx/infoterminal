@@ -85,7 +85,8 @@
     height: 2.25rem;
     flex: none;
   }
-  .rund {
+  .rund,
+  .mitte :global(.rund) {
     padding: 0;
   }
   .lesen {
@@ -103,7 +104,8 @@
       font-size: 1.25rem;
       gap: 0.5rem;
     }
-    .rund {
+    .rund,
+    .mitte :global(.rund) {
       padding: 0;
     }
     .lesen {

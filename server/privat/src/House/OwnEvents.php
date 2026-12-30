@@ -51,6 +51,7 @@ final class OwnEvents
                 'reihe' => self::run($entry, $now),
                 'ort' => Text::line($entry['ort'] ?? null),
                 'gemeinde' => null,
+                'entfernung' => null, // steht beim Gast in jedem Umkreis
                 'treffpunkt' => null,
                 'lat' => null,
                 'lon' => null,

@@ -1,4 +1,5 @@
 import { language } from '../lib/language.svelte';
+import { adoptRadius } from '../lib/radius.svelte';
 import { buildPath, parseRoute, type Route, type Topic } from '../lib/route';
 import { LANGS, type Lang } from '../lib/types';
 
@@ -22,7 +23,9 @@ class Router {
   readonly scanned: boolean;
 
   constructor() {
-    this.scanned = new URLSearchParams(location.search).has('q');
+    const asked = new URLSearchParams(location.search);
+    this.scanned = asked.has('q');
+    adoptRadius(this.route.topic, asked.get('umkreis'));
     language.current = this.route.lang;
     history.replaceState(null, '', buildPath(this.route) + location.hash);
     addEventListener('popstate', () => this.#read());

@@ -28,7 +28,7 @@ describe('Webcam', () => {
 
 describe('Webcams der Umgebung', () => {
   const now = new Date('2026-12-23T11:45:00+01:00');
-  const camera = (id: string, more: Partial<Kamera> = {}): Kamera => ({ id, name: id, text: '', hoehe: 3300, blick: 'S', ...more });
+  const camera = (id: string, more: Partial<Kamera> = {}): Kamera => ({ id, name: id, text: '', hoehe: 3300, blick: 'S', entfernung: 14, ...more });
   const current = (id: string, aufgenommen = '2026-12-23T11:30:00+01:00'): OffeneWebcam => ({ id, aufgenommen, klein: picture, mittel: picture, gross: picture });
 
   it('zeigt nur Orte mit einem Bild von jetzt, in der Reihenfolge der Inhalte', () => {
@@ -43,10 +43,10 @@ describe('Webcams der Umgebung', () => {
     expect(takenAt('2026-12-22T23:50:00+01:00', new Date('2026-12-23T00:10:00+01:00'), 'de')).toMatch(/22\.12\., 23:50/);
   });
 
-  it('sagt in jeder Sprache, wo die Kamera steht und wohin sie blickt', () => {
-    expect(standpoint(camera('cevedale'), 'de')).toBe('Kamera auf 3.300\u00a0m, Blick nach Süden');
-    expect(standpoint(camera('meran', { hoehe: 780, blick: 'NO' }), 'it')).toBe('Webcam a 780\u00a0m, vista verso nord-est');
-    expect(standpoint(camera('cevedale'), 'en')).toBe('Camera at 3,300\u00a0m, facing south');
+  it('sagt in jeder Sprache, wie weit die Kamera weg ist, wo sie steht und wohin sie blickt', () => {
+    expect(standpoint(camera('cevedale'), 'de')).toBe('14\u00a0km Luftlinie, Kamera auf 3.300\u00a0m, Blick nach Süden');
+    expect(standpoint(camera('meran', { hoehe: 780, blick: 'NO', entfernung: 29 }), 'it')).toBe('29\u00a0km in linea d’aria, webcam a 780\u00a0m, vista verso nord-est');
+    expect(standpoint(camera('cevedale'), 'en')).toBe('14\u00a0km as the crow flies, camera at 3,300\u00a0m, facing south');
   });
 
   it('verlinkt die Kamera beim Anbieter', () => {

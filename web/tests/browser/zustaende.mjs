@@ -424,7 +424,7 @@ const tests = {
     const page = await start('/de/wetter/webcam');
     const film = page.getByRole('group', { name: 'Webcams' }).getByRole('button');
     const names = await film.allInnerTexts();
-    assert.equal(names.length, 8, 'Alle Kameras der Inhalte stehen in den Aufzeichnungen');
+    assert.equal(names.length, 33, 'Alle Kameras der Inhalte stehen in den Aufzeichnungen, eine davon ist abgeschaltet');
     const at = async (name, path) => {
       await page.locator('h2', { hasText: name }).waitFor({ timeout: 5000 });
       assert.deepEqual([await address(page), await page.locator('.film [aria-current="true"]').innerText()], [`#/de/wetter/${path}`, name]);
@@ -432,18 +432,22 @@ const tests = {
     };
     await at(names[0], 'webcam');
     await page.getByRole('button', { name: 'Voriger Ort' }).tap();
-    await at(names[7], 'rittnerhorn');
+    await at(names[32], 'innsbruck');
     await settled(page);
-    const { bottom, end } = await page.locator('.film').evaluate((element) => ({ bottom: element.getBoundingClientRect().bottom, end: element.lastElementChild.getBoundingClientRect().bottom }));
-    assert.ok(end <= bottom + 1, 'Der gewählte Ort steht nicht ganz im Film');
+    // Vom ersten zum letzten Ort gleitet der Film eine Weile.
+    const inFilm = () => {
+      const film = document.querySelector('.film');
+      return film.lastElementChild.getBoundingClientRect().bottom <= film.getBoundingClientRect().bottom + 1;
+    };
+    await page.waitForFunction(inFilm, null, { timeout: 5000, polling: 100 }).catch(() => assert.fail('Der gewählte Ort steht nicht ganz im Film'));
     await page.getByRole('button', { name: 'Nächster Ort' }).tap();
     await at(names[0], 'webcam');
     await settled(page); // Solange der Film noch gleitet, hält ein Finger ihn nur an.
     await film.nth(1).tap();
-    await at(names[1], 'trafoi');
+    await at(names[1], 'weissbrunnferner');
     await settled(page);
     await page.getByRole('banner').getByRole('button', { name: 'Italiano' }).tap();
-    await page.locator('h2', { hasText: 'Ortles' }).waitFor({ timeout: 5000 });
+    await page.locator('h2', { hasText: 'Val d’Ultimo' }).waitFor({ timeout: 5000 });
     await settled(page);
     await page.getByRole('button', { name: 'Indietro' }).tap();
     assert.equal(await address(page), '#/it/wetter');
@@ -455,11 +459,11 @@ const tests = {
       own.daten = { ...own.daten, beispiel, verlauf: [{ zeit: '2026-12-23T11:20:00+01:00', url: '/logo/symbol.svg' }] };
       const page = await start('/de/wetter/webcam', { overrides: { '/api/webcam': own } });
       const film = page.locator('.film button');
-      await film.nth(8).waitFor({ timeout: 5000 });
+      await film.nth(33).waitFor({ timeout: 5000 });
       const names = await film.allInnerTexts();
-      assert.deepEqual([names.length, names.indexOf(beispiel ? 'Beispielbild' : 'Berghotel Muster')], [9, beispiel ? 8 : 0]);
+      assert.deepEqual([names.length, names.indexOf(beispiel ? 'Beispielbild' : 'Berghotel Muster')], [34, beispiel ? 33 : 0]);
       if (beispiel) {
-        await film.nth(8).tap();
+        await film.nth(33).tap();
         await settled(page);
       }
       await page.locator('figure img[src="/logo/haus.svg"]').waitFor({ timeout: 5000 });
@@ -478,7 +482,7 @@ const tests = {
 
   'Webcams der Umgebung am Handy: Der Ort aus dem QR-Code steht oben, das Bild führt zum Anbieter': async (start) => {
     const page = await start('/de/wetter/meran', { size: 'handy' });
-    assert.equal(await page.locator('main h2').first().innerText(), 'Webcams in Südtirol');
+    assert.equal(await page.locator('main h2').first().innerText(), 'Webcams in der Umgebung');
     const picture = page.locator('figure a').first();
     const shows = async (name, id) => {
       await page.locator('h3', { hasText: name }).waitFor({ timeout: 5000 });
@@ -488,6 +492,57 @@ const tests = {
     await shows('Meran', 'meran');
     await page.locator('.film button', { hasText: 'Bozen' }).tap();
     await shows('Bozen', 'gantkofel');
+  },
+
+  'Umkreis der Webcams: Der Gast schränkt ein, das Handy übernimmt es, und der nächste Gast sieht wieder alle': async (start) => {
+    const page = await start('/de/wetter/innsbruck');
+    const film = page.locator('.film button');
+    const step = (km) => page.getByRole('button', { name: `Umkreis ${km} Kilometer` });
+    await page.locator('h2', { hasText: 'Innsbruck' }).waitFor({ timeout: 5000 });
+    assert.equal(await film.count(), 33);
+    await step(25).tap();
+    await page.locator('h2', { hasText: 'Cevedale' }).waitFor({ timeout: 5000 });
+    assert.deepEqual([await film.count(), await address(page), await step(25).getAttribute('aria-pressed')], [5, '#/de/wetter/webcam', 'true']);
+    await settled(page);
+    const folder = testFolder('infoterminal-qr-');
+    try {
+      const qr = page.getByRole('img', { name: /^QR-Code/ });
+      await qr.screenshot({ path: join(folder, 'umkreis.png') });
+      const base = (await qr.getAttribute('aria-label')).slice('QR-Code: '.length);
+      assert.equal(readCodes(folder, [{ datei: 'umkreis.png', seite: 'Webcams', text: `http://${base}?q&umkreis=25` }]) ?? '', '');
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+    const phone = await start('/de/wetter/webcam?q&umkreis=25', { size: 'handy' });
+    await phone.locator('.film button').first().waitFor({ timeout: 5000 });
+    assert.equal(await phone.locator('.film button').count(), 5);
+    await phone.getByRole('button', { name: 'Umkreis 50 Kilometer' }).tap();
+    assert.equal(await phone.locator('.film button').count(), 11);
+    await pass(page, 185);
+    await page.evaluate(() => { location.hash = '#/de/wetter/webcam'; });
+    await film.nth(32).waitFor({ timeout: 5000 });
+    assert.equal(await step(100).getAttribute('aria-pressed'), 'true');
+  },
+
+  'Umkreis der Termine: Weniger Kilometer, weniger Termine, und jeder weiter entfernte ist weg': async (start) => {
+    const page = await start('/de/veranstaltungen');
+    const far = async (where) => (await where.locator('.ort').allInnerTexts()).flatMap((text) => /· (\d+)\skm/.exec(text)?.[1] ?? []).map(Number);
+    const all = await far(page);
+    assert.ok(Math.max(...all) > 30 && Math.max(...all) <= 40, `Entfernungen: ${all}`);
+    await page.getByRole('button', { name: 'Umkreis 20 Kilometer' }).tap();
+    await settled(page);
+    const near = await far(page);
+    assert.ok(near.length > 0 && near.length < all.length && Math.max(...near) <= 20, `Entfernungen: ${near}`);
+    const phone = await start('/de/veranstaltungen?umkreis=20', { size: 'handy' });
+    await phone.locator('.ort').first().waitFor({ timeout: 5000 });
+    assert.ok(Math.max(...(await far(phone))) <= 20);
+    await phone.getByRole('button', { name: 'Umkreis 40 Kilometer' }).tap();
+    const rows = phone.locator('main section').first().locator('li');
+    assert.equal(await rows.count(), 8, 'Ein voller Tag zeigt zuerst acht Termine');
+    const more = phone.getByRole('button', { name: /^Alle \d+ Termine zeigen$/ }).first();
+    const count = Number(/\d+/.exec(await more.innerText())[0]);
+    await more.tap();
+    assert.equal(await rows.count(), count);
   },
 
   'Das Logo von T-Wolf.it ist überall mindestens 200 Pixel breit, unverzerrt und hat ringsum Platz': async (start) => {
@@ -528,7 +583,11 @@ const tests = {
   },
 
   'Veranstaltungen: Leere Tage sind gesperrt, „Einzelheiten“ öffnet nach dem Blättern, was oben steht': async (start) => {
-    const page = await start('/de/veranstaltungen');
+    // In den Aufzeichnungen ist jeden Tag etwas los.
+    const before = (page) => alter(page, '/api/veranstaltungen', (answer) => {
+      answer.daten = answer.daten.filter(({ termine }) => termine.every(({ datum, bisDatum }) => datum > '2026-12-24' || (bisDatum ?? datum) < '2026-12-24'));
+    });
+    const page = await start('/de/veranstaltungen', { before });
     assert.ok(await page.getByRole('button', { name: 'Morgen 24.12. nichts eingetragen' }).isDisabled(), 'Der leere Tag lässt sich antippen');
     await page.getByRole('button', { name: /^Später/ }).click();
     // Geblättert wird sanft. Was oben steht, gilt erst, wenn die Liste zur Ruhe gekommen ist.
@@ -558,11 +617,12 @@ const tests = {
   },
 
   'Start: Wie viele Termine noch kommen, ist gezählt wie auf der Kachel, ohne die Ausstellungen': async (start) => {
-    const [hike] = events.daten;
+    const hike = { ...events.daten[0], reihe: null, termineBis: null };
     const exhibition = (id) => ({ ...hike, id, titel: `Ausstellung ${id}`, termine: [{ datum: '2026-12-10', von: null, bis: null, bisDatum: '2027-01-10' }] });
     const concert = { ...hike, id: 'konzert', titel: 'Konzert', termine: [{ datum: '2026-12-23', von: '20:00', bis: null, bisDatum: null }] };
+    const two = ['14:00', '16:00'].map((von) => ({ ...concert, id: von, titel: `Führung um ${von}`, termine: [{ ...concert.termine[0], von }] }));
     for (const [added, more, tile] of [[[], [], 'Heute 2 Termine'], [[concert], ['und ein weiterer Termin'], 'Heute 3 Termine']]) {
-      const daten = [...events.daten, exhibition('a'), exhibition('b'), ...added];
+      const daten = [...two, exhibition('a'), exhibition('b'), ...added];
       const page = await start('/de', { overrides: { '/api/veranstaltungen': { ...events, daten }, '/api/hinweis': LONGEST_NOTE } });
       assert.equal(await page.locator('.himmel .heute li').count(), 2);
       assert.deepEqual(await page.locator('.himmel .heute h2 small').allInnerTexts(), more);
@@ -571,7 +631,7 @@ const tests = {
   },
 
   'Start: Sind die Termine nicht zu gebrauchen, bleibt der Hinweis des Hauses stehen': async (start) => {
-    const nameless = events.daten.slice(0, 2).map((event) => ({ ...event, titel: null, termine: events.daten[0].termine }));
+    const nameless = ['a', 'b'].map((id) => ({ ...events.daten[0], id, titel: null, termine: [{ datum: '2026-12-23', von: '14:00', bis: null, bisDatum: null }] }));
     for (const daten of [[{}], [null], {}, nameless]) {
       const page = await start('/de', { quiet: true, overrides: { '/api/veranstaltungen': { ...events, daten }, '/api/hinweis': LONGEST_NOTE } });
       const what = JSON.stringify(daten).slice(0, 40);
@@ -582,7 +642,8 @@ const tests = {
 
   'Veranstaltungen: Zu den Extras im Guest Pass führt eine Schaltfläche, „Zurück“ wieder her': async (start) => {
     const [list, event, extras] = ['/de/veranstaltungen', '/de/veranstaltungen/0bb2b28d_2026-12-23_1000', '/de/guestpass/extras'];
-    const offers = (page) => page.getByRole('button', { name: 'Angebote mit Guest Pass' });
+    // In der Liste ist es eine Karte neben den Tagen, bei einem Termin eine Schaltfläche in der Leiste.
+    const offers = (page) => page.getByRole('button', { name: /^(Angebote mit Guest Pass|Guest\sPass Angebote)$/ });
     const page = await start('/de');
     for (const path of [list, event]) {
       await go(page, path);
@@ -771,7 +832,11 @@ const tests = {
       await reloaded;
     }
     await page.locator('.kachel').nth(9).waitFor();
-    const styled = () => getComputedStyle(document.querySelector('.kachel')).borderRadius !== '0px' && document.fonts.size > 0 && [...document.fonts].every((font) => font.status === 'loaded');
+    // Andere Schriften lädt der Browser erst, wenn sie vorkommen.
+    const styled = () => {
+      const there = (family) => [...document.fonts].some((font) => font.family.replaceAll('"', '') === family && font.status === 'loaded');
+      return getComputedStyle(document.querySelector('.kacheln')).display === 'grid' && there('Inter') && there('Playfair Display');
+    };
     await page.waitForFunction(styled, null, { timeout: 8000, polling: 100 });
     await pass(page, 70);
     assert.equal(loads, 2, 'lädt immer wieder neu');
@@ -1432,9 +1497,11 @@ const tests = {
 
   'Startseite: Neben einem langen Titel fällt zuerst die Gemeinde weg, erst dann der ganze Ort': async (start) => {
     for (const [title, expected] of [['Escursione', 'Hotel Waldheim, Martello'], [undefined, 'Hotel Waldheim'], ['Escursione guidata con le ciaspole nella Val Martello, pranzo in malga', '']]) {
-      const before = (page) => alter(page, '/api/veranstaltungen', ({ daten }) => {
-        const hike = daten.find(({ ort }) => ort === 'Hotel Waldheim');
+      const before = (page) => alter(page, '/api/veranstaltungen', (answer) => {
+        const hike = answer.daten.find(({ ort }) => ort === 'Hotel Waldheim');
         hike.titel = title ?? hike.titel;
+        // Neben einem Hinweis ist nur für zwei Platz, und was schon begonnen hat, kommt nach allem anderen.
+        answer.daten = [hike, answer.daten.find(({ ort, termine }) => ort !== hike.ort && termine[0].datum === '2026-12-23' && termine[0].von === '14:00')];
       });
       const page = await start('/it', { before, overrides: { '/api/hinweis': LONGEST_NOTE } });
       const place = page.locator('.heute li', { hasText: title ?? 'Escursione' }).locator('small');

@@ -136,6 +136,9 @@
     font-weight: 650;
     font-variant-numeric: tabular-nums;
   }
+  .was:global(.klein) {
+    font-size: 1.1875rem;
+  }
   /* Der Ort steht unter dem Titel; braucht dieser schon zwei Zeilen, dahinter. */
   .was {
     min-width: 0;

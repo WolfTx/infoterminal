@@ -23,7 +23,7 @@ import { Marked } from 'marked';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { dateien, tour as tourSchema } from './content-schema.mjs';
-import { climb, duration, parseGpx, simplify, withDistance, withName } from './gpx.mjs';
+import { climb, distance, duration, parseGpx, simplify, withDistance, withName } from './gpx.mjs';
 import { holdTogether } from './hold-together.mjs';
 import { imageWidths } from './image-widths.mjs';
 import { venues } from './venues.mjs';
@@ -420,7 +420,10 @@ for (const lang of LANGS) {
     verkehr: get('verkehr'),
     partner: get('partner'),
     fernsehen: get('fernsehen'),
-    wetter: get('wetter'),
+    wetter: {
+      ...get('wetter'),
+      kameras: get('wetter').kameras.map(({ lat, lon, ...rest }) => ({ ...rest, entfernung: Math.round(distance([content.haus.kontakt.lon, content.haus.kontakt.lat], [lon, lat]) / 1000) })),
+    },
     recht: get('recht'),
     bilder: Object.fromEntries(
       Object.entries(images).map(([name, i]) => [
@@ -447,12 +450,12 @@ for (const lang of LANGS) {
   write(join(privateOut, `${lang}.json`), JSON.stringify(localize(content['nur-terminal'].eintraege, lang, 'nur-terminal'), null, 1));
 }
 
-// Was der Server von den Inhalten braucht: Name und Anschrift des Hauses, Haltestellen, Kennungen der Bergbahnen, bekannte Orte und fremde Webcams.
+// Was der Server von den Inhalten braucht: Name, Anschrift und Lage des Hauses, Haltestellen, Kennungen der Bergbahnen, bekannte Orte und fremde Webcams.
 write(
   join(privateOut, '../inhalte-server.json'),
   JSON.stringify(
     {
-      haus: houseForServer(content.haus.kontakt),
+      haus: { ...houseForServer(content.haus.kontakt), lat: content.haus.kontakt.lat, lon: content.haus.kontakt.lon },
       haltestellen: Object.fromEntries(content.fahrplaene.haltestellen.map((h) => [h.id, { name: h.name, efa: h.efa, art: h.art }])),
       bahnen: Object.fromEntries(content.fahrplaene.bahnen.filter((b) => b.odh).map((b) => [b.id, b.odh])),
       orte: venues({ ...content, touren: tours.map((t) => t.data) }),

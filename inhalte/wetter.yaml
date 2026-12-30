@@ -22,14 +22,16 @@ webcam:
     en: A look outside before you set off.
   stand: belegt
 
-# Fremde Webcams in Südtirol, in der Reihenfolge am Bildschirm. Welche gerade ein Bild liefert, weiß der
-# Server; fällt eine aus, fehlt sie, bis sie wieder sendet. „id“ ist der Name der Kamera in ihrer Adresse
-# https://www.foto-webcam.eu/webcam/<id>/. Ort, Höhe und Blickrichtung stehen dort (abgerufen am 28.12.2026).
+# Fremde Webcams bis hundert Kilometer um das Haus, in der Reihenfolge am Bildschirm: zuerst das eigene Tal, dann
+# nach Entfernung. Der Gast schränkt den Umkreis selbst ein. Welche gerade ein Bild liefert, weiß der Server; fällt
+# eine aus, fehlt sie, bis sie wieder sendet. „id“ ist der Name der Kamera in ihrer Adresse
+# https://www.foto-webcam.eu/webcam/<id>/. Ort, Höhe und Blickrichtung stehen dort (abgerufen am 30.12.2026).
 #
-# Bedingungen von foto-webcam.eu (https://www.foto-webcam.eu/page/webcam-infos.html, 28.12.2026): Zeigen ist
+# Bedingungen von foto-webcam.eu (https://www.foto-webcam.eu/page/webcam-infos.html, 30.12.2026): Zeigen ist
 # erlaubt, wenn „www.foto-webcam.eu“ deutlich lesbar als Quelle dabeisteht, im Internet als Link zur Kamera.
 # Das Bild immer ganz und in 16:9 zeigen.
-# Mit Absicht nicht dabei: mals, graun, naturns und eppan. Dort werben andere Hotels im Bild oder im Titel.
+# Mit Absicht nicht dabei: naturns, mals, graun, eppan, eppan-berg, huebenburg, st-christina, meransen, kiens,
+# st-kassian und amonti. Dort werben andere Unterkünfte im Bild.
 kameras:
   - id: langenferner
     name: { de: Cevedale, it: Cevedale, en: Cevedale }
@@ -39,30 +41,8 @@ kameras:
       en: The glaciers around Mount Cevedale, at the far end of the Martell valley.
     hoehe: 3300
     blick: S
-  - id: trafoi
-    name: { de: Ortler, it: Ortles, en: Ortler }
-    text:
-      de: Die Gletscher am Ortler, gesehen von Trafoi.
-      it: I ghiacciai dell’Ortles, visti da Trafoi.
-      en: The glaciers of the Ortler, seen from Trafoi.
-    hoehe: 2090
-    blick: S
-  - id: tisenjoch
-    name: { de: Ötzi-Fundstelle, it: Luogo di Ötzi, en: Where Ötzi was found }
-    text:
-      de: Vom Tisenjoch zur Fundstelle des Mannes aus dem Eis, entdeckt 1991.
-      it: Dal Giogo di Tisa verso il luogo in cui nel 1991 fu trovato l’Uomo venuto dal ghiaccio.
-      en: From the Tisenjoch towards the spot where the Iceman was found in 1991.
-    hoehe: 3216
-    blick: W
-  - id: chavalatsch
-    name: { de: Piz Chavalatsch, it: Piz Chavalatsch, en: Piz Chavalatsch }
-    text:
-      de: Vom Piz Chavalatsch über dem Vinschgau zum Ortler.
-      it: Dal Piz Chavalatsch, sopra la Val Venosta, verso l’Ortles.
-      en: From Piz Chavalatsch above the Vinschgau valley to the Ortler.
-    hoehe: 2763
-    blick: SO
+    lat: 46.4853
+    lon: 10.6212
   - id: weissbrunnferner
     name: { de: Ultental, it: Val d’Ultimo, en: Ulten valley }
     text:
@@ -71,6 +51,48 @@ kameras:
       en: The Weißbrunnferner glacier in the Ulten valley, right next to ours.
     hoehe: 2955
     blick: SW
+    lat: 46.4885
+    lon: 10.8018
+  - id: trafoi
+    name: { de: Ortler, it: Ortles, en: Ortler }
+    text:
+      de: Die Gletscher am Ortler, gesehen von Trafoi.
+      it: I ghiacciai dell’Ortles, visti da Trafoi.
+      en: The glaciers of the Ortler, seen from Trafoi.
+    hoehe: 2090
+    blick: S
+    lat: 46.5690
+    lon: 10.5116
+  - id: chavalatsch
+    name: { de: Piz Chavalatsch, it: Piz Chavalatsch, en: Piz Chavalatsch }
+    text:
+      de: Vom Piz Chavalatsch über dem Vinschgau zum Ortler.
+      it: Dal Piz Chavalatsch, sopra la Val Venosta, verso l’Ortles.
+      en: From Piz Chavalatsch above the Vinschgau valley to the Ortler.
+    hoehe: 2763
+    blick: SO
+    lat: 46.6148
+    lon: 10.4921
+  - id: tisenjoch
+    name: { de: Ötzi-Fundstelle, it: Luogo di Ötzi, en: Where Ötzi was found }
+    text:
+      de: Vom Tisenjoch zur Fundstelle des Mannes aus dem Eis, entdeckt 1991.
+      it: Dal Giogo di Tisa verso il luogo in cui nel 1991 fu trovato l’Uomo venuto dal ghiaccio.
+      en: From the Tisenjoch towards the spot where the Iceman was found in 1991.
+    hoehe: 3216
+    blick: SW
+    lat: 46.7796
+    lon: 10.8409
+  - id: hintereisferner1
+    name: { de: Weißkugel, it: Palla Bianca, en: Weißkugel }
+    text:
+      de: Der Hintereisferner im hinteren Ötztal, dahinter die Weißkugel.
+      it: Il ghiacciaio Hintereisferner, in fondo alla Ötztal, con la Palla Bianca.
+      en: The Hintereisferner glacier at the far end of the Ötztal, with the Weißkugel behind it.
+    hoehe: 3245
+    blick: W
+    lat: 46.7959
+    lon: 10.7828
   - id: meran
     name: { de: Meran, it: Merano, en: Merano }
     text:
@@ -79,6 +101,18 @@ kameras:
       en: Merano, seen from the Marlinger Berg.
     hoehe: 780
     blick: NO
+    lat: 46.6623
+    lon: 11.1279
+  - id: hochmuth
+    name: { de: Dorf Tirol, it: Tirolo, en: Dorf Tirol }
+    text:
+      de: Von Hochmuth über Dorf Tirol und Meran hinaus ins Etschtal.
+      it: Da Hochmuth su Tirolo e Merano, verso la Val d’Adige.
+      en: From Hochmuth across Dorf Tirol and Merano into the Adige valley.
+    hoehe: 1360
+    blick: SO
+    lat: 46.7020
+    lon: 11.1315
   - id: gantkofel
     name: { de: Bozen, it: Bolzano, en: Bolzano }
     text:
@@ -87,14 +121,258 @@ kameras:
       en: From the Gantkofel across Bolzano to the Dolomites.
     hoehe: 1866
     blick: O
+    lat: 46.4932
+    lon: 11.2106
+  - id: kalterersee
+    name: { de: Kalterer See, it: Lago di Caldaro, en: Lake Kaltern }
+    text:
+      de: Der Kalterer See im Überetsch, umgeben von Weinbergen.
+      it: Il Lago di Caldaro nell’Oltradige, circondato dai vigneti.
+      en: Lake Kaltern, surrounded by vineyards.
+    hoehe: 220
+    blick: O
+    lat: 46.3855
+    lon: 11.2619
+  - id: braunschweigerhuette
+    name: { de: Wildspitze, it: Wildspitze, en: Wildspitze }
+    text:
+      de: Von der Braunschweiger Hütte zum Mittelbergferner und zur Wildspitze.
+      it: Dal rifugio Braunschweiger Hütte al ghiacciaio Mittelbergferner e alla Wildspitze.
+      en: From the Braunschweiger Hütte to the Mittelbergferner glacier and the Wildspitze.
+    hoehe: 2759
+    blick: SW
+    lat: 46.9352
+    lon: 10.9095
+  - id: ritten
+    name: { de: Ritten, it: Renon, en: Ritten }
+    text:
+      de: Vom Ritten hinüber zu den Dolomiten.
+      it: Dal Renon verso le Dolomiti.
+      en: From the Ritten plateau across to the Dolomites.
+    hoehe: 1420
+    blick: SO
+    lat: 46.5638
+    lon: 11.4137
   - id: rittnerhorn
-    name: { de: Dolomiten, it: Dolomiti, en: Dolomites }
+    name: { de: Rittner Horn, it: Corno del Renon, en: Rittner Horn }
     text:
       de: Vom Rittner Horn über das Grödnertal zur Sellagruppe.
       it: Dal Corno del Renon sulla Val Gardena verso il Gruppo del Sella.
       en: From the Rittner Horn across Val Gardena to the Sella group.
     hoehe: 2260
     blick: O
+    lat: 46.6155
+    lon: 11.4604
+  - id: gummer
+    name: { de: Gummer, it: San Valentino in Campo, en: Gummer }
+    text:
+      de: Von der Sternwarte Max Valier in Gummer zu den Dolomiten.
+      it: Dall’osservatorio Max Valier di San Valentino in Campo verso le Dolomiti.
+      en: From the Max Valier observatory in Gummer to the Dolomites.
+    hoehe: 1295
+    blick: SO
+    lat: 46.4531
+    lon: 11.4627
+  - id: becherhaus
+    name: { de: Übeltalferner, it: Malavalle, en: Übeltalferner }
+    text:
+      de: Der Übeltalferner in den Stubaier Alpen, gesehen vom Becherhaus.
+      it: Il Ghiacciaio di Malavalle nelle Alpi dello Stubai, visto dal rifugio Becherhaus.
+      en: The Übeltalferner glacier in the Stubai Alps, seen from the Becherhaus hut.
+    hoehe: 3195
+    blick: SW
+    lat: 46.9608
+    lon: 11.1923
+  - id: ridnaun
+    name: { de: Ridnaun, it: Val Ridanna, en: Ridnaun }
+    text:
+      de: Vom Becherhaus hinunter ins Ridnauntal.
+      it: Dal rifugio Becherhaus giù nella Val Ridanna.
+      en: From the Becherhaus hut down into the Ridnaun valley.
+    hoehe: 3195
+    blick: SO
+    lat: 46.9608
+    lon: 11.1923
+  - id: wannenkogel
+    name: { de: Schrankogel, it: Schrankogel, en: Schrankogel }
+    text:
+      de: Vom Wannenkogel zum Schrankogel in den Stubaier Alpen.
+      it: Dal Wannenkogel verso lo Schrankogel, nelle Alpi dello Stubai.
+      en: From the Wannenkogel to the Schrankogel in the Stubai Alps.
+    hoehe: 2640
+    blick: NO
+    lat: 47.0217
+    lon: 11.0734
+  - id: jamtalferner
+    name: { de: Jamtalferner, it: Jamtalferner, en: Jamtalferner }
+    text:
+      de: Vom Urezzasjoch zum Jamtalferner in der Silvretta.
+      it: Dal passo Urezzasjoch verso il ghiacciaio Jamtalferner, nel Silvretta.
+      en: From the Urezzasjoch to the Jamtalferner glacier in the Silvretta range.
+    hoehe: 2920
+    blick: NW
+    lat: 46.8507
+    lon: 10.1679
+  - id: sulzkogel
+    name: { de: Sulztal, it: Sulztal, en: Sulztal }
+    text:
+      de: Vom Sulzkogel auf die Stubaier Alpen, im Sulztal in Tirol.
+      it: Dal Sulzkogel sulle Alpi dello Stubai, nella Sulztal in Tirolo.
+      en: From the Sulzkogel across the Stubai Alps, in the Sulztal in Tyrol.
+    hoehe: 2680
+    blick: SO
+    lat: 47.0378
+    lon: 11.0625
+  - id: bremerhuette
+    name: { de: Bremer Hütte, it: Bremer Hütte, en: Bremer Hütte }
+    text:
+      de: Von der Bremer Hütte ins Gschnitztal in Tirol.
+      it: Dal rifugio Bremer Hütte nella Gschnitztal, in Tirolo.
+      en: From the Bremer Hütte into the Gschnitztal valley in Tyrol.
+    hoehe: 2440
+    blick: O
+    lat: 46.9958
+    lon: 11.2634
+  - id: zallinger
+    name: { de: Seiser Alm, it: Alpe di Siusi, en: Seiser Alm }
+    text:
+      de: Von der Seiser Alm zum Schlern.
+      it: Dall’Alpe di Siusi verso lo Sciliar.
+      en: From the Seiser Alm to the Schlern.
+    hoehe: 2055
+    blick: W
+    lat: 46.5119
+    lon: 11.6887
+  - id: luesen
+    name: { de: Lüsen, it: Luson, en: Lüsen }
+    text:
+      de: Von Lüsen hinüber zu den Sarntaler Alpen.
+      it: Da Luson verso le Alpi Sarentine.
+      en: From Lüsen across to the Sarntal Alps.
+    hoehe: 1375
+    blick: SW
+    lat: 46.7652
+    lon: 11.7185
+  - id: trins
+    name: { de: Trins, it: Trins, en: Trins }
+    text:
+      de: Trins und das Gschnitztal in Tirol.
+      it: Trins e la Gschnitztal, in Tirolo.
+      en: Trins and the Gschnitztal valley in Tyrol.
+    hoehe: 1485
+    blick: SW
+    lat: 47.0880
+    lon: 11.4205
+  - id: st-anton
+    name: { de: St. Anton, it: St. Anton, en: St. Anton }
+    text:
+      de: Vom Galzig hinunter nach St. Anton am Arlberg.
+      it: Dal Galzig giù verso St. Anton am Arlberg.
+      en: From the Galzig down towards St. Anton am Arlberg.
+    hoehe: 2090
+    blick: O
+    lat: 47.1344
+    lon: 10.2241
+  - id: stuben
+    name: { de: Stuben, it: Stuben, en: Stuben }
+    text:
+      de: Stuben am Arlberg, gesehen von der Flexengalerie.
+      it: Stuben am Arlberg, vista dalla galleria del Flexen.
+      en: Stuben am Arlberg, seen from the Flexen gallery.
+    hoehe: 1710
+    blick: SW
+    lat: 47.1495
+    lon: 10.1660
+  - id: lech
+    name: { de: Lech, it: Lech, en: Lech }
+    text:
+      de: Lech am Arlberg und das Zugertal.
+      it: Lech am Arlberg e la valle Zugertal.
+      en: Lech am Arlberg and the Zugertal valley.
+    hoehe: 1970
+    blick: SW
+    lat: 47.2198
+    lon: 10.1718
+  - id: schruns
+    name: { de: Schruns, it: Schruns, en: Schruns }
+    text:
+      de: Schruns im Montafon in Vorarlberg.
+      it: Schruns nel Montafon, nel Vorarlberg.
+      en: Schruns in the Montafon valley in Vorarlberg.
+    hoehe: 735
+    blick: SW
+    lat: 47.0819
+    lon: 9.9258
+  - id: schlegeis
+    name: { de: Schlegeis, it: Schlegeis, en: Schlegeis }
+    text:
+      de: Der Schlegeis-Stausee in den Zillertaler Alpen.
+      it: Il lago artificiale di Schlegeis nelle Alpi dello Zillertal.
+      en: The Schlegeis reservoir in the Zillertal Alps.
+    hoehe: 1840
+    blick: S
+    lat: 47.0405
+    lon: 11.7025
+  - id: malcesine
+    name: { de: Gardasee, it: Lago di Garda, en: Lake Garda }
+    text:
+      de: Von Malcesine über den Gardasee nach Campione.
+      it: Da Malcesine sul Lago di Garda verso Campione.
+      en: From Malcesine across Lake Garda to Campione.
+    hoehe: 113
+    blick: W
+    lat: 45.7449
+    lon: 10.8004
+  - id: seefeld
+    name: { de: Seefeld, it: Seefeld, en: Seefeld }
+    text:
+      de: Vom Brunschkopf auf Seefeld in Tirol.
+      it: Dal Brunschkopf su Seefeld in Tirol.
+      en: From the Brunschkopf across Seefeld in Tirol.
+    hoehe: 1510
+    blick: O
+    lat: 47.3291
+    lon: 11.1610
+  - id: kronplatz
+    name: { de: Kronplatz, it: Plan de Corones, en: Kronplatz }
+    text:
+      de: Vom Kronplatz über Bruneck ins Tauferer Tal.
+      it: Da Plan de Corones su Brunico, verso la Valle di Tures.
+      en: From the Kronplatz across Bruneck into the Tauferer valley.
+    hoehe: 2275
+    blick: N
+    lat: 46.7405
+    lon: 11.9592
+  - id: bruneck
+    name: { de: Bruneck, it: Brunico, en: Bruneck }
+    text:
+      de: Bruneck im Pustertal.
+      it: Brunico in Val Pusteria.
+      en: Bruneck in the Puster valley.
+    hoehe: 839
+    blick: SW
+    lat: 46.7964
+    lon: 11.9413
+  - id: berlinerhuette
+    name: { de: Berliner Hütte, it: Berliner Hütte, en: Berliner Hütte }
+    text:
+      de: Von der Berliner Hütte zum Waxeggkees in den Zillertaler Alpen.
+      it: Dal rifugio Berliner Hütte al ghiacciaio Waxeggkees, nelle Alpi dello Zillertal.
+      en: From the Berliner Hütte to the Waxeggkees glacier in the Zillertal Alps.
+    hoehe: 2073
+    blick: SW
+    lat: 47.0250
+    lon: 11.8137
+  - id: innsbruck
+    name: { de: Innsbruck, it: Innsbruck, en: Innsbruck }
+    text:
+      de: Von der Seegrube über Innsbruck nach Süden.
+      it: Dalla Seegrube su Innsbruck verso sud.
+      en: From the Seegrube south across Innsbruck.
+    hoehe: 1945
+    blick: S
+    lat: 47.3056
+    lon: 11.3779
 
 lawinen:
   text:

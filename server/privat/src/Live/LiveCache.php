@@ -146,6 +146,7 @@ final class LiveCache
         if ($queries !== []) {
             $answers += $this->fetcher->fetch($queries);
         }
+        unset($bodies); // Ausgepackt sind die Termine der Umgebung sehr groß, und gleich werden sie es noch einmal.
 
         foreach ($sources as $name => $source) {
             $record = $records[$name];

@@ -36,13 +36,13 @@ final class Events implements Handler
     public function load(string $lang): array
     {
         $now = $this->app->clock->now();
-        $source = new RegionEvents();
+        $catalog = new Catalog($this->app);
+        $source = $catalog->events();
         $state = $this->app->live()->load($source)[$source->name()];
         // Eigene Termine liegen nicht im Zwischenspeicher: Was das Haus einträgt, gilt sofort,
         // auch wenn der Open Data Hub nicht antwortet.
         $own = OwnEvents::present($this->app->storage->read(OwnEvents::FILE), $lang, $now, self::MAX_DATES);
-        $places = (new Catalog($this->app))->places();
-        $region = $state->data === null ? [] : $source->present($state->data, $lang, $now, self::MAX_DATES, $places);
+        $region = $state->data === null ? [] : $source->present($state->data, $lang, $now, self::MAX_DATES, $catalog->places());
         $events = [...$own, ...$region];
         // Ganztägiges vor den Uhrzeiten; bei Gleichstand bleibt die Reihenfolge, Haus zuerst.
         usort($events, static fn (array $a, array $b): int => self::order($a) <=> self::order($b));

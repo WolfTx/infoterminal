@@ -12,7 +12,11 @@ use Infoterminal\Live\UnusableAnswer;
 use Infoterminal\Text;
 
 /**
- * Veranstaltungen des Tourismusvereins Latsch-Martell aus dem Open Data Hub.
+ * Veranstaltungen rund um das Haus aus dem Open Data Hub.
+ *
+ * Gefragt wird zweimal: nach allem im Umkreis, das in den nächsten Wochen stattfindet, und nach dem ganzen
+ * Kalender des Tourismusvereins Latsch-Martell, auch weit voraus. Aus dem eigenen Tal ist auch das Fest im Juni
+ * interessant, von vierzig Kilometern weiter wären es Hunderte Einträge, die niemand mehr überblickt.
  *
  * Die offenen Daten sind gekürzt ("Reduced"): Titel, Termine und Ort sind da, Beschreibung,
  * Treffpunkt, Preis und Veranstalter fehlen. Sie werden trotzdem gelesen, damit sie
@@ -20,14 +24,24 @@ use Infoterminal\Text;
  */
 final class RegionEvents extends Source
 {
-    public const FORMAT = 3;
+    public const FORMAT = 4;
 
+    /** So weit (Kilometer Luftlinie) reicht der Kalender. Enger stellt ihn der Gast (web/src/lib/radius.svelte.ts). */
+    public const RADIUS = 40;
+
+    /** Nur die Felder, die parse() liest: Ganz wäre jede Seite mehr als doppelt so groß. */
     private const URL = 'https://tourism.api.opendatahub.com/v1/Event'
-        . '?locfilter=tvs522822B051CA11D18F1400A02427D15E&sort=upcoming&odhactive=true&removenullvalues=true'
-        . '&pagesize=100&begindate=%s&pagenumber=%d';
+        . '?%s&sort=upcoming&odhactive=true&removenullvalues=true&pagesize=100&begindate=%s&pagenumber=%d'
+        . '&fields=Id,Detail,EventDate,EventAdditionalInfos,EventPrice,EventUrls,ContactInfos,OrganizerInfos,LocationInfo,Latitude,Longitude';
 
-    /** Schutz vor einer Quelle, die immer noch eine Seite nennt. Heute ist es eine einzige. */
-    private const MAX_PAGES = 10;
+    /** Kennung des Tourismusvereins Latsch-Martell */
+    private const TOURIST_AREA = 'locfilter=tvs522822B051CA11D18F1400A02427D15E';
+
+    /** So viele Tage voraus reicht der Umkreis */
+    private const AHEAD = 30;
+
+    /** Schutz vor einer Quelle, die immer noch eine Seite nennt. Am 30.12.2026 waren es für den Umkreis drei, für das Tal eine. */
+    private const MAX_PAGES = 8;
 
     /** So nah (Meter) an einem bekannten Ort findet eine Veranstaltung dort statt. */
     private const AT_PLACE = 100;
@@ -36,7 +50,12 @@ final class RegionEvents extends Source
     private const ENGLISH = [
         '/\b(Val Martello|Martelltal)( Valley)?\b/u' => 'Martell Valley', '/\bMartello\b/u' => 'Martell',
         '/\bLaces\b/u' => 'Latsch', '/\bColdrano\b/u' => 'Goldrain', '/\bTarres\b/u' => 'Tarsch',
+        '/\bSilandro\b/u' => 'Schlanders', '/\bGlorenza\b/u' => 'Glurns', '/\bMalles\b/u' => 'Mals', '/\bNaturno\b/u' => 'Naturns',
+        '/\bPrato allo Stelvio\b/u' => 'Prad', '/\bLagundo\b/u' => 'Algund',
     ];
+
+    /** Nur die beiden Städte heißen auf den englischen Seiten italienisch, wie im Reiseführer. */
+    private const ENGLISH_TOWNS = ['Meran' => 'Merano', 'Bozen' => 'Bolzano'];
 
     /** Dieselbe Veranstaltung gibt es auf mysuedtirol.info in jeder Sprache, auch wenn die Quelle nur eine davon nennt. */
     private const STATE_PAGES = ['de' => 'de/veranstaltungen', 'it' => 'it/eventi', 'en' => 'en/events'];
@@ -46,6 +65,11 @@ final class RegionEvents extends Source
         'it' => 'https://www.venosta.net/it/laces-val-martello.html',
         'en' => 'https://www.vinschgau.net/en/laces-val-martello.html',
     ];
+
+    /** Das Haus, von dem aus gemessen wird. Die Vorgabe gilt nur, solange die Inhalte noch nicht gebaut sind. */
+    public function __construct(private readonly float $lat = 46.5547, private readonly float $lon = 10.7814)
+    {
+    }
 
     public function name(): string
     {
@@ -59,25 +83,37 @@ final class RegionEvents extends Source
 
     public function requests(DateTimeImmutable $now): array
     {
-        return ['veranstaltungen-1' => sprintf(self::URL, $now->format('Y-m-d'), 1)];
+        return ['veranstaltungen-1' => $this->query('veranstaltungen', 1, $now), 'umkreis-1' => $this->query('umkreis', 1, $now)];
     }
 
     public function followUps(array $answers, DateTimeImmutable $now): array
     {
         $more = [];
-        $pages = min((int) ($answers['veranstaltungen-1']['TotalPages'] ?? 1), self::MAX_PAGES);
-        for ($page = 2; $page <= $pages; $page++) {
-            $more["veranstaltungen-$page"] = sprintf(self::URL, $now->format('Y-m-d'), $page);
+        foreach (['veranstaltungen', 'umkreis'] as $list) {
+            $pages = min((int) ($answers["$list-1"]['TotalPages'] ?? 1), self::MAX_PAGES);
+            for ($page = 2; $page <= $pages; $page++) {
+                $more["$list-$page"] = $this->query($list, $page, $now);
+            }
         }
         return $more;
+    }
+
+    private function query(string $list, int $page, DateTimeImmutable $now): string
+    {
+        $today = $now->format('Y-m-d');
+        $where = $list === 'veranstaltungen'
+            ? self::TOURIST_AREA
+            : sprintf('latitude=%.4F&longitude=%.4F&radius=%d&enddate=%s', $this->lat, $this->lon, self::RADIUS * 1000, Clock::shiftDay($today, self::AHEAD));
+        return sprintf(self::URL, $where, $today, $page);
     }
 
     public function parse(array $answers, DateTimeImmutable $now): array
     {
         $events = [];
-        $entries = $readable = 0;
+        $entries = $readable = [];
         $today = $now->format('Y-m-d');
-        foreach ($answers as $page) {
+        foreach ($answers as $name => $page) {
+            $list = strstr($name, '-', true);
             foreach ($page['Items'] ?? throw new UnusableAnswer('Antwort ohne Liste') as $item) {
                 $id = strtolower(Text::line($item['Id'] ?? null) ?? '');
                 $all = self::dates($item['EventDate'] ?? [], $today);
@@ -86,10 +122,12 @@ final class RegionEvents extends Source
                     Request::LANGS,
                     array_map(static fn (string $lang): ?array => self::texts($item, $lang), Request::LANGS),
                 ));
-                $entries++;
-                $readable += (int) ($id !== '' && $texts !== [] && self::isDated($item));
+                $entries[$list] = true;
+                if ($id !== '' && $texts !== [] && self::isDated($item)) {
+                    $readable[$list] = true;
+                }
                 if ($id !== '' && $dates !== [] && $texts !== []) {
-                    // Nach Kennung, weil ein Eintrag beim Blättern auf zwei Seiten geraten kann.
+                    // Nach Kennung, weil das Tal in beiden Listen vorkommt und ein Eintrag beim Blättern auf zwei Seiten geraten kann.
                     $events[$id] = [
                         'termine' => $dates,
                         'reihen' => self::runs($all),
@@ -100,8 +138,9 @@ final class RegionEvents extends Source
                 }
             }
         }
-        // Eine leere Liste kann es außerhalb der Saison wirklich geben.
-        if ($entries > 0 && $readable === 0) {
+        // Eine leere Liste kann es außerhalb der Saison wirklich geben. Jede zählt für sich, sonst fehlte das eigene
+        // Tal, ohne dass es jemand merkt.
+        if (array_diff_key($entries, $readable) !== []) {
             throw new UnusableAnswer('Keine der Veranstaltungen ist lesbar');
         }
         return ['veranstaltungen' => self::shorten(self::inGerman($events))];
@@ -129,6 +168,7 @@ final class RegionEvents extends Source
                     'reihe' => array_values($run)[0] ?? null,
                     'lat' => $event['lat'],
                     'lon' => $event['lon'],
+                    'entfernung' => $event['lat'] === null || $event['lon'] === null ? null : (int) round(self::away($event, $this->lat, $this->lon) / 1000),
                 ] + self::located($event, $lang, $places);
             }
         }
@@ -163,12 +203,18 @@ final class RegionEvents extends Source
         $name = null;
         $best = self::AT_PLACE;
         foreach ($event['lat'] === null || $event['lon'] === null ? [] : $places as $place) {
-            $away = 111_195 * hypot($event['lat'] - $place['lat'], ($event['lon'] - $place['lon']) * cos(deg2rad($event['lat'])));
+            $away = self::away($event, $place['lat'], $place['lon']);
             if ($away <= $best) {
                 [$name, $best] = [$place['name'], $away];
             }
         }
         return $name;
+    }
+
+    /** Meter Luftlinie; so nah beieinander darf die Erde eben sein */
+    private static function away(array $event, float $lat, float $lon): float
+    {
+        return 111_195 * hypot($event['lat'] - $lat, ($event['lon'] - $lon) * cos(deg2rad($event['lat'])));
     }
 
     /**
@@ -309,7 +355,7 @@ final class RegionEvents extends Source
             'absaetze' => $body[0] ?? [],
             'ort' => $line('EventAdditionalInfos', 'Location') ?? $address,
             'ortsteil' => $district,
-            'gemeinde' => self::placeName($names, $places),
+            'gemeinde' => $lang === 'en' ? self::ENGLISH_TOWNS[$names['de'] ?? ''] ?? self::placeName($names, $places) : self::placeName($names, $places),
             'treffpunkt' => $line('EventAdditionalInfos', 'MeetingPoint', 'Mplace'),
             'anmeldung' => $line('EventAdditionalInfos', 'Registration', 'Reg'),
             'preis' => $line('EventPrice', 'ShortDesc', 'Description'),

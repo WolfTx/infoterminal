@@ -147,7 +147,7 @@ datenschutz:
 
       ## Webcams
 
-      Die Bilder der Webcams in Südtirol holt unser Server bei foto-webcam.eu; Angaben über Sie gehen dabei nicht dorthin.
+      Die Bilder der Webcams aus der Umgebung holt unser Server bei foto-webcam.eu; Angaben über Sie gehen dabei nicht dorthin.
 
       ## Links zu anderen Anbietern
 
@@ -206,7 +206,7 @@ datenschutz:
 
       ## Webcam
 
-      Le immagini delle webcam in Alto Adige le scarica il nostro server da foto-webcam.eu; nessuna informazione su di Lei arriva lì.
+      Le immagini delle webcam dei dintorni le scarica il nostro server da foto-webcam.eu; nessuna informazione su di Lei arriva lì.
 
       ## Link ad altri fornitori
 
@@ -265,7 +265,7 @@ datenschutz:
 
       ## Webcams
 
-      Our server fetches the pictures of the webcams in South Tyrol from foto-webcam.eu; no information about you is sent there.
+      Our server fetches the pictures of the webcams in the surrounding area from foto-webcam.eu; no information about you is sent there.
 
       ## Links to other providers
 
@@ -396,6 +396,13 @@ quellen:
       en: Typeface for text
     lizenz: SIL OFL 1.1
     url: https://github.com/rsms/inter
+  - name: Source Code Pro
+    wofuer:
+      de: Schrift für WLAN-Name und Passwort
+      it: Carattere per nome e password del Wi-Fi
+      en: Typeface for the Wi-Fi name and password
+    lizenz: SIL OFL 1.1
+    url: https://github.com/adobe-fonts/source-code-pro
   - name: Playfair Display
     wofuer:
       de: Schrift für Überschriften
