@@ -22,6 +22,8 @@ code there to see the same page the way your guests get it on their phones.
   traffic, hotel, rooms, partners, and TV if you want it.
 - **Always up to date:** weather, avalanche danger, departures, lifts, traffic reports and events come live from
   the public sources of the province.
+- **The whole area:** events within 40 km and 34 webcams up to 100 km away. Guests who find that too much
+  narrow the radius themselves.
 - **15 checked tours** with a map, elevation profile, places to eat, how to get there by bus and a GPX file. In
   winter the page says so when avalanche danger rules a tour out for the day.
 - **Three languages:** German, Italian and English, one tap away.
